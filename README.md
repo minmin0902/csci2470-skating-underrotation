@@ -50,7 +50,7 @@ What we saw:
 
 ### How the counter changed (v1 → v4)
 
-We didn't get it right the first time 😅 Each version fixed a problem we found by watching the videos.
+We didn't get it right the first time. Each version fixed a problem we found by watching the videos.
 
 | Version | Problem we found | What we changed |
 |---|---|---|
@@ -105,7 +105,7 @@ python scripts/compare_results.py results_v4_25/results.csv results_v4_rife/resu
 
 FineFS ([GitHub](https://github.com/yanliji/FineFS-dataset)) is shared on [Baidu Drive](https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg) (extract code `hri6`). About 48 GB in total (videos 46 GB).
 
-**Easiest:** ask MinJoo for read access to her copy on Oscar (`/oscar/scratch/mkim341/FineFS`).
+**Easiest:** I'll give you all read access to my copy on Oscar (`/oscar/scratch/mkim341/FineFS`), so you don't need to download anything!
 
 **Download yourself (on Oscar):**
 1. Make a Baidu account. Baidu SVIP is needed for usable download speed.
