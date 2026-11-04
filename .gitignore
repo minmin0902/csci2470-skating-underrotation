@@ -1,0 +1,16 @@
+# data and large outputs stay on Oscar
+FineFS/
+clips*/
+rpart*/
+results*/
+logs/
+*.mp4
+*.npz
+*.pt
+*.pth
+*.zip
+rot3d.csv
+diag3d.png
+__pycache__/
+.ipynb_checkpoints/
+.DS_Store
