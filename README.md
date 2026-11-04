@@ -17,14 +17,26 @@ CSCI 2470 Deep Learning final project (Brown, Fall 2026)
 
 ## (b) Pilots
 
-| # | What we tried | Result | Problem found |
-|---|---|---|---|
-| 1 | Rotation from the provided 3D joints | Most in-air rotation lost; front/back flips | (A) front/back confusion with only one camera view |
-| 2 | 2D pose, count left/right shoulder-order flips | 45% overall, quads 13% | (B) not enough frames at 25 fps |
-| 3 | Simple interpolation (ffmpeg) to 100 fps | Fast jumps better, slow jumps worse | – |
-| 4 | AI interpolation (RIFE) to 100 fps | 45→51% overall, quads 13→30%, slow jumps fine | (C) body direction not visible (tight position, blur, view) |
+1. **Can we just read the rotation from 3D joints?**
+   FineFS already gives 3D joints, so we first tried measuring the rotation angle from them directly.
+   But most of the in-air rotation was missing, and the body sometimes flipped front/back in one frame.
+   → **(A) front/back confusion**, because 3D from only one camera view can't tell front from back.
 
-(B) gets better with more frames; (A) and (C) seem to come from using only one camera view.
+2. **Then what about 2D pose?**
+   So we went to 2D: we counted how many times the left/right shoulder order flips (one flip = half a turn).
+   It got 45% overall, but only 13% on quads. The faster the jump, the worse it got.
+   → We guessed **(B) not enough frames**: at 25 fps the skater turns too much between two frames.
+
+3. **Is it really the frame rate? Let's add frames (simple interpolation).**
+   To check (B), we made 100 fps videos with simple interpolation (ffmpeg) and counted again.
+   Fast jumps got better, so frames do matter. But slow jumps got worse, probably because simple interpolation makes blurry, broken in-between frames.
+
+4. **Then use AI interpolation (RIFE).**
+   AI interpolation makes cleaner in-between frames. Slow jumps were fine, quads went 13→30%, and overall 45→51%.
+   But some jumps still failed even at 100 fps. When we watched them, the body direction just wasn't visible: tight air position, blur, or a back/side view.
+   → **(C) body direction not visible**
+
+So basically, (B) gets better with more frames, but (A) and (C) seem to come from using only one camera view.
 
 ### Pilot details
 
@@ -72,8 +84,6 @@ Train a deep learning model on joint sequences over the whole jump to predict un
 - Scale from 200 clips to all ~2,400 solo jumps; extract 2D joints at 25 fps and RIFE 100 fps
 - Model: 1D CNN / GRU / Transformer on per-frame joints; baseline = the rule above (45%)
 - Compare: rule vs learned; 25 fps vs interpolated joints; optionally video features (VST / V-JEPA 2) and other interpolators (FILM, diffusion-based)
-
-**Schedule.** Presentation Dec 10, deliverables Dec 17. Report needs division-of-labor and GenAI-usage sections.
 
 ## Files
 
