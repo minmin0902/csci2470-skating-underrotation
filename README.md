@@ -57,4 +57,22 @@ sbatch slurm/rot3d.sh        # pilot 1
 python scripts/compare_results.py results_v4_25/results.csv results_v4_rife/results.csv --names 25fps RIFE
 ```
 
-Data (videos, labels, 3D joints) stays on Oscar: `~/skate/FineFS/annotation`, `~/scratch/FineFS/{video,skeleton}`.
+## Getting the data
+
+FineFS ([GitHub](https://github.com/yanliji/FineFS-dataset)) is shared on [Baidu Drive](https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg) (extract code `hri6`). About 48 GB in total (videos 46 GB).
+
+**Easiest:** ask MinJoo for read access to her copy on Oscar (`/oscar/scratch/mkim341/FineFS`).
+
+**Download yourself (on Oscar):**
+1. Make a Baidu account. Baidu SVIP is needed for usable download speed.
+2. Get [BaiduPCS-Go](https://github.com/qjfoidnh/BaiduPCS-Go/releases) (linux-amd64) and log in with your `BDUSS` cookie
+   (browser → pan.baidu.com → DevTools → Application → Cookies → `BDUSS`). Never share this value.
+   ```bash
+   ./BaiduPCS-Go login -bduss=<YOUR_BDUSS>
+   ./BaiduPCS-Go transfer https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg hri6   # save to your own drive
+   ./BaiduPCS-Go ls /                                                            # find the FineFS folder
+   ./BaiduPCS-Go download /<FineFS folder> --saveto ~/scratch/FineFS
+   ```
+3. Unzip into `~/scratch/FineFS/{annotation,video,skeleton,video_features}` (wait until the download finishes first).
+
+Paths used by the scripts: annotations `~/skate/FineFS/annotation`, videos `~/scratch/FineFS/video`, 3D joints `~/scratch/FineFS/skeleton`.
