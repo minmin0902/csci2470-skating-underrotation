@@ -26,6 +26,31 @@ CSCI 2470 Deep Learning final project (Brown, Fall 2026)
 
 (B) gets better with more frames; (A) and (C) seem to come from using only one camera view.
 
+### Pilot details
+
+**Setup.** 200 solo-jump clips; accuracy on 168 unmarked jumps (`*` invalid jumps excluded).
+Rotations = shoulder/hip left-right flips ÷ 2 (one flip per half turn seen from the camera).
+
+| Rotation count correct | 25 fps | ffmpeg 100 fps | RIFE 100 fps |
+|---|---|---|---|
+| overall | 45% | 50% | 51% |
+| 2.5 rot | 53% | 47% | 55% |
+| 3 rot | 56% | 60% | 64% |
+| 3.5 rot | 40% | 54% | 42% |
+| 4 rot | 13% | 22% | 30% |
+| fixed / broken vs 25 fps | – | 29 / 20 | 24 / 14 |
+
+- Neither gain is statistically clear yet (McNemar p ≈ 0.25 ffmpeg, ≈ 0.14 RIFE).
+- (A) 3D joints: even unmarked jumps measured ~900° short (~2,400 solo jumps); facing angle jumps ~180° in one frame.
+- (B) examples: 25 fps air window cut to 0.36–0.40 s → ~0.7 s and correct count at 100 fps (s10 3A, s12 3F, s19 3F).
+- (C) examples: air window stays 0.1–0.4 s even at 100 fps (s17 4T, s18 4S fall); mostly quads.
+- Limitation: blur/side-view/missing-pose fractions inside the detected window didn't separate right vs wrong, because the window itself is cut short.
+
+**Counter versions** (`pilot_v4.py` is the current one)
+- v1 → v2: count only the fast-flip burst, not approach turns
+- v2 → v3: track the same skater frame to frame; air window ≤ 0.8 s; score against the mark (none → planned, `q`/`<` → planned−0.5…planned, `<<` → planned−1…planned−0.5)
+- v3 → v4: same counting rule at any fps (0.04 s median filter, ±0.3 hysteresis, 0.03 s hold); saves per-frame signals (`--recount`)
+
 ## (c) Why
 
 ISU has been testing an AI system with six cameras. The phone app OOFSkate analyzes jumps with one camera and was used in NBC's Olympic commentary, but its model and accuracy aren't public. We want to see how far one camera can actually go.
@@ -33,6 +58,12 @@ ISU has been testing an AI system with six cameras. The phone app OOFSkate analy
 ## Next
 
 Train a deep learning model on joint sequences over the whole jump to predict under-rotation, and check whether it still fails on (C) jumps.
+
+- Scale from 200 clips to all ~2,400 solo jumps; extract 2D joints at 25 fps and RIFE 100 fps
+- Model: 1D CNN / GRU / Transformer on per-frame joints; baseline = the rule above (45%)
+- Compare: rule vs learned; 25 fps vs interpolated joints; optionally video features (VST / V-JEPA 2) and other interpolators (FILM, diffusion-based)
+
+**Schedule.** Presentation Dec 10, deliverables Dec 17. Report needs division-of-labor and GenAI-usage sections.
 
 ## Files
 
