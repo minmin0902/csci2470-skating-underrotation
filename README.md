@@ -38,6 +38,42 @@ CSCI 2470 Deep Learning final project (Brown, Fall 2026)
 
 So basically, (B) gets better with more frames, but (A) and (C) seem to come from using only one camera view.
 
+### Code for each pilot (same order as above)
+
+**0. Make the jump clips** — `scripts/make_clips_finefs.py`
+Reads the FineFS labels, finds solo jumps, and cuts each one out of the program video (with a little padding before and after).
+Saves the clips to `clips/` and a list to `clips.csv` (clip name, jump, planned rotations, judges' mark). We used `--max 200`.
+
+**1. 3D joints** — `scripts/rot3d.py`
+For each solo jump, takes the FineFS 3D joints and computes which way the body faces (from hips + shoulders, seen from above) every frame.
+Then it finds the fast-spinning part and measures how many degrees the skater turned, and compares that with the planned rotations and the judges' mark. Output: `rot3d.csv`.
+
+**2. 2D pose counting** — `scripts/pilot_v1.py` → `v2` → `v3` → `v4`
+Runs YOLO11x-pose on every frame, picks the skater, and makes one number per frame: how much the left shoulder/hip is to the left of the right one (+ = facing the camera, − = back to the camera).
+Every time that number flips sign = half a turn, so rotations = flips ÷ 2. Then it checks the answer against the judges' mark.
+We didn't get it right the first time, so there are 4 versions. Each one fixes a problem we found by watching the videos:
+
+| Version | Problem we found | What we changed |
+|---|---|---|
+| `pilot_v1.py` | First try. It also counted the turns *before* the jump (approach steps), so it overcounted. | – |
+| `pilot_v2.py` | Same overcounting problem from v1. | In the air, skaters spin way faster than on the ice, so we only count the **fastest burst** of flips. |
+| `pilot_v3.py` | Sometimes it picked the wrong person (it just took the biggest box), and the burst window could get too long. | **Follow the same skater** frame to frame, cap the air time at **0.8 s**, and score against the judges' mark (e.g. a `<<` 3-turn jump really did 2–2.5 turns). |
+| `pilot_v4.py` | At 100 fps, small jitters looked like extra flips, so the count blew up. | Use the **same rule at any fps**: smooth a bit (0.04 s), only count clear flips (±0.3), and they must last 0.03 s. Also saves the per-frame signal so you can re-count without the GPU (`--recount`). |
+
+`pilot_v4.py` is the one we use now, and pilots 3 and 4 just run it on the 100 fps clips. (v1 and v2 were written for YouTube clips, so they may need small changes to run on FineFS clips.)
+
+**3. Simple interpolation** — `slurm/ffmpeg_100.sh`
+Turns every 25 fps clip into 100 fps with ffmpeg's `minterpolate` (no AI, CPU only) → `clips_100/`. Then we run `pilot_v4.py` on those clips.
+
+**4. AI interpolation** — `scripts/rife_interp.py`
+Uses RIFE (v4.26, through the `ccvfi` package) to create 3 new frames between every pair of frames, so 25 fps → 100 fps → `clips_rife/`. Then we run `pilot_v4.py` on those clips.
+
+**Comparing the runs** — `scripts/compare_results.py`
+Takes two `results.csv` files (e.g. 25 fps vs RIFE), matches the same jumps, and prints accuracy by rotation, how many jumps got fixed / broken, and a McNemar test p-value.
+
+**Oscar jobs** — `slurm/`
+`env.sh` loads Python and the venv (edit for your account). `rot3d.sh` = pilot 1, `pose_25.sh` = pilot 2, `ffmpeg_100.sh` = pilot 3, `rife_100.sh` = pilot 4.
+
 ### Pilot details
 
 **How we count rotations (2D).** When a skater spins, their left and right shoulders (and hips) swap sides on the screen every half turn. So we just count how many times they swap, and divide by 2. Simple, but it only works if we can actually see the swap!
@@ -60,19 +96,6 @@ What we saw:
 - **(C) Can't see the direction.** Some jumps still fail at 100 fps: tight air position, motion blur, or a back/side view, so the shoulders just look like one blob (e.g. s17 4T, s18 4S fall). These are mostly quads.
 - **One thing we couldn't measure well:** we tried scoring "how blurry / side-on / missing" each jump is, but it didn't separate right vs wrong, because the air window itself was already cut short. Need a better way.
 
-### How the counter changed (v1 → v4)
-
-We didn't get it right the first time. Each version fixed a problem we found by watching the videos.
-
-| Version | Problem we found | What we changed |
-|---|---|---|
-| `pilot_v1.py` | First try. It also counted the turns *before* the jump (approach steps), so it overcounted. | – |
-| `pilot_v2.py` | Same overcounting problem from v1. | In the air, skaters spin way faster than on the ice, so we only count the **fastest burst** of swaps. |
-| `pilot_v3.py` | Sometimes it picked the wrong person (it just took the biggest box), and the burst window could get too long. | **Follow the same skater** frame to frame, cap the air time at **0.8 s**, and score against the judges' mark (e.g. a `<<` 3-turn jump really did 2–2.5 turns). |
-| `pilot_v4.py` | At 100 fps, small jitters looked like extra swaps, so the count blew up. | Use the **same rule at any fps**: smooth a bit (0.04 s), only count clear swaps (±0.3), and they must last 0.03 s. Also saves the per-frame signal so you can re-count without the GPU (`--recount`). |
-
-`pilot_v4.py` is the one we use now (pilots 2–4). v1 and v2 were written for YouTube clips, so they may need small changes to run on FineFS clips.
-
 ## (c) Why
 
 ISU has been testing an AI system with six cameras. The phone app OOFSkate analyzes jumps with one camera and was used in NBC's Olympic commentary, but its model and accuracy aren't public. We want to see how far one camera can actually go.
@@ -85,29 +108,15 @@ Train a deep learning model on joint sequences over the whole jump to predict un
 - Model: 1D CNN / GRU / Transformer on per-frame joints; baseline = the rule above (45%)
 - Compare: rule vs learned; 25 fps vs interpolated joints; optionally video features (VST / V-JEPA 2) and other interpolators (FILM, diffusion-based)
 
-## Files
-
-| File | What it does |
-|---|---|
-| `scripts/make_clips_finefs.py` | Cuts solo jumps from FineFS videos into clips + `clips.csv` (jump, rotations, mark) |
-| `scripts/pilot_v1.py` | Pilot 2, v1: first 2D rotation counter (also tried phone-like degraded versions) |
-| `scripts/pilot_v2.py` | Pilot 2, v2: counts only the fast-flip burst (airtime) |
-| `scripts/pilot_v3.py` | Pilot 2, v3: skater tracking, ≤0.8 s air window, mark-aware scoring |
-| `scripts/pilot_v4.py` | Pilot 2, v4 (current): same counting rule at any fps, used for pilots 2–4 |
-| `scripts/rife_interp.py` | Pilot 4: RIFE interpolation 25 → 100 fps |
-| `scripts/rot3d.py` | Pilot 1: rotation angle from FineFS 3D joints |
-| `scripts/compare_results.py` | Accuracy table + McNemar test between two runs (e.g. 25 fps vs RIFE) |
-| `slurm/*.sh` | Oscar job scripts (`env.sh` = environment; `pose_25`, `ffmpeg_100`, `rife_100`, `rot3d`) |
-
 ## Run (Oscar)
 
 ```bash
 pip install -r requirements.txt && mkdir -p logs
-python scripts/make_clips_finefs.py --ann ~/skate/FineFS/annotation --video ~/scratch/FineFS/video --max 200
+python scripts/make_clips_finefs.py --ann ~/skate/FineFS/annotation --video ~/scratch/FineFS/video --max 200   # 0
+sbatch slurm/rot3d.sh        # pilot 1
 sbatch slurm/pose_25.sh      # pilot 2
 sbatch slurm/ffmpeg_100.sh   # pilot 3 (then run pilot_v4.py on clips_100)
 sbatch slurm/rife_100.sh     # pilot 4
-sbatch slurm/rot3d.sh        # pilot 1
 python scripts/compare_results.py results_v4_25/results.csv results_v4_rife/results.csv --names 25fps RIFE
 ```
 
