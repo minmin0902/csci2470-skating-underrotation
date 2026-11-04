@@ -44,7 +44,7 @@ CSCI 2470 Deep Learning final project (Brown, Fall 2026)
 What we saw:
 - **It's not significant yet.** With only 168 jumps, neither gain passes a statistical test (McNemar p ≈ 0.25 for ffmpeg, ≈ 0.14 for RIFE). We need more clips.
 - **(A) 3D joints don't really rotate.** Over ~2,400 solo jumps, even clean jumps came out ~900° short, and the body direction sometimes flips ~180° in one frame. The AI basically can't tell front from back with one camera.
-- **(B) Too few frames.** At 25 fps the skater can turn almost half a turn between two frames, so we miss swaps and the "in the air" window gets cut to ~0.4 s. With 100 fps it goes back to a realistic ~0.7 s and the count becomes right (e.g. s10 3A, s12 3F, s19 3F).
+- **(B) Too few frames.** In a quad the skater turns almost a quarter turn between two frames at 25 fps, so we miss swaps and the "in the air" window gets cut to ~0.4 s. With 100 fps it goes back to a realistic ~0.7 s and the count becomes right (e.g. s10 3A, s12 3F, s19 3F).
 - **(C) Can't see the direction.** Some jumps still fail at 100 fps: tight air position, motion blur, or a back/side view, so the shoulders just look like one blob (e.g. s17 4T, s18 4S fall). These are mostly quads.
 - **One thing we couldn't measure well:** we tried scoring "how blurry / side-on / missing" each jump is, but it didn't separate right vs wrong, because the air window itself was already cut short. Need a better way.
 
@@ -56,7 +56,7 @@ We didn't get it right the first time 😅 Each version fixed a problem we found
 |---|---|---|
 | `pilot_v1.py` | First try. It also counted the turns *before* the jump (approach steps), so it overcounted. | – |
 | `pilot_v2.py` | Same overcounting problem from v1. | In the air, skaters spin way faster than on the ice, so we only count the **fastest burst** of swaps. |
-| `pilot_v3.py` | Sometimes it followed the wrong person (e.g. someone in the audience with a bigger box), and the burst window could get too long. | **Follow the same skater** frame to frame, cap the air time at **0.8 s**, and score against the judges' mark (e.g. a `<<` 3-turn jump really did 2–2.5 turns). |
+| `pilot_v3.py` | Sometimes it picked the wrong person (it just took the biggest box), and the burst window could get too long. | **Follow the same skater** frame to frame, cap the air time at **0.8 s**, and score against the judges' mark (e.g. a `<<` 3-turn jump really did 2–2.5 turns). |
 | `pilot_v4.py` | At 100 fps, small jitters looked like extra swaps, so the count blew up. | Use the **same rule at any fps**: smooth a bit (0.04 s), only count clear swaps (±0.3), and they must last 0.03 s. Also saves the per-frame signal so you can re-count without the GPU (`--recount`). |
 
 `pilot_v4.py` is the one we use now (pilots 2–4). v1 and v2 were written for YouTube clips, so they may need small changes to run on FineFS clips.
