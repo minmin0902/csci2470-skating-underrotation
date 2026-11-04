@@ -17,6 +17,8 @@ CSCI 2470 Deep Learning final project (Brown, Fall 2026)
 
 ## (b) Pilots
 
+FineFS has 4,585 jumps (about 2,400 solo jumps), but for these pilots we only used **200 solo jumps** first, to quickly see what works and what breaks.
+
 1. **Can we just read the rotation from 3D joints?**
    FineFS already gives 3D joints, so we first tried measuring the rotation angle from them directly.
    But most of the in-air rotation was missing, and the body sometimes flipped front/back in one frame.
@@ -78,7 +80,7 @@ Takes two `results.csv` files (e.g. 25 fps vs RIFE), matches the same jumps, and
 
 **How we count rotations (2D).** When a skater spins, their left and right shoulders (and hips) swap sides on the screen every half turn. So we just count how many times they swap, and divide by 2. Simple, but it only works if we can actually see the swap!
 
-**Setup.** We cut 200 solo jumps from FineFS. For accuracy we only used the 168 jumps with no under-rotation mark (so we know the real number of rotations), and skipped `*` invalid jumps.
+**Setup.** Out of ~2,400 solo jumps, we only cut 200 for now. For accuracy we only used the 168 jumps with no under-rotation mark (so we know the real number of rotations), and skipped `*` invalid jumps.
 
 | Rotation count correct | 25 fps (original) | ffmpeg 100 fps | RIFE 100 fps |
 |---|---|---|---|
@@ -102,7 +104,7 @@ ISU has been testing an AI system with six cameras. The phone app OOFSkate analy
 
 ## Next
 
-Train a deep learning model on joint sequences over the whole jump to predict under-rotation, and check whether it still fails on (C) jumps.
+We're planning to train a deep learning model that looks at the joint movement over the whole jump to predict under-rotation, and check whether it still fails on jumps like (C). If you have any other ideas for how to train it, please take a look and let us know!
 
 - Scale from 200 clips to all ~2,400 solo jumps; extract 2D joints at 25 fps and RIFE 100 fps
 - Model: 1D CNN / GRU / Transformer on per-frame joints; baseline = the rule above (45%)
@@ -124,10 +126,10 @@ python scripts/compare_results.py results_v4_25/results.csv results_v4_rife/resu
 
 FineFS ([GitHub](https://github.com/yanliji/FineFS-dataset)) is shared on [Baidu Drive](https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg) (extract code `hri6`). About 48 GB in total (videos 46 GB).
 
-**Easiest:** I'll give you all read access to my copy on Oscar (`/oscar/scratch/mkim341/FineFS`), so you don't need to download anything!
+**Easiest:** I'll give you all read access to my copy on Oscar (`/oscar/scratch/mkim341/FineFS`), so you don't need to download it to your own computer!
 
 **Download yourself (on Oscar):**
-1. Make a Baidu account. Baidu SVIP is needed for usable download speed.
+1. You can use your 百度网盘 account, but SVIP is needed for usable download speed.
 2. Get [BaiduPCS-Go](https://github.com/qjfoidnh/BaiduPCS-Go/releases) (linux-amd64) and log in with your `BDUSS` cookie
    (browser → pan.baidu.com → DevTools → Application → Cookies → `BDUSS`). Never share this value.
    ```bash
