@@ -70,7 +70,10 @@ Train a deep learning model on joint sequences over the whole jump to predict un
 | File | What it does |
 |---|---|
 | `scripts/make_clips_finefs.py` | Cuts solo jumps from FineFS videos into clips + `clips.csv` (jump, rotations, mark) |
-| `scripts/pilot_v4.py` | Pilot 2: 2D pose (YOLO11x-pose) per frame, counts rotations, scores against the mark |
+| `scripts/pilot_v1.py` | Pilot 2, v1: first 2D rotation counter (also tried phone-like degraded versions) |
+| `scripts/pilot_v2.py` | Pilot 2, v2: counts only the fast-flip burst (airtime) |
+| `scripts/pilot_v3.py` | Pilot 2, v3: skater tracking, ≤0.8 s air window, mark-aware scoring |
+| `scripts/pilot_v4.py` | Pilot 2, v4 (current): same counting rule at any fps, used for pilots 2–4 |
 | `scripts/rife_interp.py` | Pilot 4: RIFE interpolation 25 → 100 fps |
 | `scripts/rot3d.py` | Pilot 1: rotation angle from FineFS 3D joints |
 | `scripts/compare_results.py` | Accuracy table + McNemar test between two runs (e.g. 25 fps vs RIFE) |
