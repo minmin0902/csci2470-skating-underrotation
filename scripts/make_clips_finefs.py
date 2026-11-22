@@ -1,7 +1,7 @@
 """Cut every solo jump out of the FineFS program videos and write the label table.
 
-  python scripts/make_clips_finefs.py --ann ~/skate/FineFS/annotation --video ~/scratch/FineFS/video \
-         --out_dir ~/scratch/skate_data/clips --csv ~/scratch/skate_data/clips.csv
+  python scripts/make_clips_finefs.py --ann ~/skate/FineFS/annotation --video ~/skate/FineFS/video \
+         --out_dir ~/skate/data/clips --csv ~/skate/data/clips.csv
 
 - FineFS times are whole seconds ("1-25,1-27"), so we pad 1 s before and after to keep takeoff and landing.
 - Clips that already exist are skipped, so the job can be re-run after a timeout.
@@ -44,9 +44,9 @@ def label(marks):                    # judges' mark -> class name
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ann", default=os.path.expanduser("~/skate/FineFS/annotation"))
-    ap.add_argument("--video", default=os.path.expanduser("~/scratch/FineFS/video"))
-    ap.add_argument("--out_dir", default=os.path.expanduser("~/scratch/skate_data/clips"))
-    ap.add_argument("--csv", default=os.path.expanduser("~/scratch/skate_data/clips.csv"))
+    ap.add_argument("--video", default=os.path.expanduser("~/skate/FineFS/video"))
+    ap.add_argument("--out_dir", default=os.path.expanduser("~/skate/data/clips"))
+    ap.add_argument("--csv", default=os.path.expanduser("~/skate/data/clips.csv"))
     ap.add_argument("--max", type=int, default=0, help="0 = all solo jumps")
     ap.add_argument("--pad", type=float, default=1.0, help="seconds added before/after")
     args = ap.parse_args()

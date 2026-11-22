@@ -1,7 +1,7 @@
 """Continuous rotation angle from FineFS 3D skeletons (estimated from single broadcast camera).
 For every solo jump: body facing angle per frame (hips+shoulders, top view), find the fast-spin
 segment inside the annotated window, measure total degrees turned, compare with judges' marks.
-  python rot3d.py --ann ~/skate/FineFS/annotation --skel ~/scratch/FineFS/skeleton --out rot3d.csv
+  python rot3d.py --ann ~/skate/FineFS/annotation --skel ~/skate/FineFS/skeleton --out rot3d.csv
 H36M-17 joints: 1 RHip, 4 LHip, 11 LShoulder, 14 RShoulder; z is up.
 """
 import argparse, glob, json, os, re
@@ -55,7 +55,7 @@ def spin_segment(yaw, thr=900.0):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--ann", default=os.path.expanduser("~/skate/FineFS/annotation"))
-    ap.add_argument("--skel", default=os.path.expanduser("~/scratch/FineFS/skeleton"))
+    ap.add_argument("--skel", default=os.path.expanduser("~/skate/FineFS/skeleton"))
     ap.add_argument("--out", default="rot3d.csv")
     ap.add_argument("--pad", type=float, default=0.5)
     args = ap.parse_args()

@@ -1,7 +1,7 @@
 """2D joints for every jump clip (YOLO11x-pose) -> one .npz per clip. This is the model input.
 
-  python scripts/extract_joints.py --csv ~/scratch/skate_data/clips.csv \
-         --clip_dir ~/scratch/skate_data/clips --out ~/scratch/skate_data/joints
+  python scripts/extract_joints.py --csv ~/skate/data/clips.csv \
+         --clip_dir ~/skate/data/clips --out ~/skate/data/joints
 
 Each file  joints/<name>.npz :
   kpts  (T, 17, 3)  x, y in pixels and confidence for the 17 COCO joints; NaN when no person was found
@@ -46,7 +46,7 @@ def track(model, frames, batch=32):
 
 def main():
     ap = argparse.ArgumentParser()
-    d = os.path.expanduser("~/scratch/skate_data")
+    d = os.path.expanduser("~/skate/data")
     ap.add_argument("--csv", default=f"{d}/clips.csv"); ap.add_argument("--clip_dir", default=f"{d}/clips")
     ap.add_argument("--out", default=f"{d}/joints"); ap.add_argument("--model", default="yolo11x-pose.pt")
     ap.add_argument("--limit", type=int, default=0, help="0 = all clips")

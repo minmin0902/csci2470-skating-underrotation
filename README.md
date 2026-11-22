@@ -116,8 +116,8 @@ The pilots used 200 jumps and only kept one number per frame. For training we ne
 
 ```bash
 mkdir -p logs
-sbatch slurm/cut_all.sh      # cut every solo jump (1 s padding) -> ~/scratch/skate_data/clips + clips.csv
-sbatch slurm/joints_all.sh   # after cutting: 17 joints per frame -> ~/scratch/skate_data/joints/<name>.npz
+sbatch slurm/cut_all.sh      # cut every solo jump (1 s padding) -> ~/skate/data/clips + clips.csv
+sbatch slurm/joints_all.sh   # after cutting: 17 joints per frame -> ~/skate/data/joints/<name>.npz
 ```
 
 - `clips.csv`: one row per jump: `name, sample, split, start, end, pad, jump, rotations, mark, label, invalid`.
@@ -129,7 +129,7 @@ sbatch slurm/joints_all.sh   # after cutting: 17 joints per frame -> ~/scratch/s
 
 ```bash
 pip install -r requirements.txt && mkdir -p logs
-python scripts/make_clips_finefs.py --ann ~/skate/FineFS/annotation --video ~/scratch/FineFS/video --max 200   # 0
+python scripts/make_clips_finefs.py --ann ~/skate/FineFS/annotation --video ~/skate/FineFS/video --max 200   # 0
 sbatch slurm/rot3d.sh        # pilot 1
 sbatch slurm/pose_25.sh      # pilot 2
 sbatch slurm/ffmpeg_100.sh   # pilot 3 (then run pilot_v4.py on clips_100)
@@ -141,7 +141,7 @@ python scripts/compare_results.py results_v4_25/results.csv results_v4_rife/resu
 
 FineFS ([GitHub](https://github.com/yanliji/FineFS-dataset)) is shared on [Baidu Drive](https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg) (extract code `hri6`). About 48 GB in total (videos 46 GB).
 
-**Easiest:** I'll give you all read access to my copy on Oscar (`/oscar/scratch/mkim341/FineFS`), so you don't need to download it to your own computer!
+**Easiest:** I'll give you all read access to my copy on Oscar (`/users/mkim341/skate/FineFS`), so you don't need to download it to your own computer!
 
 **Download yourself (on Oscar):**
 1. You can use your 百度网盘 account, but SVIP is needed for usable download speed.
@@ -153,6 +153,6 @@ FineFS ([GitHub](https://github.com/yanliji/FineFS-dataset)) is shared on [Baidu
    ./BaiduPCS-Go ls /                                                            # find the FineFS folder
    ./BaiduPCS-Go download /<FineFS folder> --saveto ~/scratch/FineFS
    ```
-3. Unzip into `~/scratch/FineFS/{annotation,video,skeleton,video_features}` (wait until the download finishes first).
+3. Unzip into `~/skate/FineFS/{annotation,video,skeleton,video_features}` (wait until the download finishes first).
 
-Paths used by the scripts: annotations `~/skate/FineFS/annotation`, videos `~/scratch/FineFS/video`, 3D joints `~/scratch/FineFS/skeleton`.
+Paths used by the scripts: annotations `~/skate/FineFS/annotation`, videos `~/skate/FineFS/video`, 3D joints `~/skate/FineFS/skeleton`.

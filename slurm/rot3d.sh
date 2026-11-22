@@ -6,4 +6,4 @@
 #SBATCH -o logs/%x_%j.out
 # Rotation angle from FineFS's provided 3D skeletons (no GPU)
 source slurm/env.sh
-python scripts/rot3d.py --ann ~/skate/FineFS/annotation --skel ~/scratch/FineFS/skeleton --out rot3d.csv
+python scripts/rot3d.py --ann ~/skate/FineFS/annotation --skel ~/skate/FineFS/skeleton --out rot3d.csv
