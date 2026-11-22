@@ -110,6 +110,21 @@ We're planning to train a deep learning model that looks at the joint movement o
 - Model: 1D CNN / GRU / Transformer on per-frame joints; baseline = the rule above (45%)
 - Compare: rule vs learned; 25 fps vs interpolated joints; optionally video features (VST / V-JEPA 2) and other interpolators (FILM, diffusion-based)
 
+## Dataset for training (new)
+
+The pilots used 200 jumps and only kept one number per frame. For training we need all solo jumps and all 17 joints.
+
+```bash
+mkdir -p logs
+sbatch slurm/cut_all.sh      # cut every solo jump (1 s padding) -> ~/scratch/skate_data/clips + clips.csv
+sbatch slurm/joints_all.sh   # after cutting: 17 joints per frame -> ~/scratch/skate_data/joints/<name>.npz
+```
+
+- `clips.csv`: one row per jump: `name, sample, split, start, end, pad, jump, rotations, mark, label, invalid`.
+  `label` is the answer (`ok` / `q` / `<` / `<<`). `invalid` = 1 means a `*` jump (probably drop it).
+- `joints/<name>.npz`: `kpts` (frames, 17, 3) = x, y, confidence for the 17 COCO joints (NaN if no person found), `box`, `fps`, `width`, `height`.
+- `split`: FineFS has 933 train / 234 test programs, but we couldn't find the official list, so we made a fixed random split with the same counts **by program** (seed 2470). Please always use this column so we all test on the same jumps.
+
 ## Run (Oscar)
 
 ```bash
