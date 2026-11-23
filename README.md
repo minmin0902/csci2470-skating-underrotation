@@ -8,13 +8,12 @@ CSCI 2470 Deep Learning final project (Brown, Fall 2026)
 dataset/                    ready-to-use training data (no Oscar needed)
   clips.csv                 one row per solo jump: name, split, jump, rotations, judges' mark, label, invalid
   joints_25fps.npz          2D joints for every clip (17 COCO joints, x/y/confidence per frame)
-  joints_rife100_test.npz   same, but test set only at 100 fps (RIFE), for the frame-rate ablation
 scripts/
   make_clips_finefs.py      cut each solo jump out of the FineFS program videos -> clips + clips.csv
   extract_joints.py         YOLO11x-pose on every frame, follow the skater -> one .npz per clip
   pack_joints.py            pack all per-clip .npz files into one file in dataset/
   dataset.py                load_dataset("train" / "test") -> list of {kpts, label, ...}
-  rife_interp.py            RIFE frame interpolation, 25 fps -> 100 fps
+  rife_interp.py            pilot 4: RIFE frame interpolation, 25 fps -> 100 fps
   rot3d.py                  pilot 1: rotation from FineFS 3D joints
   pilot_v1.py ... v4.py     pilot 2-4: count rotations from 2D shoulder/hip flips (v4 = current)
   compare_results.py        compare two pilot runs (accuracy, fixed/broken, McNemar test)
@@ -22,8 +21,6 @@ slurm/                      Oscar jobs
   env.sh                    load Python + venv (edit for your account)
   cut_all.sh                cut all solo jumps
   joints_all.sh             2D joints for all clips (25 fps)
-  rife_test.sh              RIFE 100 fps for the test clips
-  joints_rife.sh            2D joints for the RIFE test clips
   small_test_clips.sh       small (480p) test clips for quick viewing
   rot3d.sh, pose_25.sh, ffmpeg_100.sh, rife_100.sh   pilot jobs
 requirements.txt
@@ -135,9 +132,9 @@ ISU has been testing an AI system with six cameras. The phone app OOFSkate analy
 
 We're planning to train a deep learning model that looks at the joint movement over the whole jump to predict under-rotation, and check whether it still fails on jumps like (C). If you have any other ideas for how to train it, please take a look and let us know!
 
-- Scale from 200 clips to all ~2,400 solo jumps; extract 2D joints at 25 fps and RIFE 100 fps
+- Scale from 200 clips to all ~2,400 solo jumps; extract 2D joints at 25 fps
 - Model: 1D CNN / GRU / Transformer on per-frame joints; baseline = the rule above (45%)
-- Compare: rule vs learned; 25 fps vs interpolated joints; optionally video features (VST / V-JEPA 2) and other interpolators (FILM, diffusion-based)
+- Compare: rule vs learned; optionally video features (VST / V-JEPA 2)
 
 ## Dataset for training (new)
 
@@ -163,7 +160,6 @@ train, test = load_dataset("train"), load_dataset("test")   # '*' invalid jumps 
 x, y = train[0]["kpts"], train[0]["label"]                   # (frames, 17, 3), 'ok' / 'q' / '<' / '<<'
 ```
 To rebuild it on Oscar: `python scripts/pack_joints.py`.
-For the 100 fps test joints: `load_dataset("test", joints="joints_rife100_test.npz")`. We only use these to re-score the rule baseline at 25 vs 100 fps (models are trained on 25 fps).
 
 ## Run (Oscar)
 
