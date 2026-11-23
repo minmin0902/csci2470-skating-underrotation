@@ -125,6 +125,16 @@ sbatch slurm/joints_all.sh   # after cutting: 17 joints per frame -> ~/skate/dat
 - `joints/<name>.npz`: `kpts` (frames, 17, 3) = x, y, confidence for the 17 COCO joints (NaN if no person found), `box`, `fps`, `width`, `height`.
 - `split`: FineFS has 933 train / 234 test programs, but we couldn't find the official list, so we made a fixed random split with the same counts **by program** (seed 2470). Please always use this column so we all test on the same jumps.
 
+
+**Use the packed data (no Oscar needed):** `dataset/joints_25fps.npz` + `dataset/clips.csv` are in this repo.
+```python
+import sys; sys.path.insert(0, "scripts")
+from dataset import load_dataset
+train, test = load_dataset("train"), load_dataset("test")   # '*' invalid jumps dropped
+x, y = train[0]["kpts"], train[0]["label"]                   # (frames, 17, 3), 'ok' / 'q' / '<' / '<<'
+```
+To rebuild it on Oscar: `python scripts/pack_joints.py`.
+
 ## Run (Oscar)
 
 ```bash
