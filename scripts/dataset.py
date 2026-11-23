@@ -1,4 +1,4 @@
-"""Load the packed dataset (dataset/joints_25fps.npz + dataset/clips.csv). No Oscar needed.
+"""Load the packed dataset (dataset/ours/joints_25fps.npz + dataset/ours/clips.csv). No Oscar needed.
 
   from dataset import load_dataset
   train = load_dataset("train")          # list of dicts
@@ -11,11 +11,10 @@ Coordinates are raw pixels; normalising (e.g. by hip center and torso length) is
 import os
 import numpy as np, pandas as pd
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dataset")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dataset", "ours")
 
 
 def load_dataset(split=None, root=ROOT, drop_invalid=True, joints="joints_25fps.npz"):
-    """joints="joints_rife100_test.npz" gives the same test jumps with RIFE 100 fps joints."""
     z = np.load(os.path.join(root, joints))
     kpts, offs = z["kpts"], z["offsets"]
     idx = {n: i for i, n in enumerate(z["names"])}

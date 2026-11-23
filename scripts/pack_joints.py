@@ -1,12 +1,12 @@
 """Pack all per-clip joint files into ONE small file for GitHub, so teammates can train without Oscar.
 
-  python scripts/pack_joints.py            # -> dataset/joints_25fps.npz + dataset/clips.csv
+  python scripts/pack_joints.py            # -> dataset/ours/joints_25fps.npz + dataset/ours/clips.csv
   python scripts/pack_joints.py --joints ~/skate/data/joints_rife --split test --name joints_rife100_test.npz
 
 Inside joints_25fps.npz:
   kpts    (total_frames, 17, 3) float16   x, y (pixels) and confidence, all clips stacked; NaN = no person
   offsets (n_clips + 1,)        int64     clip i is kpts[offsets[i]:offsets[i+1]]
-  names   (n_clips,)            str       same order as dataset/clips.csv
+  names   (n_clips,)            str       same order as dataset/ours/clips.csv
   width, height, fps (n_clips,)
 Use load_dataset() below (or scripts/dataset.py) instead of reading it by hand.
 """
@@ -18,7 +18,7 @@ def main():
     d = os.path.expanduser("~/skate/data")
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=f"{d}/clips.csv"); ap.add_argument("--joints", default=f"{d}/joints")
-    ap.add_argument("--out", default="dataset")
+    ap.add_argument("--out", default="dataset/ours")
     ap.add_argument("--name", default="joints_25fps.npz"); ap.add_argument("--split", default="")
     args = ap.parse_args(); os.makedirs(args.out, exist_ok=True)
     clips = pd.read_csv(args.csv, keep_default_na=False)

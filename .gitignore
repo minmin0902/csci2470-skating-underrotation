@@ -16,4 +16,4 @@ __pycache__/
 .DS_Store
 data/
 !dataset/
-!dataset/*.npz
+!dataset/**
