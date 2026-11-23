@@ -14,13 +14,15 @@ import numpy as np, pandas as pd
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dataset")
 
 
-def load_dataset(split=None, root=ROOT, drop_invalid=True):
-    z = np.load(os.path.join(root, "joints_25fps.npz"))
+def load_dataset(split=None, root=ROOT, drop_invalid=True, joints="joints_25fps.npz"):
+    """joints="joints_rife100_test.npz" gives the same test jumps with RIFE 100 fps joints."""
+    z = np.load(os.path.join(root, joints))
     kpts, offs = z["kpts"], z["offsets"]
     idx = {n: i for i, n in enumerate(z["names"])}
     clips = pd.read_csv(os.path.join(root, "clips.csv"), keep_default_na=False)
     if split: clips = clips[clips["split"] == split]
     if drop_invalid: clips = clips[clips["invalid"] == 0]
+    clips = clips[clips["name"].isin(idx)]
     out = []
     for r in clips.to_dict("records"):
         i = idx[r["name"]]

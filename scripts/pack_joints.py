@@ -1,6 +1,7 @@
 """Pack all per-clip joint files into ONE small file for GitHub, so teammates can train without Oscar.
 
   python scripts/pack_joints.py            # -> dataset/joints_25fps.npz + dataset/clips.csv
+  python scripts/pack_joints.py --joints ~/skate/data/joints_rife --split test --name joints_rife100_test.npz
 
 Inside joints_25fps.npz:
   kpts    (total_frames, 17, 3) float16   x, y (pixels) and confidence, all clips stacked; NaN = no person
@@ -18,8 +19,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=f"{d}/clips.csv"); ap.add_argument("--joints", default=f"{d}/joints")
     ap.add_argument("--out", default="dataset")
+    ap.add_argument("--name", default="joints_25fps.npz"); ap.add_argument("--split", default="")
     args = ap.parse_args(); os.makedirs(args.out, exist_ok=True)
     clips = pd.read_csv(args.csv, keep_default_na=False)
+    if args.split: clips = clips[clips["split"] == args.split]
     keep, parts, offs, W, H, F = [], [], [0], [], [], []
     for n in clips["name"]:
         p = os.path.join(args.joints, f"{n}.npz")
@@ -28,10 +31,11 @@ def main():
         parts.append(z["kpts"].astype(np.float16)); offs.append(offs[-1] + len(z["kpts"]))
         keep.append(n); W.append(int(z["width"])); H.append(int(z["height"])); F.append(float(z["fps"]))
     clips = clips[clips["name"].isin(keep)]
-    out = os.path.join(args.out, "joints_25fps.npz")
+    out = os.path.join(args.out, args.name)
     np.savez_compressed(out, kpts=np.concatenate(parts), offsets=np.array(offs, np.int64), names=np.array(keep),
                         width=np.array(W), height=np.array(H), fps=np.array(F))
-    clips.to_csv(os.path.join(args.out, "clips.csv"), index=False)
+    if not args.split:
+        clips.to_csv(os.path.join(args.out, "clips.csv"), index=False)
     print(f"{len(keep)} clips, {offs[-1]} frames -> {out} ({os.path.getsize(out) / 1e6:.1f} MB)")
 
 

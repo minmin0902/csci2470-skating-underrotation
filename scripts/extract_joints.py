@@ -50,8 +50,11 @@ def main():
     ap.add_argument("--csv", default=f"{d}/clips.csv"); ap.add_argument("--clip_dir", default=f"{d}/clips")
     ap.add_argument("--out", default=f"{d}/joints"); ap.add_argument("--model", default="yolo11x-pose.pt")
     ap.add_argument("--limit", type=int, default=0, help="0 = all clips")
+    ap.add_argument("--split", default="", help="only this split (e.g. test)")
     args = ap.parse_args(); os.makedirs(args.out, exist_ok=True)
-    names = pd.read_csv(args.csv, keep_default_na=False)["name"].tolist()
+    c = pd.read_csv(args.csv, keep_default_na=False)
+    if args.split: c = c[c["split"] == args.split]
+    names = c["name"].tolist()
     if args.limit: names = names[:args.limit]
     model, done, miss = YOLO(args.model), 0, 0
     for n in names:
