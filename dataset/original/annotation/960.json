@@ -1,0 +1,370 @@
+{
+    "competition": "fs_ec_2020_women",
+    "competition_index": 101,
+    "total_segment_score": 94.83,
+    "total_element_score": 44.88,
+    "total_program_component_score(factored)": 50.95,
+    "factor": 1.6,
+    "total_program_component_score_not_factored": 31.84375,
+    "deductions": -1.0,
+    "element_score": [
+        7.79,
+        7.55,
+        5.3,
+        3.91,
+        2.64,
+        3.43,
+        1.98,
+        2.41,
+        0.0,
+        3.85,
+        2.82,
+        3.2
+    ],
+    "component_score_not_factored": [
+        6.68,
+        6.14,
+        6.25,
+        6.39,
+        6.39
+    ],
+    "executed_element": {
+        "element1": {
+            "element": "3Lz+2T",
+            "coarse_class": null,
+            "jump_comb": 1,
+            "bv": 7.2,
+            "judge_score": [
+                0,
+                2,
+                2,
+                1,
+                0,
+                1,
+                1,
+                0,
+                2
+            ],
+            "goe": 0.59,
+            "score_of_pannel": 7.79,
+            "linfo": [
+                0
+            ],
+            "rinfo": [
+                0
+            ],
+            "time": "0-28,0-33"
+        },
+        "element2": {
+            "element": "3F+1Eu+2S",
+            "coarse_class": null,
+            "jump_comb": 2,
+            "bv": 7.1,
+            "judge_score": [
+                1,
+                1,
+                1,
+                0,
+                1,
+                1,
+                1,
+                0,
+                2
+            ],
+            "goe": 0.45,
+            "score_of_pannel": 7.55,
+            "linfo": [
+                0
+            ],
+            "minfo": [
+                0
+            ],
+            "rinfo": [
+                0
+            ],
+            "time": "0-50,0-55"
+        },
+        "element3": {
+            "element": "3F",
+            "coarse_class": null,
+            "jump_comb": 0,
+            "bv": 5.3,
+            "judge_score": [
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                -1,
+                1
+            ],
+            "goe": 0.0,
+            "score_of_pannel": 5.3,
+            "info": "!",
+            "time":"1-11,1-14"
+        },
+        "element4": {
+            "element": "3Lz",
+            "coarse_class": null,
+            "jump_comb": 0,
+            "bv": 4.72,
+            "judge_score": [
+                -2,
+                -3,
+                -2,
+                -1,
+                -1,
+                -2,
+                -2,
+                -2,
+                -1
+            ],
+            "goe": -0.81,
+            "score_of_pannel": 3.91,
+            "info": "e",
+            "time":"1-26,1-29"
+        },
+        "element5": {
+            "element": "3T",
+            "coarse_class": null,
+            "jump_comb": 0,
+            "bv": 3.36,
+            "judge_score": [
+                -2,
+                -2,
+                -2,
+                -1,
+                -2,
+                -2,
+                -2,
+                -3,
+                -3
+            ],
+            "goe": -0.72,
+            "score_of_pannel": 2.64,
+            "info": "<",
+            "time":"1-44,1-47"
+        },
+        "element6": {
+            "element": "ChSq1",
+            "coarse_class": "sequence",
+            "jump_comb": -1,
+            "bv": 3.0,
+            "judge_score": [
+                -1,
+                2,
+                1,
+                0,
+                0,
+                1,
+                2,
+                2,
+                0
+            ],
+            "goe": 0.43,
+            "score_of_pannel": 3.43,
+            "info": -1,
+            "time":"1-49,2-14"
+        },
+        "element7": {
+            "element": "2A",
+            "coarse_class": null,
+            "jump_comb": 0,
+            "bv": 3.63,
+            "judge_score": [
+                -5,
+                -5,
+                -5,
+                -5,
+                -5,
+                -5,
+                -5,
+                -5,
+                -5
+            ],
+            "goe": -1.65,
+            "score_of_pannel": 1.98,
+            "info": 0,
+            "time":"2-16,2-19"
+        },
+        "element8": {
+            "element": "FCCoSp3",
+            "coarse_class": "spin",
+            "jump_comb": -1,
+            "bv": 2.25,
+            "judge_score": [
+                1,
+                2,
+                2,
+                0,
+                0,
+                0,
+                1,
+                1,
+                0
+            ],
+            "goe": 0.16,
+            "score_of_pannel": 2.41,
+            "info": ["V"],
+            "time":"2-21,2-34"
+        },
+        "element9": {
+            "element": "1A",
+            "coarse_class": null,
+            "jump_comb": 0,
+            "bv": 0.0,
+            "judge_score": [
+                -6,
+                -6,
+                -6,
+                -6,
+                -6,
+                -6,
+                -6,
+                -6,
+                -6
+            ],
+            "goe": 0.0,
+            "score_of_pannel": 0.0,
+            "info": "<<",
+            "time":"2-46,2-48"
+        },
+        "element10": {
+            "element": "CCoSp4",
+            "coarse_class": "spin",
+            "jump_comb": -1,
+            "bv": 3.5,
+            "judge_score": [
+                0,
+                2,
+                3,
+                1,
+                1,
+                2,
+                1,
+                0,
+                0
+            ],
+            "goe": 0.35,
+            "score_of_pannel": 3.85,
+            "info": -1,
+            "time":"2-48,3-07"
+        },
+        "element11": {
+            "element": "StSq2",
+            "coarse_class": "sequence",
+            "jump_comb": -1,
+            "bv": 2.6,
+            "judge_score": [
+                1,
+                1,
+                1,
+                0,
+                0,
+                1,
+                1,
+                1,
+                1
+            ],
+            "goe": 0.22,
+            "score_of_pannel": 2.82,
+            "info": -1,
+            "time":"3-09,3-45"
+        },
+        "element12": {
+            "element": "LSp4",
+            "coarse_class": "spin",
+            "jump_comb": -1,
+            "bv": 2.7,
+            "judge_score": [
+                2,
+                3,
+                3,
+                1,
+                1,
+                2,
+                2,
+                2,
+                1
+            ],
+            "goe": 0.5,
+            "score_of_pannel": 3.2,
+            "info": -1,
+            "time":"3-47,4-02"
+        }
+    },
+    "program_component": {
+        "skating_skills": {
+            "judge_score": [
+                6.75,
+                6.75,
+                6.75,
+                6.75,
+                6.75,
+                6.5,
+                6.75,
+                6.5,
+                6.0
+            ],
+            "score_of_pannel": 6.68
+        },
+        "transitions": {
+            "judge_score": [
+                6.5,
+                6.75,
+                6.25,
+                6.0,
+                5.5,
+                6.25,
+                6.0,
+                6.5,
+                5.5
+            ],
+            "score_of_pannel": 6.14
+        },
+        "performance": {
+            "judge_score": [
+                6.75,
+                6.5,
+                6.5,
+                5.75,
+                5.75,
+                6.5,
+                6.25,
+                6.5,
+                5.5
+            ],
+            "score_of_pannel": 6.25
+        },
+        "composition": {
+            "judge_score": [
+                6.5,
+                6.5,
+                6.5,
+                6.25,
+                6.25,
+                6.5,
+                6.25,
+                6.75,
+                5.75
+            ],
+            "score_of_pannel": 6.39
+        },
+        "interpretation": {
+            "judge_score": [
+                6.5,
+                6.5,
+                7.0,
+                6.0,
+                6.0,
+                6.5,
+                6.5,
+                6.75,
+                5.5
+            ],
+            "score_of_pannel": 6.39
+        }
+    }
+}

@@ -1,0 +1,172 @@
+{
+    "competition":"fs_ec_2022_men",
+    "competition_index":75,
+    "total_segment_score":112.47,
+    "total_element_score":52.03,
+    "total_program_component_score(factored)":62.44,
+    "factor":2.0,
+    "total_program_component_score_not_factored":31.22,
+    "deductions":-2.0,
+    "element_score":[1.65,0.00,10.48,3.77,3.43,3.54,8.32,8.26,2.14,3.54,3.43,3.47],
+    "component_score_not_factored":[6.43,6.00,6.07,6.36,6.36],
+    "executed_element":{
+        "element1":{
+			"element":"3A",
+			"coarse_class":"jump",
+			"jump_comb":0,
+			"bv":3.30,
+			"judge_score":[-5, -5, -5, -5, -5, -5, -5, -5, -5],
+			"goe":-1.65,
+			"score_of_pannel":1.65,
+			"info":["<<"],
+			"time":"0-23,0-27"
+		},
+		"element2":{
+			"element":"1Lo",
+			"coarse_class":"jump",
+			"jump_comb":0,
+			"bv":0.00,
+			"judge_score":[-6, -6, -6, -6, -6, -6, -6, -6, -6],
+			"goe":0.00,
+			"score_of_pannel":0.00,
+			"info":["<<"],
+			"time":"0-44,0-47"
+		},
+		"element3":{
+			"element":"3F+1Eu+3S",
+			"coarse_class":"jump",
+			"jump_comb":2,
+			"bv":10.10,
+			"judge_score":[0, 0, 0, 1, 1, 1, 1, 1, 1],
+			"goe":0.38,
+			"score_of_pannel":10.48,
+			"linfo":0,
+            "minfo":0,
+			"rinfo":0,
+			"time":"1-02,1-07"
+		},
+		"element4":{
+			"element":"2A",
+			"coarse_class":"jump",
+			"jump_comb":0,
+			"bv":3.30,
+			"judge_score":[1, 1, 1, 2, 1, 1, 2, 2, 2],
+			"goe":0.47,
+			"score_of_pannel":3.77,
+			"info":0,
+			"time":"1-18,1-21"
+		},
+		"element5":{
+			"element":"FSSp4",
+			"coarse_class":"spin",
+			"jump_comb":-1,
+			"bv":3.00,
+			"judge_score":[1, 1, 2, 1, 1, 2, 2, 2, 1],
+			"goe":0.43,
+			"score_of_pannel":3.43,
+			"info":-1,
+			"time":"1-22,1-35"
+		},
+		"element6":{
+			"element":"3Lz",
+			"coarse_class":"jump",
+			"jump_comb":0,
+			"bv":6.49,
+			"judge_score":[-5, -5, -5, -5, -5, -5, -5, -5, -5],
+			"goe":-2.95,
+			"score_of_pannel":3.54,
+			"info":["x"],
+			"time":"2-03,2-07"
+		},
+		"element7":{
+			"element":"3F+3T",
+			"coarse_class":"jump",
+			"jump_comb":1,
+			"bv":9.53,
+			"judge_score":[-3, -2, -3, -1, -2, -3, -2, -2, -2],
+			"goe":-1.21,
+			"score_of_pannel":8.32,
+			"linfo":["x"],
+            "rinfo":["<","x"],
+			"time":"2-20,2-25"
+		},
+		"element8":{
+			"element":"3Lz+2T",
+			"coarse_class":"jump",
+			"jump_comb":1,
+			"bv":7.92,
+			"judge_score":[0, 0, 1, 1, 0, 1, 1, 1, 0],
+			"goe":0.34,
+			"score_of_pannel":8.26,
+			"linfo":["x"],
+            "rinfo":["x"],
+			"time":"2-34,2-39"
+		},
+		"element9":{
+			"element":"FCCoSp1",
+			"coarse_class":"spin",
+			"jump_comb":-1,
+			"bv":2.00,
+			"judge_score":[1, 1, 1, 0, 0, 2, 1, 1, 0],
+			"goe":0.14,
+			"score_of_pannel":2.14,
+			"info":-1,
+			"time":"2-39,2-55"
+		},
+        "element10":{
+			"element":"StSq3",
+			"coarse_class":"sequence",
+			"jump_comb":-1,
+			"bv":3.30,
+			"judge_score":[0, 0, 1, 0, 1, 1, 2, 1, 1],
+			"goe":0.24,
+			"score_of_pannel":3.54,
+			"info":-1,
+			"time":"2-55,3-32"
+		},
+        "element11":{
+			"element":"ChSq1",
+			"coarse_class":"sequence",
+			"jump_comb":-1,
+			"bv":3.00,
+			"judge_score":[1, 0, 0, 0, 1, 1, 2, 2, 1],
+			"goe":0.43,
+			"score_of_pannel":3.43,
+			"info":-1,
+			"time":"3-32,3-47"
+		},
+        "element12":{
+			"element":"CCoSp3",
+			"coarse_class":"spin",
+			"jump_comb":-1,
+			"bv":3.00,
+			"judge_score":[2, 1, 1, 2, 1, 2, 2, 2, 1],
+			"goe":0.47,
+			"score_of_pannel":3.47,
+			"info":-1,
+			"time":"3-49,4-07"
+		}
+    },
+    "program_component":{
+        "skating_skills":{
+			"judge_score":[6.25, 6.25, 6.50, 6.50, 6.25, 6.50, 6.75, 6.50, 6.50],
+			"score_of_pannel":6.43
+		},
+		"transitions":{
+			"judge_score":[5.75, 6.00, 5.75, 5.75, 6.25, 6.00, 6.50, 6.25, 6.00],
+			"score_of_pannel":6.00
+		},
+		"performance":{
+			"judge_score":[6.25, 6.00, 5.50, 6.00, 6.50, 6.00, 6.25, 6.00, 6.00],
+			"score_of_pannel":6.07
+		},
+		"composition":{
+			"judge_score":[6.50, 6.25, 6.25, 6.25, 6.50, 6.25, 7.00, 6.50, 6.25],
+			"score_of_pannel":6.36
+		},
+		"interpretation":{
+			"judge_score":[6.50, 6.00, 6.25, 6.25, 6.50, 6.50, 6.50, 6.25, 6.25],
+			"score_of_pannel":6.36
+		}
+    }
+}
