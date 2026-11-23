@@ -1,6 +1,6 @@
 """2D joints for every jump clip (YOLO11x-pose) -> one .npz per clip. This is the model input.
 
-  python scripts/extract_joints.py --csv ~/skate/data/clips.csv \
+  python scripts/data/extract_joints.py --csv ~/skate/data/clips.csv \
          --clip_dir ~/skate/data/clips --out ~/skate/data/joints
 
 Each file  joints/<name>.npz :

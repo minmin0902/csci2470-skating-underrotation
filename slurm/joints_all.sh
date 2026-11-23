@@ -8,4 +8,4 @@
 #SBATCH -o logs/%x_%j.out
 # 17 joints per frame for every clip. Safe to re-submit: finished clips are skipped.
 source slurm/env.sh
-python scripts/extract_joints.py
+python scripts/data/extract_joints.py

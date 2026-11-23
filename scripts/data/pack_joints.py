@@ -1,14 +1,13 @@
 """Pack all per-clip joint files into ONE small file for GitHub, so teammates can train without Oscar.
 
-  python scripts/pack_joints.py            # -> dataset/ours/joints_25fps.npz + dataset/ours/clips.csv
-  python scripts/pack_joints.py --joints ~/skate/data/joints_rife --split test --name joints_rife100_test.npz
+  python scripts/data/pack_joints.py            # -> dataset/ours/joints_25fps.npz + dataset/ours/clips.csv
 
 Inside joints_25fps.npz:
   kpts    (total_frames, 17, 3) float16   x, y (pixels) and confidence, all clips stacked; NaN = no person
   offsets (n_clips + 1,)        int64     clip i is kpts[offsets[i]:offsets[i+1]]
   names   (n_clips,)            str       same order as dataset/ours/clips.csv
   width, height, fps (n_clips,)
-Use load_dataset() below (or scripts/dataset.py) instead of reading it by hand.
+Use load_dataset() below (or scripts/data/dataset.py) instead of reading it by hand.
 """
 import argparse, os, shutil
 import numpy as np, pandas as pd

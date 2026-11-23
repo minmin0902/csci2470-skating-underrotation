@@ -6,4 +6,4 @@
 #SBATCH -o logs/%x_%j.out
 # Cut every solo jump (CPU only). Safe to re-submit: finished clips are skipped.
 source slurm/env.sh
-python scripts/make_clips_finefs.py
+python scripts/data/make_clips_finefs.py

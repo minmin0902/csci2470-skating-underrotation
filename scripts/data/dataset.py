@@ -11,7 +11,7 @@ Coordinates are raw pixels; normalising (e.g. by hip center and torso length) is
 import os
 import numpy as np, pandas as pd
 
-ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "dataset", "ours")
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "dataset", "ours")
 
 
 def load_dataset(split=None, root=ROOT, drop_invalid=True, joints="joints_25fps.npz"):

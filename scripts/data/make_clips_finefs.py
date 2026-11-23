@@ -1,6 +1,6 @@
 """Cut every solo jump out of the FineFS program videos and write the label table.
 
-  python scripts/make_clips_finefs.py --ann ~/skate/FineFS/annotation --video ~/skate/FineFS/video \
+  python scripts/data/make_clips_finefs.py --ann ~/skate/FineFS/annotation --video ~/skate/FineFS/video \
          --out_dir ~/skate/data/clips --csv ~/skate/data/clips.csv
 
 - FineFS times are whole seconds ("1-25,1-27"), so we pad 1 s before and after to keep takeoff and landing.

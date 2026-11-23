@@ -8,4 +8,4 @@
 #SBATCH -o logs/%x_%j.out
 # 2D pose + rotation count on the original 25 fps clips
 source slurm/env.sh
-python scripts/pilot_v4.py --clips clips.csv --clip_dir clips --out results_v4_25
+python pilots/scripts/pilot_v4.py --clips clips.csv --clip_dir clips --out results_v4_25
