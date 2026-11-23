@@ -2,6 +2,35 @@
 
 CSCI 2470 Deep Learning final project (Brown, Fall 2026)
 
+## File structure
+
+```
+dataset/                    ready-to-use training data (no Oscar needed)
+  clips.csv                 one row per solo jump: name, split, jump, rotations, judges' mark, label, invalid
+  joints_25fps.npz          2D joints for every clip (17 COCO joints, x/y/confidence per frame)
+  joints_rife100_test.npz   same, but test set only at 100 fps (RIFE), for the frame-rate ablation
+scripts/
+  make_clips_finefs.py      cut each solo jump out of the FineFS program videos -> clips + clips.csv
+  extract_joints.py         YOLO11x-pose on every frame, follow the skater -> one .npz per clip
+  pack_joints.py            pack all per-clip .npz files into one file in dataset/
+  dataset.py                load_dataset("train" / "test") -> list of {kpts, label, ...}
+  rife_interp.py            RIFE frame interpolation, 25 fps -> 100 fps
+  rot3d.py                  pilot 1: rotation from FineFS 3D joints
+  pilot_v1.py ... v4.py     pilot 2-4: count rotations from 2D shoulder/hip flips (v4 = current)
+  compare_results.py        compare two pilot runs (accuracy, fixed/broken, McNemar test)
+slurm/                      Oscar jobs
+  env.sh                    load Python + venv (edit for your account)
+  cut_all.sh                cut all solo jumps
+  joints_all.sh             2D joints for all clips (25 fps)
+  rife_test.sh              RIFE 100 fps for the test clips
+  joints_rife.sh            2D joints for the RIFE test clips
+  small_test_clips.sh       small (480p) test clips for quick viewing
+  rot3d.sh, pose_25.sh, ffmpeg_100.sh, rife_100.sh   pilot jobs
+requirements.txt
+```
+
+The videos themselves (FineFS programs and our cut clips) are too big for GitHub, see [Getting the data](#getting-the-data).
+
 ## (a) Task and data
 
 **Data: FineFS.** 1,167 videos from ISU international competitions (25 fps broadcast videos), with:
@@ -134,6 +163,7 @@ train, test = load_dataset("train"), load_dataset("test")   # '*' invalid jumps 
 x, y = train[0]["kpts"], train[0]["label"]                   # (frames, 17, 3), 'ok' / 'q' / '<' / '<<'
 ```
 To rebuild it on Oscar: `python scripts/pack_joints.py`.
+For the 100 fps test joints: `load_dataset("test", joints="joints_rife100_test.npz")`. We only use these to re-score the rule baseline at 25 vs 100 fps (models are trained on 25 fps).
 
 ## Run (Oscar)
 
@@ -151,7 +181,10 @@ python scripts/compare_results.py results_v4_25/results.csv results_v4_rife/resu
 
 FineFS ([GitHub](https://github.com/yanliji/FineFS-dataset)) is shared on [Baidu Drive](https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg) (extract code `hri6`). About 48 GB in total (videos 46 GB).
 
-**Easiest:** I'll give you all read access to my copy on Oscar (`/users/mkim341/skate/FineFS`), so you don't need to download it to your own computer!
+**Easiest:**
+- Joints + labels are already in `dataset/` in this repo, so for training you don't need any videos.
+- The cut jump clips (2,934 clips, full quality, ~3.9 GB) + `clips.csv` are in our shared Google Drive folder: `2470 team project/skate/clips`.
+- Oscar home folders can't be shared with other users, so if you need the full program videos, download them yourself (below).
 
 **Download yourself (on Oscar):**
 1. You can use your 百度网盘 account, but SVIP is needed for usable download speed.
