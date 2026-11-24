@@ -5,7 +5,7 @@ FineFS 3D joints look like 2D->3D "lifting", which can't tell front from back. S
 image crop, so it might see front vs back better.
 
 We pass our own skater box from the 2D extraction (joints/<name>.npz), so no person detector is needed.
-Run it from inside the sam-3d-body repo (it imports notebook.utils from there):
+It imports notebook.utils from the sam-3d-body repo (set SAM3D_REPO if it isn't at ~/sam-3d-body):
 
   cd ~/sam-3d-body && python ~/csci2470-skating-underrotation/scripts/data/extract_3d_sam3db.py --limit 200
 
@@ -16,7 +16,7 @@ Each file  joints3d_sam3db/<name>.npz :
   yaw     (T,)       facing angle around the vertical axis, unwrapped (degrees)
 At the end it prints the same quick check as pilot A (turned / planned for clean jumps).
 """
-import argparse, inspect, os
+import argparse, inspect, os, sys
 import cv2, numpy as np, pandas as pd
 
 
@@ -62,6 +62,10 @@ def max_turn(yaw, fps=25.0, win=0.8):
 
 
 def load_estimator(repo_id):
+    # notebook/ and sam_3d_body/ live in the sam-3d-body repo; running a script only puts the script's own
+    # folder on the import path, so add the repo (SAM3D_REPO, default ~/sam-3d-body) explicitly
+    repo = os.path.expanduser(os.environ.get("SAM3D_REPO", "~/sam-3d-body"))
+    if repo not in sys.path: sys.path.insert(0, repo)
     from notebook.utils import setup_sam_3d_body
     # we give our own boxes, so turn off the detector / segmentor / FOV model if the function allows it
     params = inspect.signature(setup_sam_3d_body).parameters

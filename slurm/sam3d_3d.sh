@@ -12,4 +12,5 @@ module load python/3.11.11-5e66
 source ~/sam3d_env/bin/activate
 REPO=~/csci2470-skating-underrotation
 cd ~/sam-3d-body
+export SAM3D_REPO=~/sam-3d-body PYTHONPATH=~/sam-3d-body:$PYTHONPATH
 python $REPO/scripts/data/extract_3d_sam3db.py --limit ${LIMIT:-200}
