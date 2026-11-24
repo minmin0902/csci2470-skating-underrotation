@@ -4,14 +4,15 @@ Idea from Bai et al. 2018 (https://github.com/locuslab/TCN): stacked 1D convolut
 growing dilation (1, 2, 4, ...), so the top layer sees the whole jump. We use non-causal convs
 (we see the whole clip at once), masked mean+max pooling over time, and one output logit.
 
-  python scripts/models/tcn.py                 # 3 seeds, prints test results
-  python scripts/models/tcn.py --epochs 5      # quick check
+  python scripts/models/tcn.py                                  # 2D (our YOLO joints), 3 seeds
+  python scripts/models/tcn.py --joints joints3d_finefs.npz      # same model on FineFS 3D joints
+  python scripts/models/tcn.py --epochs 5                        # quick check
 """
 import argparse, json, os, time
 import numpy as np
 import torch, torch.nn as nn
 
-from common import load_dataset, make_arrays, val_split, best_threshold, scores, baselines, FLIP
+from common import load_dataset, make_arrays, val_split, best_threshold, scores, baselines, FORMATS, guess_format
 
 
 class Block(nn.Module):
@@ -39,6 +40,9 @@ class TCN(nn.Module):
         mean = (h * m).sum(-1) / m.sum(-1).clamp(min=1)
         mx = h.masked_fill(m == 0, -1e9).max(-1).values
         return self.head(torch.cat([mean, mx], 1)).squeeze(1)
+
+
+FLIP = FORMATS["coco2d"]["flip"]
 
 
 def augment(x):
@@ -95,12 +99,22 @@ def main():
     ap.add_argument("--hidden", type=int, default=64)
     ap.add_argument("--levels", type=int, default=6)
     ap.add_argument("--drop", type=float, default=0.2)
-    ap.add_argument("--out", default="results/tcn.json")
+    ap.add_argument("--joints", default="joints_25fps.npz", help="file in dataset/ours/ (e.g. joints3d_finefs.npz)")
+    ap.add_argument("--fmt", default="", help="coco2d or h36m3d (default: guessed from the file name)")
+    ap.add_argument("--same_clips_as", default="", help="only use clips that also exist in this joints file (fair 2D vs 3D)")
+    ap.add_argument("--out", default="")
     a = ap.parse_args()
+    global FLIP
+    fmt = a.fmt or guess_format(a.joints); FLIP = FORMATS[fmt]["flip"]
+    out_path = a.out or f"results/tcn_{os.path.splitext(a.joints)[0]}.json"
 
-    train_rows, test_rows = load_dataset("train"), load_dataset("test")
+    train_rows, test_rows = load_dataset("train", joints=a.joints), load_dataset("test", joints=a.joints)
+    if a.same_clips_as:
+        other = {r["name"] for r in load_dataset(joints=a.same_clips_as)}
+        train_rows = [r for r in train_rows if r["name"] in other]; test_rows = [r for r in test_rows if r["name"] in other]
     tr_rows, va_rows = val_split(train_rows)
-    tr, va, te = make_arrays(tr_rows), make_arrays(va_rows), make_arrays(test_rows)
+    tr, va, te = make_arrays(tr_rows, fmt), make_arrays(va_rows, fmt), make_arrays(test_rows, fmt)
+    print(f"joints: {a.joints} ({fmt})")
     print(f"train {len(tr_rows)} / val {len(va_rows)} / test {len(test_rows)} jumps, "
           f"under-rotated: {tr[2].mean():.1%} / {va[2].mean():.1%} / {te[2].mean():.1%}")
 
@@ -122,8 +136,8 @@ def main():
     print(f"{'TCN (mean of ' + str(a.seeds) + ')':18s}{m['pr_auc']:8.3f}{m['roc_auc']:9.3f}{m['precision']:7.2f}{m['recall']:8.2f}{m['f1']:6.2f}")
     print(f"{'  ± std':18s}{sd['pr_auc']:8.3f}{sd['roc_auc']:9.3f}{sd['precision']:7.2f}{sd['recall']:8.2f}{sd['f1']:6.2f}")
 
-    os.makedirs(os.path.dirname(a.out), exist_ok=True)
-    json.dump(out, open(a.out, "w"), indent=1, default=float)
+    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    json.dump(out, open(out_path, "w"), indent=1, default=float)
 
 
 if __name__ == "__main__":

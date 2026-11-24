@@ -9,9 +9,22 @@ from sklearn.metrics import average_precision_score, roc_auc_score, precision_re
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data"))
 from dataset import load_dataset  # noqa: E402
 
-# COCO 17 joints: 0 nose, 1-4 eyes/ears, 5/6 shoulders, 7/8 elbows, 9/10 wrists, 11/12 hips, 13/14 knees, 15/16 ankles
-FLIP = [0, 2, 1, 4, 3, 6, 5, 8, 7, 10, 9, 12, 11, 14, 13, 16, 15]   # left <-> right
+# Two joint formats, both 17 joints x 3 numbers per frame:
+#  "coco2d" (joints_25fps.npz, our YOLO): x, y pixels + confidence
+#     0 nose, 1-4 eyes/ears, 5/6 shoulders, 7/8 elbows, 9/10 wrists, 11/12 hips, 13/14 knees, 15/16 ankles
+#  "h36m3d" (joints3d_finefs.npz, FineFS): x, y, z
+#     0 pelvis, 1-3 R hip/knee/ankle, 4-6 L hip/knee/ankle, 7 spine, 8 thorax, 9 neck, 10 head,
+#     11-13 L shoulder/elbow/wrist, 14-16 R shoulder/elbow/wrist
+FORMATS = {
+    "coco2d": dict(flip=[0, 2, 1, 4, 3, 6, 5, 8, 7, 10, 9, 12, 11, 14, 13, 16, 15], hip=[11, 12], top=[5, 6], ndim=2),
+    "h36m3d": dict(flip=[0, 4, 5, 6, 1, 2, 3, 7, 8, 9, 10, 14, 15, 16, 11, 12, 13], hip=[0], top=[8], ndim=3),
+}
+FLIP = FORMATS["coco2d"]["flip"]                                    # kept for old code
 MAX_T = 225                                                         # longest clip (9 s at 25 fps)
+
+
+def guess_format(joints_file):
+    return "h36m3d" if "3d" in os.path.basename(joints_file) else "coco2d"
 
 
 def is_under(label):
@@ -31,23 +44,24 @@ def fill_nan(k):
     return flat.reshape(k.shape)
 
 
-def normalize(k):
-    """(T,17,3) pixels -> (T,17,3): x,y centered on the hip middle every frame, scaled by torso length."""
-    k = fill_nan(k)
-    xy, conf = k[..., :2], k[..., 2:]
-    hip = xy[:, [11, 12]].mean(1, keepdims=True)
-    sho = xy[:, [5, 6]].mean(1, keepdims=True)
-    torso = np.median(np.linalg.norm((sho - hip)[:, 0], axis=-1))
-    xy = (xy - hip) / max(torso, 1e-3)
-    return np.concatenate([xy, conf], -1).astype(np.float32)
+def normalize(k, fmt="coco2d"):
+    """(T,17,3) -> (T,17,3): positions centered on the hips every frame, scaled by torso length.
+    2D keeps the confidence as the 3rd number; 3D keeps x, y, z."""
+    f = FORMATS[fmt]; k = fill_nan(k); d = f["ndim"]
+    pos, rest = k[..., :d], k[..., d:]
+    hip = pos[:, f["hip"]].mean(1, keepdims=True)
+    top = pos[:, f["top"]].mean(1, keepdims=True)
+    torso = np.median(np.linalg.norm((top - hip)[:, 0], axis=-1))
+    pos = (pos - hip) / max(torso, 1e-6)
+    return np.concatenate([pos, rest], -1).astype(np.float32)
 
 
-def make_arrays(rows):
+def make_arrays(rows, fmt="coco2d"):
     """-> X (N, MAX_T, 51), mask (N, MAX_T), y (N,)"""
     X = np.zeros((len(rows), MAX_T, 17, 3), np.float32)
     M = np.zeros((len(rows), MAX_T), np.float32)
     for i, r in enumerate(rows):
-        k = normalize(r["kpts"])[:MAX_T]
+        k = normalize(r["kpts"], fmt)[:MAX_T]
         X[i, :len(k)] = k
         M[i, :len(k)] = 1
     y = np.array([is_under(r["label"]) for r in rows], np.float32)
