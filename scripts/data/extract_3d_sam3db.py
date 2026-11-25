@@ -8,15 +8,19 @@ We pass our own skater box from the 2D extraction (joints/<name>.npz), so no per
 It imports notebook.utils from the sam-3d-body repo (set SAM3D_REPO if it isn't at ~/sam-3d-body):
 
   cd ~/sam-3d-body && python ~/csci2470-skating-underrotation/scripts/data/extract_3d_sam3db.py --limit 200
+  sbatch slurm/sam3d_all.sh          # all clips, split into 15 jobs (--shard i --nshards 15)
 
 Each file  joints3d_sam3db/<name>.npz :
   kp3d    (T, K, 3)  3D keypoints in camera space; NaN where no box
-  orient  (T, 3, 3)  root (body) rotation -> which way the body faces
+  kp3d is MHR70 order: 0 nose, 1-4 eyes/ears, 5/6 L/R shoulder, 7/8 L/R elbow, 9/10 L/R hip,
+                      11/12 L/R knee, 13/14 L/R ankle, 15-20 feet, 21-41 right hand (41 wrist), 42-62 left hand (62 wrist)
+  global_rot (T, D)  body rotation the model gives, flattened as it comes (pilot files from before this change don't have it)
   cam_t   (T, 3)
-  yaw     (T,)       facing angle around the vertical axis, unwrapped (degrees)
+  yaw     (T,)       facing angle around the vertical axis from the hip line, unwrapped (degrees)
 At the end it prints the same quick check as pilot A (turned / planned for clean jumps).
+Note: pred_global_rots[0] does NOT change over time (we tried, the yaw was 0 everywhere), so we use the hips.
 """
-import argparse, inspect, os, sys
+import argparse, contextlib, inspect, io, os, sys
 import cv2, numpy as np, pandas as pd
 
 
@@ -36,23 +40,16 @@ def fill_boxes(box):
     return box, ok
 
 
-def yaw_deg(orient, col):
-    """Facing angle around the camera's vertical (y) axis, from one horizontal body axis. NaN frames stay NaN."""
-    yaw = np.full(len(orient), np.nan, np.float32)
-    v = ~np.isnan(orient[:, 0, 0])
-    if v.sum() < 2: return yaw
-    a = orient[v][:, :, col]
-    yaw[v] = np.degrees(np.unwrap(np.arctan2(a[:, 0], a[:, 2])))
+L_HIP, R_HIP = 9, 10
+
+
+def yaw_deg(kp3d):
+    """Facing angle around the camera's vertical (y) axis, from the left-right hip line. NaN frames stay NaN."""
+    yaw = np.full(len(kp3d), np.nan, np.float32)
+    v = kp3d[:, L_HIP] - kp3d[:, R_HIP]; ok = ~np.isnan(v[:, 0])
+    if ok.sum() < 2: return yaw
+    yaw[ok] = np.degrees(np.unwrap(np.arctan2(v[ok, 2], v[ok, 0])))
     return yaw
-
-
-def horizontal_col(orient):
-    """Which body axis lies flattest in the camera's x-z plane (so it turns when the skater spins).
-    Picked from the data, so we don't depend on the body model's axis convention."""
-    v = orient[~np.isnan(orient[:, 0, 0])]
-    if len(v) == 0: return 2
-    flat = np.linalg.norm(v[:, [0, 2], :], axis=1).mean(0)     # per column: size of its x-z part
-    return int(np.argmax(flat))
 
 
 def max_turn(yaw, fps=25.0, win=0.8):
@@ -83,7 +80,8 @@ def predict(est, rgb, box):
     key = "bboxes" if "bboxes" in params else "xyxy"
     kw = {key: box[None].astype(np.float32)}
     if "inference_type" in params: kw["inference_type"] = "body"          # skip the hand decoder (faster)
-    out = est.process_one_image(rgb, **kw)
+    with contextlib.redirect_stdout(io.StringIO()):                      # hide "make sure the input is RGB" every frame
+        out = est.process_one_image(rgb, **kw)
     return out[0] if len(out) else None
 
 
@@ -98,11 +96,15 @@ def main():
     ap.add_argument("--joints2d", default=f"{d}/joints"); ap.add_argument("--out", default=f"{d}/joints3d_sam3db")
     ap.add_argument("--repo_id", default="facebook/sam-3d-body-dinov3")
     ap.add_argument("--limit", type=int, default=0, help="0 = all clips (pilot used the first 200)")
+    ap.add_argument("--shard", type=int, default=0); ap.add_argument("--nshards", type=int, default=1,
+                    help="split the clips into nshards parts and do part number shard (for a Slurm job array)")
     a = ap.parse_args(); os.makedirs(a.out, exist_ok=True)
 
     est = load_estimator(a.repo_id)
     c = pd.read_csv(a.csv, keep_default_na=False)
     if a.limit: c = c.head(a.limit)
+    c = c.iloc[a.shard::a.nshards]
+    print(f"shard {a.shard}/{a.nshards}: {len(c)} clips", flush=True)
     rows, printed = [], False
     for _, r in c.iterrows():
         n = r["name"]; out = os.path.join(a.out, f"{n}.npz")
@@ -111,7 +113,7 @@ def main():
             if not (os.path.exists(j2) and os.path.exists(vid)): continue
             box, ok = fill_boxes(np.load(j2)["box"]); frames = read_video(vid)
             if box is None or not frames: print("no skater box:", n); continue
-            T = min(len(frames), len(box)); kp3d, orient, cam_t = None, np.full((T, 3, 3), np.nan, np.float32), np.full((T, 3), np.nan, np.float32)
+            T = min(len(frames), len(box)); kp3d, grot, cam_t = None, None, np.full((T, 3), np.nan, np.float32)
             for t in range(T):
                 if not ok[t]: continue
                 o = predict(est, cv2.cvtColor(frames[t], cv2.COLOR_BGR2RGB), box[t])
@@ -121,20 +123,22 @@ def main():
                 k3 = np.asarray(get(o, "pred_keypoints_3d"), np.float32)
                 if kp3d is None: kp3d = np.full((T,) + k3.shape, np.nan, np.float32)
                 kp3d[t] = k3
-                rots = get(o, "pred_global_rots")
-                if rots is not None: orient[t] = np.asarray(rots, np.float32).reshape(-1, 3, 3)[0]   # root joint
+                g = get(o, "global_rot")
+                if g is not None:                                              # saved as given (flattened), shape checked later
+                    g = np.asarray(g, np.float32).reshape(-1)
+                    if grot is None: grot = np.full((T, g.size), np.nan, np.float32)
+                    if g.size == grot.shape[1]: grot[t] = g
                 ct = get(o, "pred_cam_t")
                 if ct is not None: cam_t[t] = np.asarray(ct, np.float32).reshape(3)
             if kp3d is None: print("model found nobody:", n); continue
-            col = horizontal_col(orient)
-            np.savez_compressed(out + ".tmp.npz", kp3d=kp3d, orient=orient, cam_t=cam_t, yaw=yaw_deg(orient, col), yaw_axis=col)
+            np.savez_compressed(out + ".tmp.npz", kp3d=kp3d, global_rot=grot if grot is not None else np.zeros((T, 0), np.float32), cam_t=cam_t, yaw=yaw_deg(kp3d))
             os.replace(out + ".tmp.npz", out)
-        y = np.load(out)["yaw"]
+        y = yaw_deg(np.load(out)["kp3d"])                               # from the hips (old pilot files too)
         rows.append((n, r["jump"], float(r["rotations"]), r["label"], max_turn(y)))
         if len(rows) % 25 == 0: print(f"{len(rows)} clips", flush=True)
 
     df = pd.DataFrame(rows, columns=["name", "jump", "rotations", "label", "max_turn_deg"])
-    df.to_csv(os.path.join(a.out, "turn_check.csv"), index=False)
+    df.to_csv(os.path.join(a.out, f"turn_check_{a.shard}.csv" if a.nshards > 1 else "turn_check.csv"), index=False)
     ok = df[df.label == "ok"].dropna()
     ok = ok.assign(ratio=ok.max_turn_deg / (ok.rotations * 360))
     print("\nclean jumps: turned / planned (1.0 = perfect)")

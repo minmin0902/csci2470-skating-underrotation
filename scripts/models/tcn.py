@@ -6,6 +6,7 @@ growing dilation (1, 2, 4, ...), so the top layer sees the whole jump. We use no
 
   python scripts/models/tcn.py                                  # 2D (our YOLO joints), 3 seeds
   python scripts/models/tcn.py --joints joints3d_finefs.npz      # same model on FineFS 3D joints
+  python scripts/models/tcn.py --joints joints3d_sam3db.npz      # same model on SAM 3D Body joints
   python scripts/models/tcn.py --epochs 5                        # quick check
 """
 import argparse, json, os, time
@@ -100,7 +101,7 @@ def main():
     ap.add_argument("--levels", type=int, default=6)
     ap.add_argument("--drop", type=float, default=0.2)
     ap.add_argument("--joints", default="joints_25fps.npz", help="file in dataset/ours/ (e.g. joints3d_finefs.npz)")
-    ap.add_argument("--fmt", default="", help="coco2d or h36m3d (default: guessed from the file name)")
+    ap.add_argument("--fmt", default="", help="coco2d, h36m3d or coco3d (default: guessed from the file name)")
     ap.add_argument("--same_clips_as", default="", help="only use clips that also exist in this joints file (fair 2D vs 3D)")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
