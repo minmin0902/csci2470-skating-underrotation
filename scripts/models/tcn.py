@@ -46,11 +46,12 @@ class TCN(nn.Module):
 
 
 FLIP = FORMATS["coco2d"]["flip"]
+DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")   # GPU on Oscar, CPU anywhere else
 
 
 def augment(x):
     """Mirror the skater (swap left/right joints, flip x). Under-rotation doesn't depend on spin direction."""
-    flip = torch.rand(x.shape[0]) < 0.5
+    flip = torch.rand(x.shape[0], device=x.device) < 0.5
     if flip.any():
         v = x[flip].view(flip.sum(), x.shape[1], 17, 3)[:, :, FLIP].clone()
         v[..., 0] *= -1
@@ -61,21 +62,21 @@ def augment(x):
 @torch.no_grad()
 def predict(model, X, M, bs=256):
     model.eval()
-    return np.concatenate([torch.sigmoid(model(torch.from_numpy(X[i:i + bs]), torch.from_numpy(M[i:i + bs]))).numpy()
+    return np.concatenate([torch.sigmoid(model(torch.from_numpy(X[i:i + bs]).to(DEV), torch.from_numpy(M[i:i + bs]).to(DEV))).cpu().numpy()
                            for i in range(0, len(X), bs)])
 
 
 def run(seed, tr, va, te, a):
     torch.manual_seed(seed); np.random.seed(seed)
-    model = TCN(hidden=a.hidden, levels=a.levels, drop=a.drop)
+    model = TCN(hidden=a.hidden, levels=a.levels, drop=a.drop).to(DEV)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=1e-3)
-    pos_w = torch.tensor((1 - tr[2].mean()) / tr[2].mean())          # ~6: under-rotated jumps are rare
+    pos_w = torch.tensor((1 - tr[2].mean()) / tr[2].mean(), device=DEV)          # ~6: under-rotated jumps are rare
     lossf = nn.BCEWithLogitsLoss(pos_weight=pos_w)
-    Xtr, Mtr, ytr = map(torch.from_numpy, tr)
+    Xtr, Mtr, ytr = (torch.from_numpy(t).to(DEV) for t in tr)
     best, best_state, wait = -1, None, 0
     for ep in range(a.epochs):
         model.train()
-        for idx in torch.randperm(len(Xtr)).split(a.bs):
+        for idx in torch.randperm(len(Xtr), device=DEV).split(a.bs):
             loss = lossf(model(augment(Xtr[idx]), Mtr[idx]), ytr[idx])
             opt.zero_grad(); loss.backward(); opt.step()
         pv = predict(model, *va[:2])
