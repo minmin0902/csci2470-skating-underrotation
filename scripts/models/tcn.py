@@ -8,6 +8,8 @@ growing dilation (1, 2, 4, ...), so the top layer sees the whole jump. We use no
   python scripts/models/tcn.py --joints joints3d_finefs.npz      # same model on FineFS 3D joints
   python scripts/models/tcn.py --joints joints3d_sam3db.npz      # same model on SAM 3D Body joints
   python scripts/models/tcn.py --epochs 5                        # quick check
+  # fair comparison: every model trained and tested on the clips that exist in all four files
+  python scripts/models/tcn.py --joints joints_25fps_fixed.npz --same_clips_as joints_25fps.npz joints_25fps_fixed.npz joints3d_finefs.npz joints3d_sam3db.npz
 """
 import argparse, json, os, time
 import numpy as np
@@ -102,7 +104,7 @@ def main():
     ap.add_argument("--drop", type=float, default=0.2)
     ap.add_argument("--joints", default="joints_25fps.npz", help="file in dataset/ours/ (e.g. joints3d_finefs.npz)")
     ap.add_argument("--fmt", default="", help="coco2d, h36m3d or coco3d (default: guessed from the file name)")
-    ap.add_argument("--same_clips_as", default="", help="only use clips that also exist in this joints file (fair 2D vs 3D)")
+    ap.add_argument("--same_clips_as", nargs="*", default=[], help="only use clips that exist in all these joints files (fair comparison)")
     ap.add_argument("--out", default="")
     a = ap.parse_args()
     global FLIP
@@ -110,8 +112,8 @@ def main():
     out_path = a.out or f"results/tcn_{os.path.splitext(a.joints)[0]}.json"
 
     train_rows, test_rows = load_dataset("train", joints=a.joints), load_dataset("test", joints=a.joints)
-    if a.same_clips_as:
-        other = {r["name"] for r in load_dataset(joints=a.same_clips_as)}
+    for f in a.same_clips_as:
+        other = {r["name"] for r in load_dataset(joints=f)}
         train_rows = [r for r in train_rows if r["name"] in other]; test_rows = [r for r in test_rows if r["name"] in other]
     tr_rows, va_rows = val_split(train_rows)
     tr, va, te = make_arrays(tr_rows, fmt), make_arrays(va_rows, fmt), make_arrays(test_rows, fmt)

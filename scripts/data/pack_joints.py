@@ -33,7 +33,7 @@ def main():
     out = os.path.join(args.out, args.name)
     np.savez_compressed(out, kpts=np.concatenate(parts), offsets=np.array(offs, np.int64), names=np.array(keep),
                         width=np.array(W), height=np.array(H), fps=np.array(F))
-    if not args.split:
+    if not args.split and args.name == "joints_25fps.npz":     # only the main 2D run rewrites clips.csv
         clips.to_csv(os.path.join(args.out, "clips.csv"), index=False)
     print(f"{len(keep)} clips, {offs[-1]} frames -> {out} ({os.path.getsize(out) / 1e6:.1f} MB)")
 
