@@ -1,0 +1,64 @@
+{
+  "architecture": "TCNPlus angles, original masked mean+max",
+  "config": {
+    "vel": false,
+    "angles": true,
+    "hidden": 64,
+    "levels": 6,
+    "drop": 0.2,
+    "lr": 0.001,
+    "bs": 64,
+    "epochs": 60,
+    "patience": 12
+  },
+  "recommended_ensemble_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "input": "joints3d_sam3db.npz (coco3d)",
+  "selection_basis": "Validation only; no further tuning in this bounded study.",
+  "test_evaluated": false,
+  "dropout_or_new_augmentation_tested_here": false,
+  "checkpoints": [
+    {
+      "seed": 0,
+      "path": "confirm5/reused_seed0/angles/seed0.pt",
+      "sha256": "17d268f032871ed2a14032963a5cce28ac63870f29535651c0e042b4cc2f0d18"
+    },
+    {
+      "seed": 1,
+      "path": "confirm5/angles_new/angles/seed1.pt",
+      "sha256": "6594bc0000689468893f6f6f59658352244db5054e315f4049e2d7863af27b5b"
+    },
+    {
+      "seed": 2,
+      "path": "confirm5/angles_new/angles/seed2.pt",
+      "sha256": "f8887ada67a4799db1afb73e70e6303f2320abb5fff21c043228f8da6a6bd406"
+    },
+    {
+      "seed": 3,
+      "path": "confirm5/angles_new/angles/seed3.pt",
+      "sha256": "42db9d24b27b1fd252f9157d5f4f6ff699f39f7805d6956eec221a7e3ab8f44e"
+    },
+    {
+      "seed": 4,
+      "path": "confirm5/angles_new/angles/seed4.pt",
+      "sha256": "43eebdf0923a8dbc72a4f505491203bd5a9da1e2cb831fa64fb03f617e44fc33"
+    }
+  ],
+  "split_manifest": "screen_seed0/manifest.json",
+  "split_manifest_sha256": "c83a325b364eb700636beb23624443a8379e48c4fad3e14740b2a30b96aced51",
+  "upstream_hashes": {
+    "tcn.py": "6bbe3d7d65ba595c575fd9f2d7b9d18537fa4bff5f14875335ab6e727b336715",
+    "tcn_plus.py": "bf92710c9fbcae9aa4d387f3061cb1aec14d28bf0189a7d3391e521244f519f9",
+    "common.py": "432b594a64e9f24b463b690b8ef0f76de42f98bcba09a6766e9751d9b54e78d1"
+  },
+  "data_hashes": {
+    "clips.csv": "645f06b3fb77c0544883dc50316d3b2a34c7560f78e84d6ddf424f591e9ab246",
+    "joints3d_sam3db.npz": "aa1257786b654033edc62bb27dccc60552102879d4d290b246754929bd34e695",
+    "joints_25fps_final.npz": "e7683b7807d78498f942e38b6f04324925623c94cb764d4f1d1add8bc7467949"
+  }
+}

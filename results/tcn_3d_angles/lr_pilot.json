@@ -1,0 +1,178 @@
+{
+  "schema": "tcn3d-lr-study-v1",
+  "protocol": {
+    "reference": "angles mean+max, lr=0.001, five existing matched seeds",
+    "pilot_learning_rates": [
+      0.0003,
+      0.0001
+    ],
+    "pilot_seeds": [
+      0,
+      1
+    ],
+    "changed_hyperparameter": "learning rate only",
+    "extension_rule": "Among settings whose mean paired val AP gain on seeds0/1 is at least 0.01 and whose two individual gains are both nonnegative, extend only the one with highest mean val AP to seeds2/3/4. Break an exact tie in favor of lr=0.0003. If none qualifies, keep reference and stop.",
+    "extension_minimum_mean_gain": 0.01,
+    "all_extended_seeds_retained": true,
+    "final_retention_rule": "Recommend the extended setting only if both its five-seed mean AP and five-model ensemble AP exceed the reference. Otherwise retain lr=0.001. No further tuning or test inference in this task.",
+    "selection_note": "Exploratory tuning on the same validation split; selected configuration's validation score is not an unbiased held-out performance estimate.",
+    "training_budget": {
+      "epochs": 60,
+      "patience": 12,
+      "threads_per_process": 2
+    },
+    "curves": "Log clean train and validation AP/BCE each epoch in eval mode without changing training randomness or BatchNorm state.",
+    "reference_curves": "Historical reference has saved weights and val predictions, not full clean train/val curves. No claim of reconstructed historical curves.",
+    "scope": "No attention, new augmentation, dropout tuning or test inference in this comparison.",
+    "test_evaluated": false
+  },
+  "decision": {
+    "reference_val_ap_seeds0_1": [
+      0.6224174477368963,
+      0.6159286157358108
+    ],
+    "candidates": [
+      {
+        "lr": 0.0003,
+        "val_ap_seeds0_1": [
+          0.560239402595927,
+          0.5623492605341485
+        ],
+        "mean_val_ap": 0.5612943315650377,
+        "paired_deltas": [
+          -0.06217804514096936,
+          -0.05357935520166235
+        ],
+        "mean_paired_delta": -0.057878700171315856,
+        "eligible": false
+      },
+      {
+        "lr": 0.0001,
+        "val_ap_seeds0_1": [
+          0.4915229002661007,
+          0.4859874264376419
+        ],
+        "mean_val_ap": 0.4887551633518713,
+        "paired_deltas": [
+          -0.13089454747079565,
+          -0.1299411892981689
+        ],
+        "mean_paired_delta": -0.13041786838448227,
+        "eligible": false
+      }
+    ],
+    "selected_lr_for_extension": null,
+    "test_scores_computed": false
+  },
+  "summaries": [
+    {
+      "lr": 0.0003,
+      "seeds": [
+        0,
+        1
+      ],
+      "reference_on_same_seeds": {
+        "mean_ap": 0.6191730317363535,
+        "std_ddof0": 0.0032444160005427602,
+        "ensemble_ap": 0.6429417439018474
+      },
+      "tuned": {
+        "mean_ap": 0.5612943315650377,
+        "std_ddof0": 0.0010549289691107466,
+        "ensemble_ap": 0.5942239716151401
+      },
+      "mean_paired_delta": -0.0578787001713158,
+      "ensemble_delta": -0.04871777228670737
+    },
+    {
+      "lr": 0.0001,
+      "seeds": [
+        0,
+        1
+      ],
+      "reference_on_same_seeds": {
+        "mean_ap": 0.6191730317363535,
+        "std_ddof0": 0.0032444160005427602,
+        "ensemble_ap": 0.6429417439018474
+      },
+      "tuned": {
+        "mean_ap": 0.4887551633518713,
+        "std_ddof0": 0.0027677369142293795,
+        "ensemble_ap": 0.5008876159251555
+      },
+      "mean_paired_delta": -0.13041786838448222,
+      "ensemble_delta": -0.14205412797669192
+    }
+  ],
+  "recommended_lr": 0.001,
+  "runs": [
+    {
+      "lr": 0.0003,
+      "seed": 0,
+      "val_ap": 0.560239402595927,
+      "epochs": 39,
+      "best_epoch": 27,
+      "seconds": 539.9973827919748,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false,
+      "best_in_final_five_epochs_at_cap": false,
+      "paired_delta": -0.06217804514096936,
+      "checkpoint_sha256": "fb44453863033b4fe2db2171ce3e3b930aaa94a429768b25b56d635519934464",
+      "source_folder": "lr_tuning/lr3e4_pilot"
+    },
+    {
+      "lr": 0.0003,
+      "seed": 1,
+      "val_ap": 0.5623492605341485,
+      "epochs": 24,
+      "best_epoch": 12,
+      "seconds": 302.27300425001886,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false,
+      "best_in_final_five_epochs_at_cap": false,
+      "paired_delta": -0.05357935520166235,
+      "checkpoint_sha256": "84b38e05e233c925fd4a4b3bbabb1da1c17074acb2847aa77461230ec05f08c9",
+      "source_folder": "lr_tuning/lr3e4_pilot"
+    },
+    {
+      "lr": 0.0001,
+      "seed": 0,
+      "val_ap": 0.4915229002661007,
+      "epochs": 34,
+      "best_epoch": 22,
+      "seconds": 479.570949542016,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false,
+      "best_in_final_five_epochs_at_cap": false,
+      "paired_delta": -0.13089454747079565,
+      "checkpoint_sha256": "26d2ec16a41a12ce326ad0ee418e76572231b513b722b430714f4d145a36a4e1",
+      "source_folder": "lr_tuning/lr1e4_pilot"
+    },
+    {
+      "lr": 0.0001,
+      "seed": 1,
+      "val_ap": 0.4859874264376419,
+      "epochs": 29,
+      "best_epoch": 17,
+      "seconds": 370.0094085840101,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false,
+      "best_in_final_five_epochs_at_cap": false,
+      "paired_delta": -0.1299411892981689,
+      "checkpoint_sha256": "4b4f0df25a6dabb117fdd44f4e06083d90b9ed3ed93c8ef9c2c7160e3c1b9cfa",
+      "source_folder": "lr_tuning/lr1e4_pilot"
+    }
+  ],
+  "val_clips": 238,
+  "val_positive_clips": 31,
+  "checkpoint_predictions_verified": 4,
+  "test_scores_computed": false,
+  "training_trajectory_parity_test_passed": true,
+  "limitations": [
+    "Learning-rate selection used the same small validation set as earlier model selection; not an unbiased final performance estimate.",
+    "Unselected new learning rates only have two seeds; do not compare their two-seed mean against the reference five-seed mean.",
+    "Reference weights and validation predictions are reused; historical clean train/val curves were not available.",
+    "A fixed60-epoch ceiling may be insufficient for a small learning rate. No extra epochs or adaptive search were added.",
+    "A train/validation gap alone does not establish why a model generalizes poorly."
+  ]
+}

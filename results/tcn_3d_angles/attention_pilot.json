@@ -1,0 +1,70 @@
+{
+  "schema": "angles-attention-validation-v1",
+  "seeds": [
+    0
+  ],
+  "metrics": {
+    "angles_mean_ap": 0.6224174477368963,
+    "angles_std_ddof0": 0.0,
+    "attention_mean_ap": 0.5558659054941893,
+    "attention_std_ddof0": 0.0,
+    "paired_mean_delta": -0.06655154224270698,
+    "wins": 0,
+    "losses": 1,
+    "ties": 0,
+    "angles_probability_average_ap": 0.6224174477368963,
+    "attention_probability_average_ap": 0.5558659054941893
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "angles_val_ap": 0.6224174477368963,
+      "angles_attention_val_ap": 0.5558659054941893,
+      "delta_attention_minus_angles": -0.06655154224270698,
+      "attention_epochs": 22
+    }
+  ],
+  "val_clips": 238,
+  "val_positive_clips": 31,
+  "pilot_gate_met": false,
+  "protocol": {
+    "comparison": "angles mean+max versus angles attention+max",
+    "data": "joints3d_sam3db.npz; unchanged program-disjoint train/val split",
+    "pilot_seed": 0,
+    "pilot_reference_angles_val_ap": 0.6224174477368963,
+    "extension_rule": "If seed0 attention exceeds seed0 angles by at least 0.01 val AP, run seeds1-4 with unchanged settings. Otherwise report the one-seed pilot without claiming five-seed evidence.",
+    "extension_minimum_val_ap": 0.6324174477368963,
+    "selection_note": "A validation-screened, budget-gated exploratory experiment; not an independent validation holdout or a significance test.",
+    "all_seeds_retained_if_extended": true,
+    "test_evaluated": false,
+    "additional_parameters": 64,
+    "unchanged": [
+      "angle features",
+      "backbone",
+      "max-pooling branch",
+      "classifier dimensions",
+      "optimizer",
+      "augmentation",
+      "learning rate",
+      "early stopping",
+      "preprocessing"
+    ],
+    "interpretation": "Attention weights act on contextual frame features; they do not prove the model localized takeoff or landing."
+  },
+  "verification": [
+    {
+      "seed": 0,
+      "normalized_attention_entropy_mean": 0.9919207096099854,
+      "checkpoint_predictions_verified": true,
+      "padding_weights_zero": true,
+      "checkpoint_sha256": "72c7a1790456537ea67e2939038e3554c331bca219bd955032a2c090445e4a91"
+    }
+  ],
+  "test_scores_computed": false,
+  "limitations": [
+    "Validation-screened exploratory comparison on one fixed split, not an independent holdout.",
+    "A one-seed pilot cannot establish performance across seeds.",
+    "Attention on contextual TCN features is not verified jump-event localization.",
+    "The original coordinate interpolation and padding mask remain unchanged."
+  ]
+}

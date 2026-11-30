@@ -1,0 +1,9 @@
+{
+  "status": "verified",
+  "prediction_rows": 9516,
+  "unique_prediction_keys": true,
+  "ensemble_csv_metrics_match": true,
+  "frozen_setup_hash_matches": true,
+  "ten_checkpoint_hashes_match": true,
+  "test_not_used_for_model_or_threshold_selection": true
+}

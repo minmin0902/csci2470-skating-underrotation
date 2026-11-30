@@ -1,0 +1,99 @@
+{
+  "schema": "frozen-final-test-protocol-v1",
+  "primary_metric": "Test average precision (AP), five-model equal-probability ensemble.",
+  "comparison": "Plain 3D TCN vs selected angles 3D TCN; both seeds0-4, lr0.001.",
+  "threshold_selection": "Max F1 on val only, using unchanged common.best_threshold; fixed before test inference.",
+  "checkpoints": [
+    {
+      "setting": "baseline",
+      "seed": 0,
+      "checkpoint": "confirm5/reused_seed0/baseline/seed0.pt",
+      "sha256": "dc7defa31e5409cd56cf25fd96303f241c8d0d0ca3770083e55c92718d348764",
+      "val_threshold": 0.7952234148979187
+    },
+    {
+      "setting": "baseline",
+      "seed": 1,
+      "checkpoint": "confirm5/baseline_new/baseline/seed1.pt",
+      "sha256": "e8e0dfbbfec48c33cd837e9e748d642f2a38f80d6b6c5b484c8bc2a39226019d",
+      "val_threshold": 0.5868154168128967
+    },
+    {
+      "setting": "baseline",
+      "seed": 2,
+      "checkpoint": "confirm5/baseline_new/baseline/seed2.pt",
+      "sha256": "45eea2db4beee51d529a94b4feeb6c7f6d57fa198bff4b33cce7d973b9466221",
+      "val_threshold": 0.7923643589019775
+    },
+    {
+      "setting": "baseline",
+      "seed": 3,
+      "checkpoint": "confirm5/baseline_new/baseline/seed3.pt",
+      "sha256": "e0dbe73a02632b93abe398049e083032ec836109c50cda1cccfcac6a25d0c441",
+      "val_threshold": 0.38715142011642456
+    },
+    {
+      "setting": "baseline",
+      "seed": 4,
+      "checkpoint": "confirm5/baseline_new/baseline/seed4.pt",
+      "sha256": "537e64a793b1ec92278dff43be69869e73b0ea4e4d726ff841c71dc40c8b475b",
+      "val_threshold": 0.5726956129074097
+    },
+    {
+      "setting": "angles",
+      "seed": 0,
+      "checkpoint": "confirm5/reused_seed0/angles/seed0.pt",
+      "sha256": "17d268f032871ed2a14032963a5cce28ac63870f29535651c0e042b4cc2f0d18",
+      "val_threshold": 0.6201066374778748
+    },
+    {
+      "setting": "angles",
+      "seed": 1,
+      "checkpoint": "confirm5/angles_new/angles/seed1.pt",
+      "sha256": "6594bc0000689468893f6f6f59658352244db5054e315f4049e2d7863af27b5b",
+      "val_threshold": 0.49634066224098206
+    },
+    {
+      "setting": "angles",
+      "seed": 2,
+      "checkpoint": "confirm5/angles_new/angles/seed2.pt",
+      "sha256": "f8887ada67a4799db1afb73e70e6303f2320abb5fff21c043228f8da6a6bd406",
+      "val_threshold": 0.6301571130752563
+    },
+    {
+      "setting": "angles",
+      "seed": 3,
+      "checkpoint": "confirm5/angles_new/angles/seed3.pt",
+      "sha256": "42db9d24b27b1fd252f9157d5f4f6ff699f39f7805d6956eec221a7e3ab8f44e",
+      "val_threshold": 0.6582759022712708
+    },
+    {
+      "setting": "angles",
+      "seed": 4,
+      "checkpoint": "confirm5/angles_new/angles/seed4.pt",
+      "sha256": "43eebdf0923a8dbc72a4f505491203bd5a9da1e2cb831fa64fb03f617e44fc33",
+      "val_threshold": 0.6940608024597168
+    }
+  ],
+  "ensemble_thresholds": {
+    "baseline": 0.6416483521461487,
+    "angles": 0.5506882071495056
+  },
+  "frozen_setup_sha256": "fd5baf63ec5f1d82b646e95ab403a9ac3b5f46b943de76bf357ed9b10ceb4d93",
+  "split_manifest_sha256": "c83a325b364eb700636beb23624443a8379e48c4fad3e14740b2a30b96aced51",
+  "data_hashes": {
+    "clips.csv": "645f06b3fb77c0544883dc50316d3b2a34c7560f78e84d6ddf424f591e9ab246",
+    "joints3d_sam3db.npz": "aa1257786b654033edc62bb27dccc60552102879d4d290b246754929bd34e695",
+    "joints_25fps_final.npz": "e7683b7807d78498f942e38b6f04324925623c94cb764d4f1d1add8bc7467949"
+  },
+  "upstream_hashes": {
+    "tcn.py": "6bbe3d7d65ba595c575fd9f2d7b9d18537fa4bff5f14875335ab6e727b336715",
+    "tcn_plus.py": "bf92710c9fbcae9aa4d387f3061cb1aec14d28bf0189a7d3391e521244f519f9",
+    "common.py": "432b594a64e9f24b463b690b8ef0f76de42f98bcba09a6766e9751d9b54e78d1"
+  },
+  "evaluation_source_sha256": "02b4ff5e99443bac27ea8469fcbd555495b61bc8241bd39ae8517f49d521b8f5",
+  "model_or_seed_selection_on_test": false,
+  "test_inference_started": false,
+  "rule_after_test": "Report the result as measured; do not tune, change seeds or select new weights based on test.",
+  "context": "Earlier team test scores were known; this round did not use its test predictions for tuning."
+}

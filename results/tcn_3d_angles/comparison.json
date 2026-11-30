@@ -1,0 +1,202 @@
+{
+  "schema": "frozen-final-test-v1",
+  "status": "complete",
+  "test_clips": 555,
+  "test_positive_clips": 92,
+  "test_positive_rate": 0.16576576232910156,
+  "val_clips": 238,
+  "ensembles": {
+    "baseline": {
+      "threshold_from_val": 0.6416483521461487,
+      "pr_auc": 0.3819154998587639,
+      "roc_auc": 0.7639684477415719,
+      "precision": 0.4915254237288136,
+      "recall": 0.31521739130434784,
+      "f1": 0.3841059602649007,
+      "val_ap": 0.5604494088813513
+    },
+    "angles": {
+      "threshold_from_val": 0.5506882071495056,
+      "pr_auc": 0.3876343709707672,
+      "roc_auc": 0.7762700723072589,
+      "precision": 0.4942528735632184,
+      "recall": 0.4673913043478261,
+      "f1": 0.48044692737430167,
+      "val_ap": 0.6265498498370123
+    }
+  },
+  "seed_summary": {
+    "baseline": {
+      "pr_auc": {
+        "mean": 0.37427281122682476,
+        "std_ddof0": 0.0164102790719619
+      },
+      "roc_auc": {
+        "mean": 0.7420978495633394,
+        "std_ddof0": 0.023492344090420687
+      },
+      "precision": {
+        "mean": 0.4865904961565339,
+        "std_ddof0": 0.02358000605472652
+      },
+      "recall": {
+        "mean": 0.3347826086956522,
+        "std_ddof0": 0.06853862074101932
+      },
+      "f1": {
+        "mean": 0.39159621837637093,
+        "std_ddof0": 0.04077141047518972
+      }
+    },
+    "angles": {
+      "pr_auc": {
+        "mean": 0.37883100177214984,
+        "std_ddof0": 0.022455172360495972
+      },
+      "roc_auc": {
+        "mean": 0.7568691895952672,
+        "std_ddof0": 0.01548069491819899
+      },
+      "precision": {
+        "mean": 0.45187476377865227,
+        "std_ddof0": 0.03798856340741136
+      },
+      "recall": {
+        "mean": 0.3239130434782609,
+        "std_ddof0": 0.13530753321387334
+      },
+      "f1": {
+        "mean": 0.3667960846750503,
+        "std_ddof0": 0.10150112996450118
+      }
+    }
+  },
+  "runs": [
+    {
+      "setting": "baseline",
+      "seed": 0,
+      "val_threshold": 0.7952234148979187,
+      "val_ap": 0.5594829423334419,
+      "pr_auc": 0.38160131200188563,
+      "roc_auc": 0.7691332519485399,
+      "precision": 0.4583333333333333,
+      "recall": 0.358695652173913,
+      "f1": 0.4024390243902439
+    },
+    {
+      "setting": "baseline",
+      "seed": 1,
+      "val_threshold": 0.5868154168128967,
+      "val_ap": 0.5549181835002167,
+      "pr_auc": 0.356181189094831,
+      "roc_auc": 0.7110526810029112,
+      "precision": 0.48,
+      "recall": 0.2608695652173913,
+      "f1": 0.3380281690140845
+    },
+    {
+      "setting": "baseline",
+      "seed": 2,
+      "val_threshold": 0.7923643589019775,
+      "val_ap": 0.595519362360522,
+      "pr_auc": 0.37075742193435124,
+      "roc_auc": 0.7495539487275801,
+      "precision": 0.5094339622641509,
+      "recall": 0.29347826086956524,
+      "f1": 0.3724137931034483
+    },
+    {
+      "setting": "baseline",
+      "seed": 3,
+      "val_threshold": 0.38715142011642456,
+      "val_ap": 0.5608445183547829,
+      "pr_auc": 0.3607822739439761,
+      "roc_auc": 0.7179782139167996,
+      "precision": 0.4666666666666667,
+      "recall": 0.45652173913043476,
+      "f1": 0.46153846153846156
+    },
+    {
+      "setting": "baseline",
+      "seed": 4,
+      "val_threshold": 0.5726956129074097,
+      "val_ap": 0.5673472220834975,
+      "pr_auc": 0.4020418591590797,
+      "roc_auc": 0.7627711522208659,
+      "precision": 0.5185185185185185,
+      "recall": 0.30434782608695654,
+      "f1": 0.3835616438356164
+    },
+    {
+      "setting": "angles",
+      "seed": 0,
+      "val_threshold": 0.6201066374778748,
+      "val_ap": 0.6224174477368963,
+      "pr_auc": 0.35647176476784703,
+      "roc_auc": 0.7468776410930603,
+      "precision": 0.44680851063829785,
+      "recall": 0.22826086956521738,
+      "f1": 0.302158273381295
+    },
+    {
+      "setting": "angles",
+      "seed": 1,
+      "val_threshold": 0.49634066224098206,
+      "val_ap": 0.6159286157358108,
+      "pr_auc": 0.3822918295871627,
+      "roc_auc": 0.7802141046107616,
+      "precision": 0.5057471264367817,
+      "recall": 0.4782608695652174,
+      "f1": 0.49162011173184356
+    },
+    {
+      "setting": "angles",
+      "seed": 2,
+      "val_threshold": 0.6301571130752563,
+      "val_ap": 0.6374913421766508,
+      "pr_auc": 0.4204538531709554,
+      "roc_auc": 0.7613860456380881,
+      "precision": 0.4791666666666667,
+      "recall": 0.5,
+      "f1": 0.48936170212765956
+    },
+    {
+      "setting": "angles",
+      "seed": 3,
+      "val_threshold": 0.6582759022712708,
+      "val_ap": 0.5892840887043648,
+      "pr_auc": 0.3644192622886716,
+      "roc_auc": 0.7615973330829185,
+      "precision": 0.3958333333333333,
+      "recall": 0.20652173913043478,
+      "f1": 0.2714285714285714
+    },
+    {
+      "setting": "angles",
+      "seed": 4,
+      "val_threshold": 0.6940608024597168,
+      "val_ap": 0.5628467102787715,
+      "pr_auc": 0.37051829904611266,
+      "roc_auc": 0.7342708235515072,
+      "precision": 0.4318181818181818,
+      "recall": 0.20652173913043478,
+      "f1": 0.27941176470588236
+    }
+  ],
+  "test_ensemble_ap_delta_angles_minus_baseline": 0.00571887111200331,
+  "paired_seed_test_ap_deltas": [
+    -0.025129547234038596,
+    0.026110640492331694,
+    0.049696431236604166,
+    0.003636988344695502,
+    -0.03152356011296703
+  ],
+  "test_used_for_model_or_threshold_selection": false,
+  "validation_predictions_rechecked_for_all_checkpoints": true,
+  "limitations": [
+    "Single fixed program-disjoint split; seed std does not estimate dataset uncertainty.",
+    "The selected setup came from repeated validation-set experiments.",
+    "Scores may differ from older team runs using different clip intersections or validation programs.",
+    "No statistical significance claim or post-test retuning is made."
+  ]
+}
