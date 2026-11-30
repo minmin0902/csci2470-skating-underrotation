@@ -130,31 +130,37 @@ The manual fixes were made with our review tool and can't be re-run automaticall
 
 ## Results so far
 
-Same TCN (`scripts/models/tcn.py`), trained and tested on the same clips, test set.
-PR-AUC is the main number (under-rotated = positive, ~17% of test jumps).
+Test set, 555 jumps (~17% under-rotated). **PR-AUC** is the main number (under-rotated = positive).
+Every model uses the same split, input format and metrics (`scripts/models/common.py`).
 
-**Which joints file? (3 seeds, clips that exist in all five files)**
+**Baselines**
 
-| Joints | PR-AUC | ROC-AUC | F1 |
+| Baseline | What it does | PR-AUC | ROC-AUC |
 |---|---|---|---|
-| always ok | 0.166 | 0.500 | 0.00 |
-| jump-type prior | 0.233 | 0.610 | 0.30 |
-| 2D YOLO (`joints_25fps`) | 0.353 ± 0.024 | 0.731 | 0.37 |
-| 2D YOLO + recovery (`joints_25fps_fixed`) | 0.354 ± 0.015 | 0.743 | 0.41 |
-| 2D RTMPose (`joints_25fps_rtm`) | 0.381 ± 0.015 | 0.745 | 0.37 |
-| 3D FineFS (`joints3d_finefs`) | 0.360 ± 0.006 | 0.722 | 0.38 |
-| 3D SAM 3D Body (`joints3d_sam3db`) | 0.393 ± 0.016 | 0.761 | 0.48 |
+| always ok | says "ok" for every jump (PR-AUC = share of under-rotated jumps) | 0.166 | 0.500 |
+| jump-type prior | how often that jump (e.g. 4Lz) was under-rotated in train | 0.233 | 0.610 |
 
-**Do our manual fixes help? (5 seeds, same clips, same seeds)**
+**Models** (mean ± std over 5 seeds, same clips for every row)
 
-| Joints | PR-AUC | ROC-AUC | F1 |
-|---|---|---|---|
-| 2D RTMPose, before fixes | 0.388 ± 0.010 | 0.746 | 0.43 |
-| 2D RTMPose + manual fixes (`joints_25fps_final`) | 0.403 ± 0.031 | 0.753 | 0.38 |
+| Model | Input | PR-AUC | ROC-AUC | F1 |
+|---|---|---|---|---|
+| TCN | 2D final (`joints_25fps_final`) | 0.393 ± 0.020 | 0.757 | 0.39 |
+| TCN | 3D SAM 3D Body (`joints3d_sam3db`) | 0.402 ± 0.020 | 0.763 | 0.44 |
+| TCN+ (`--meta --vel --angles`) | 2D final | 0.394 ± 0.031 (ensemble 0.428) | 0.754 | 0.37 |
+| TCN+ | 3D SAM 3D Body | | | |
+| BiGRU | 2D final | | | |
+| ST-GCN++ | 2D final | | | |
 
-Higher in 4 of 5 paired seeds, lower in 1 (paired t-test p ≈ 0.38): no significant change.
-Only ~2% of training clips were edited and test clips were not, so a big change wasn't expected.
-The bigger gain came from switching the 2D model from YOLO to RTMPose.
+2D and 3D are within noise of each other (0.009 apart, std 0.020). F1 uses a threshold picked on validation and moves a lot between seeds.
+
+**How we got to the final joints** (same TCN each time, files in `dataset/ours/ablation/`)
+
+- **2D: the pose model mattered most.** YOLO11x-pose 0.353 → filling YOLO's missing frames with other models 0.354 (no change)
+  → RTMPose-x on every frame 0.381. Better joints on every frame helped more than filling gaps.
+- **Manual fixes: no significant change.** RTMPose 0.388 → RTMPose + our fixes 0.403 (5 seeds; higher in 4 of 5, paired t-test p ≈ 0.38).
+  Only ~2% of training clips were edited and test clips were not, so a big change wasn't expected.
+- **3D: it has to come from the image.** FineFS 3D (lifted from 2D) 0.360, about the same as 2D YOLO, with the lowest ROC-AUC (0.722),
+  like the front/back problem in pilot 1. SAM 3D Body, which looks at the image, 0.393.
 
 ## If you want to get the full data
 
