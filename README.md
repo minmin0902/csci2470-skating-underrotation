@@ -137,11 +137,15 @@ Every model uses the same split, input format and metrics (`scripts/models/commo
 | TCN | 2D final (`joints_25fps_final`) | 0.393 ± 0.020 | 0.757 | 0.39 |
 | TCN | 3D SAM 3D Body (`joints3d_sam3db`) | 0.402 ± 0.020 | 0.763 | 0.44 |
 | TCN+ (`--meta --vel --angles`) | 2D final | 0.394 ± 0.031 (ensemble 0.428) | 0.754 | 0.37 |
-| TCN+ | 3D SAM 3D Body | | | |
+| TCN+ (`--angles`) | 3D SAM 3D Body | 0.379 ± 0.022 (ensemble 0.388) | 0.757 | 0.37 |
 | BiGRU | 2D final | | | |
 | ST-GCN++ | 2D final | | | |
 
 2D and 3D are within noise of each other (0.009 apart, std 0.020). F1 uses a threshold picked on validation and moves a lot between seeds.
+
+For 3D TCN+, we screened metadata, velocity, and angle features, then evaluated angles-only over 5 seeds. Attention pooling and lower-learning-rate pilots did not improve validation performance. The matched plain 3D TCN baseline in this run achieved 0.374 ± 0.016 PR-AUC (ensemble 0.382), so the angles improvement was small. Predictions are in `results/preds/tcn_plus_3d_angles.csv`.
+
+The matched baseline differs from the earlier 0.402 result above; exact clip identities, validation splits, and run versions should be checked before comparing those runs directly.
 
 **How we got to the final joints** (same TCN each time, files in `dataset/ours/ablation/`)
 
