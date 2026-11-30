@@ -1,7 +1,6 @@
 """3D body from the video itself with SAM 3D Body (Meta, CVPR 2026), for the clips we already have 2D joints for.
 
-Same idea as extract_3d_hmr.py (4DHumans), but a newer, stronger model:
-FineFS 3D joints look like 2D->3D "lifting", which can't tell front from back. SAM 3D Body looks at the
+Why: FineFS 3D joints look like 2D->3D "lifting", which can't tell front from back. SAM 3D Body looks at the
 image crop, so it might see front vs back better.
 
 We pass our own skater box from the 2D extraction (joints/<name>.npz), so no person detector is needed.

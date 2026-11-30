@@ -32,19 +32,18 @@ scripts/
   models/
     common.py               shared by every model: input format, train/val split, threshold, metrics, baselines
     tcn.py                  TCN (temporal convolution) baseline
-slurm/                      job files for Oscar (Brown's cluster): run them with sbatch. Not needed on your own computer or Colab
+    tcn_plus.py             TCN + optional extra inputs, 2D+3D input, seed ensemble, per-clip predictions
+slurm/                      job files for Oscar
   env.sh                    load Python + venv (edit for your account)
   cut_all.sh                cut all solo jumps
   joints_all.sh             YOLO 2D joints for all clips
   rtmpose_all.sh            RTMPose-x 2D joints for all clips
   sam3d_all.sh              SAM 3D Body 3D joints for all clips
   tcn_compare.sh            same TCN on every joints file (the comparison table below)
-  small_test_clips.sh       small (480p) test clips for quick viewing
 requirements.txt
 </pre>
 
-Original vs. ours: the judges' marks, element times, videos and FineFS 3D skeletons are from FineFS.
-We made the jump clips, all the joints files in `dataset/ours/`, the train/test split, and the `label` column.
+Want the original FineFS files? Links are in [dataset/original/README.md](dataset/original/README.md).
 
 ## (a) Task and data
 
@@ -76,15 +75,6 @@ So (B) gets better with more frames, but (A) and (C) come from having only one c
 
 ISU is testing an AI system with six cameras. The app OOFSkate uses one camera (it was even on NBC's Olympic coverage), but its model and accuracy aren't public. We want to see how far one camera can really go.
 
-## Next
-
-Train deep learning models on the joint movement over the whole jump, and check if they still fail on (C)-type jumps.
-
-- Data: all 2,934 solo jumps, final 2D and 3D joints at 25 fps (done, see below)
-- Models: TCN (done), BiGRU, ST-GCN++
-- Baselines: "always ok", "jump-type prior", and the pilot rule (re-scored on our test set)
-- Optional: video features (VST / V-JEPA 2)
-
 ## Dataset for training
 
 This is the data we made for training, in `dataset/ours/`.
@@ -95,7 +85,7 @@ and got the joints on every frame. So each jump = a sequence of joints (input) +
 
 | File | What | Per frame |
 |---|---|---|
-| `joints_25fps_final.npz` | **2D.** RTMPose-x on every frame, inside the skater box from YOLO. Then we fixed 1,845 frames of 42 **train** clips by hand (test clips were never edited) | 17 COCO joints: x, y (pixels), confidence |
+| `joints_25fps_final.npz` | **2D.** RTMPose-x on every frame, inside the skater box from YOLO. Then we fixed 1,845 frames of 42 **train** clips by hand | 17 COCO joints: x, y (pixels), confidence |
 | `joints3d_sam3db.npz` | **3D.** SAM 3D Body on every frame, same skater box | the same 17 joints in the same order: x, y, z (metres, camera space, y points down) |
 
 How to load it:
@@ -161,21 +151,3 @@ Every model uses the same split, input format and metrics (`scripts/models/commo
   Only ~2% of training clips were edited and test clips were not, so a big change wasn't expected.
 - **3D: it has to come from the image.** FineFS 3D (lifted from 2D) 0.360, about the same as 2D YOLO, with the lowest ROC-AUC (0.722),
   like the front/back problem in pilot 1. SAM 3D Body, which looks at the image, 0.393.
-
-## If you want to get the full data
-
-(Except the full program videos, I already uploaded everything to GitHub and Google Drive, see [File structure](#file-structure) above.)
-
-FineFS is on [百度网盘](https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg), extract code `hri6`. About 43 GB zipped (videos 41 GB).
-You can just open the link and download it, but it's really big, so it's easier to download it straight to Oscar:
-
-1. You need your own 百度网盘 account with SVIP, otherwise it's super slow.
-2. Get [BaiduPCS-Go](https://github.com/qjfoidnh/BaiduPCS-Go/releases) (linux-amd64) and log in with your `BDUSS` cookie
-   (browser → pan.baidu.com → DevTools → Application → Cookies → `BDUSS`). Never share this value.
-   ```bash
-   ./BaiduPCS-Go login -bduss=<YOUR_BDUSS>
-   ./BaiduPCS-Go transfer https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg hri6   # save to your own drive
-   ./BaiduPCS-Go ls /                 # find the FineFS folder
-   ./BaiduPCS-Go download /<FineFS folder> --saveto ~/scratch/FineFS
-   ```
-3. Unzip into `~/skate/FineFS/` (that's where the scripts look).
