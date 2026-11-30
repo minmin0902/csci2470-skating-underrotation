@@ -9,7 +9,7 @@ a box interpolated between the two known boxes around the gap. We never search f
 so there is no risk of jumping to someone in the audience.
 
   sbatch slurm/rtmpose_all.sh                         # all clips, 15 GPU jobs at once (Judy's .venv)
-  python scripts/data/pack_joints.py --joints ~/skate/data/joints_rtm --name joints_25fps_rtm.npz
+  python scripts/data/pack_joints.py --joints ~/skate/data/joints_rtm --name joints_25fps_rtm.npz   # -> dataset/ours/ablation/
 
 Output per clip (~/skate/data/joints_rtm/<name>.npz):
   kpts    (T, 17, 3)  x, y (pixels), RTMPose score; NaN where we had no box

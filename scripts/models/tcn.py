@@ -4,12 +4,12 @@ Idea from Bai et al. 2018 (https://github.com/locuslab/TCN): stacked 1D convolut
 growing dilation (1, 2, 4, ...), so the top layer sees the whole jump. We use non-causal convs
 (we see the whole clip at once), masked mean+max pooling over time, and one output logit.
 
-  python scripts/models/tcn.py                                  # 2D (our YOLO joints), 3 seeds
-  python scripts/models/tcn.py --joints joints3d_finefs.npz      # same model on FineFS 3D joints
-  python scripts/models/tcn.py --joints joints3d_sam3db.npz      # same model on SAM 3D Body joints
+  python scripts/models/tcn.py                                  # final 2D joints (joints_25fps_final.npz), 3 seeds
+  python scripts/models/tcn.py --joints joints3d_sam3db.npz      # same model on final 3D joints (SAM 3D Body)
+  python scripts/models/tcn.py --joints joints3d_finefs.npz      # older files in dataset/ours/ablation/ work by name too
   python scripts/models/tcn.py --epochs 5                        # quick check
-  # fair comparison: every model trained and tested on the clips that exist in all four files
-  python scripts/models/tcn.py --joints joints_25fps_fixed.npz --same_clips_as joints_25fps.npz joints_25fps_fixed.npz joints3d_finefs.npz joints3d_sam3db.npz
+  # fair comparison: every model trained and tested on the clips that exist in all the files listed
+  python scripts/models/tcn.py --joints joints_25fps_rtm.npz --same_clips_as joints_25fps_rtm.npz joints_25fps_final.npz
 """
 import argparse, json, os, time
 import numpy as np
@@ -103,7 +103,7 @@ def main():
     ap.add_argument("--hidden", type=int, default=64)
     ap.add_argument("--levels", type=int, default=6)
     ap.add_argument("--drop", type=float, default=0.2)
-    ap.add_argument("--joints", default="joints_25fps.npz", help="file in dataset/ours/ (e.g. joints3d_finefs.npz)")
+    ap.add_argument("--joints", default="joints_25fps_final.npz", help="file name in dataset/ours/ or dataset/ours/ablation/")
     ap.add_argument("--fmt", default="", help="coco2d, h36m3d or coco3d (default: guessed from the file name)")
     ap.add_argument("--same_clips_as", nargs="*", default=[], help="only use clips that exist in all these joints files (fair comparison)")
     ap.add_argument("--out", default="")

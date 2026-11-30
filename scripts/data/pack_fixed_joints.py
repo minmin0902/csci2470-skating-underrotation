@@ -3,7 +3,7 @@
 Judy's package (RTMPose-x + YOLOX-x + ViTPose, run on Oscar) re-finds the skater only in the frames where
 our YOLO found nobody. Its merged output is results/joints_candidates.npz. This script keeps it simple:
 
-  python scripts/data/pack_fixed_joints.py      # -> dataset/ours/joints_25fps_fixed.npz
+  python scripts/data/pack_fixed_joints.py      # -> dataset/ours/ablation/joints_25fps_fixed.npz
 
 Rule:
   - original YOLO points stay exactly as they were (also the low-confidence ones, like before)
@@ -36,9 +36,9 @@ def has_long_gap(m, n=8):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=os.path.expanduser("~/skating_project/skating_pose_batch/results/joints_candidates.npz"))
-    ap.add_argument("--ref", default=os.path.join(OURS, "joints_25fps.npz"))
+    ap.add_argument("--ref", default=os.path.join(OURS, "ablation", "joints_25fps.npz"))
     ap.add_argument("--csv", default=os.path.join(OURS, "clips.csv"))
-    ap.add_argument("--out", default=os.path.join(OURS, "joints_25fps_fixed.npz"))
+    ap.add_argument("--out", default=os.path.join(OURS, "ablation", "joints_25fps_fixed.npz"))
     a = ap.parse_args()
 
     z, ref = np.load(a.src), np.load(a.ref)

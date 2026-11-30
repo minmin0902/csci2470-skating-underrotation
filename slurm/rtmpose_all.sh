@@ -11,7 +11,7 @@
 # RTMPose-x on every frame of every clip, 15 jobs at once (~200 clips each).
 # Uses the .venv + models from Judy's pose-recovery package (~/skating_project/skating_pose_batch).
 # Clips already done are skipped, so if a job dies just sbatch this again (the whole thing).
-# After all 15 finish:  python scripts/data/pack_joints.py --joints ~/skate/data/joints_rtm --name joints_25fps_rtm.npz
+# After all 15 finish:  python scripts/data/pack_joints.py --joints ~/skate/data/joints_rtm --name joints_25fps_rtm.npz   # -> dataset/ours/ablation/
 module load python/3.11.11-5e66
 POSE=~/skating_project/skating_pose_batch
 export LD_LIBRARY_PATH="$(ls -d $POSE/.venv/lib/python3*/site-packages/nvidia/*/lib | paste -sd:):${LD_LIBRARY_PATH:-}"

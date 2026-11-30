@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."
 from dataset import load_dataset  # noqa: E402
 
 # Three joint formats, all 17 joints x 3 numbers per frame:
-#  "coco2d" (joints_25fps.npz, our YOLO): x, y pixels + confidence
+#  "coco2d" (joints_25fps_final.npz and the older 2D files): x, y pixels + confidence
 #     0 nose, 1-4 eyes/ears, 5/6 shoulders, 7/8 elbows, 9/10 wrists, 11/12 hips, 13/14 knees, 15/16 ankles
 #  "h36m3d" (joints3d_finefs.npz, FineFS): x, y, z
 #     0 pelvis, 1-3 R hip/knee/ankle, 4-6 L hip/knee/ankle, 7 spine, 8 thorax, 9 neck, 10 head,

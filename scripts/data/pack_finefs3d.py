@@ -1,6 +1,6 @@
 """Cut the original FineFS 3D joints to the same jump windows as our clips, and pack them like the 2D data.
 
-  python scripts/data/pack_finefs3d.py     # -> dataset/ours/joints3d_finefs.npz
+  python scripts/data/pack_finefs3d.py     # -> dataset/ours/ablation/joints3d_finefs.npz
 
 FineFS gives one skeleton file per program: skeleton/<sample>.npz["reconstruction"] (frames, 17, 3),
 H36M joint order, 25 fps. Our clip = [start, end) seconds in clips.csv (already includes the 1 s padding),
@@ -22,7 +22,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=os.path.join(here, "..", "..", "dataset", "ours", "clips.csv"))
     ap.add_argument("--skel", default=os.path.expanduser("~/skate/FineFS/skeleton"))
-    ap.add_argument("--out", default=os.path.join(here, "..", "..", "dataset", "ours", "joints3d_finefs.npz"))
+    ap.add_argument("--out", default=os.path.join(here, "..", "..", "dataset", "ours", "ablation", "joints3d_finefs.npz"))
     a = ap.parse_args()
     clips = pd.read_csv(a.csv, keep_default_na=False)
     cache, keep, parts, offs, missing = {}, [], [], [0], 0

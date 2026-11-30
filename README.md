@@ -13,24 +13,38 @@ dataset/
     video/                  the 1,167 program videos, too big -&gt; <a href="https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg">百度网盘</a> (extract code hri6, ~41 GB)
   ours/                     made by us (cut only the jump parts out of the full videos, then extracted joints from them)
     clips.csv               one row per solo jump: name, split, jump, rotations, judges' mark, label, invalid
-    joints_25fps.npz        2D joints for every clip (17 COCO joints, x/y/confidence per frame)
+    <b>joints_25fps_final.npz</b>  <b>final 2D joints: use this for training</b> (RTMPose-x on every frame + our manual fixes)
+    <b>joints3d_sam3db.npz</b>     <b>final 3D joints</b> (SAM 3D Body)
+    ablation/               older joints files, only kept for the comparison table in <a href="#results-so-far">Results</a>
+      joints_25fps.npz        2D, YOLO11x-pose (first version)
+      joints_25fps_fixed.npz  2D, YOLO + Judy's pose recovery on the frames YOLO missed
+      joints_25fps_rtm.npz    2D, RTMPose-x on every frame, before our manual fixes
+      joints3d_finefs.npz     3D, the FineFS skeletons cut to our jump clips
 pilots/                     the 4 pilots from section (b): code, Oscar jobs, results (see pilots/README.md)
 scripts/
   data/                     build the training data
     make_clips_finefs.py    cut each solo jump out of the FineFS program videos -&gt; clips + clips.csv
-    extract_joints.py       YOLO11x-pose on every frame, follow the skater -&gt; one .npz per clip
-    pack_joints.py          pack all per-clip .npz files into one file in dataset/ours/
-    dataset.py              load_dataset("train" / "test") -&gt; list of {kpts, label, ...}
+    extract_joints.py       YOLO11x-pose on every frame, follow the skater -&gt; one .npz per clip (also gives the skater box)
+    extract_rtmpose_all.py  RTMPose-x on every frame inside that skater box
+    extract_3d_sam3db.py    SAM 3D Body on every frame inside that skater box
+    pack_*.py               pack the per-clip .npz files into one file in dataset/ours/
+    dataset.py              load_dataset("train" / "test", joints=...) -&gt; list of {kpts, label, ...}
+  models/
+    common.py               shared by every model: input format, train/val split, threshold, metrics, baselines
+    tcn.py                  TCN (temporal convolution) baseline
 slurm/                      job files for Oscar (Brown's cluster): run them with sbatch. Not needed on your own computer or Colab
   env.sh                    load Python + venv (edit for your account)
   cut_all.sh                cut all solo jumps
-  joints_all.sh             2D joints for all clips (25 fps)
+  joints_all.sh             YOLO 2D joints for all clips
+  rtmpose_all.sh            RTMPose-x 2D joints for all clips
+  sam3d_all.sh              SAM 3D Body 3D joints for all clips
+  tcn_compare.sh            same TCN on every joints file (the comparison table below)
   small_test_clips.sh       small (480p) test clips for quick viewing
 requirements.txt
 </pre>
 
-Original vs. ours: the judges' marks, element times, videos and 3D joints are from FineFS.
-We made the jump clips, the 2D joints, the train/test split, and the `label` column.
+Original vs. ours: the judges' marks, element times, videos and FineFS 3D skeletons are from FineFS.
+We made the jump clips, all the joints files in `dataset/ours/`, the train/test split, and the `label` column.
 
 ## (a) Task and data
 
@@ -64,42 +78,83 @@ ISU is testing an AI system with six cameras. The app OOFSkate uses one camera (
 
 ## Next
 
-Train a deep learning model on the joint movement over the whole jump, and check if it still fails on (C)-type jumps. If you have other ideas, let us know!
+Train deep learning models on the joint movement over the whole jump, and check if they still fail on (C)-type jumps.
 
-- Data: all 2,934 solo jumps, 2D joints at 25 fps (done, see below)
-- Models: 1D CNN / GRU / Transformer on per-frame joints
-- Baselines: simple ones like "always ok", and the pilot rule (re-scored on our test set)
+- Data: all 2,934 solo jumps, final 2D and 3D joints at 25 fps (done, see below)
+- Models: TCN (done), BiGRU, ST-GCN++
+- Baselines: "always ok", "jump-type prior", and the pilot rule (re-scored on our test set)
 - Optional: video features (VST / V-JEPA 2)
 
 ## Dataset for training
 
 This is the data we made for training, in `dataset/ours/`.
 We took every solo jump in FineFS (2,934), cut it out of the full video (1 s before and after),
-and ran a 2D pose model (YOLO11x-pose) on every frame to get 17 joints.
-So each jump = a sequence of joints (input) + the judges' mark (answer).
+and got the joints on every frame. So each jump = a sequence of joints (input) + the judges' mark (answer).
+
+**Use these two files** (the files in `ablation/` are only for the comparison table):
+
+| File | What | Per frame |
+|---|---|---|
+| `joints_25fps_final.npz` | **2D.** RTMPose-x on every frame, inside the skater box from YOLO. Then we fixed 1,845 frames of 42 **train** clips by hand (test clips were never edited) | 17 COCO joints: x, y (pixels), confidence |
+| `joints3d_sam3db.npz` | **3D.** SAM 3D Body on every frame, same skater box | the same 17 joints in the same order: x, y, z (metres, camera space, y points down) |
 
 How to load it:
 
 ```python
 import sys; sys.path.insert(0, "scripts/data")
 from dataset import load_dataset
-train, test = load_dataset("train"), load_dataset("test")   # 2,302 / 555 jumps ('*' jumps dropped)
-x, y = train[0]["kpts"], train[0]["label"]                   # (frames, 17, 3), 'ok' / 'q' / '<' / '<<'
+train, test = load_dataset("train"), load_dataset("test")     # final 2D: 2,302 / 555 jumps ('*' jumps dropped)
+train3d = load_dataset("train", joints="joints3d_sam3db.npz")  # final 3D
+x, y = train[0]["kpts"], train[0]["label"]                     # (frames, 17, 3), 'ok' / 'q' / '<' / '<<'
 ```
 
-- `kpts`: x, y, confidence for 17 joints per frame. Raw pixels, NaN if no person found. Normalize it yourself (e.g. by hip center and torso length).
-- `label`: ok 2,517 / `<` 279 / `q` 71 / `<<` 67. Only ~14% are under-rotated, so accuracy alone is misleading.
+- `kpts`: raw values, NaN if no person found (or, in the final 2D file, a joint we marked as not visible). Normalize it yourself (e.g. by hip center and torso length), or use `make_arrays()` in `scripts/models/common.py`.
+- `joints_25fps_final.npz` also has `source` (same shape as the joints): 0 = RTMPose, 1 = placed by us, 2 = we marked it not visible or couldn't tell left from right (both are NaN).
+- `label`: ok 2,517 / `<` 279 / `q` 71 / `<<` 67. Only ~14% are under-rotated, so accuracy alone is misleading. Our main number is **PR-AUC** for "under-rotated" (any of `q`, `<`, `<<`).
 - `split`: we couldn't find FineFS's official split, so we made one with the same counts (933 / 234 programs), split **by program**, seed 2470. Please always use this so we all test on the same jumps.
 - `clips.csv` columns: `name, sample, split, start, end, pad, jump, rotations, mark, label, invalid` (`invalid` = 1 is a `*` jump).
+- Older files in `ablation/` load the same way, just by file name: `load_dataset("train", joints="joints_25fps_rtm.npz")`.
 - Want to watch the jumps? Our cut clips (2,934, full quality, 3.9 GB) are in Google Drive `2470 team project/skate/clips`.
 
 If you want to make it again yourself (on Oscar):
 ```bash
 mkdir -p logs
 sbatch slurm/cut_all.sh               # cut every solo jump (1 s padding) -> ~/skate/data/clips + clips.csv
-sbatch slurm/joints_all.sh            # 17 joints per frame -> ~/skate/data/joints/<name>.npz
-python scripts/data/pack_joints.py    # pack everything -> dataset/ours/
+sbatch slurm/joints_all.sh            # YOLO joints + skater box -> ~/skate/data/joints/<name>.npz
+python scripts/data/pack_joints.py    # -> dataset/ours/ablation/joints_25fps.npz + dataset/ours/clips.csv
+sbatch slurm/rtmpose_all.sh           # RTMPose-x joints -> ~/skate/data/joints_rtm/  (then pack, see the file)
+sbatch slurm/sam3d_all.sh             # SAM 3D Body -> ~/skate/data/joints3d_sam3db/
+python scripts/data/pack_sam3d.py     # -> dataset/ours/joints3d_sam3db.npz
 ```
+The manual fixes were made with our review tool and can't be re-run automatically.
+
+## Results so far
+
+Same TCN (`scripts/models/tcn.py`), trained and tested on the same clips, test set.
+PR-AUC is the main number (under-rotated = positive, ~17% of test jumps).
+
+**Which joints file? (3 seeds, clips that exist in all five files)**
+
+| Joints | PR-AUC | ROC-AUC | F1 |
+|---|---|---|---|
+| always ok | 0.166 | 0.500 | 0.00 |
+| jump-type prior | 0.233 | 0.610 | 0.30 |
+| 2D YOLO (`joints_25fps`) | 0.353 ± 0.024 | 0.731 | 0.37 |
+| 2D YOLO + recovery (`joints_25fps_fixed`) | 0.354 ± 0.015 | 0.743 | 0.41 |
+| 2D RTMPose (`joints_25fps_rtm`) | 0.381 ± 0.015 | 0.745 | 0.37 |
+| 3D FineFS (`joints3d_finefs`) | 0.360 ± 0.006 | 0.722 | 0.38 |
+| 3D SAM 3D Body (`joints3d_sam3db`) | 0.393 ± 0.016 | 0.761 | 0.48 |
+
+**Do our manual fixes help? (5 seeds, same clips, same seeds)**
+
+| Joints | PR-AUC | ROC-AUC | F1 |
+|---|---|---|---|
+| 2D RTMPose, before fixes | 0.388 ± 0.010 | 0.746 | 0.43 |
+| 2D RTMPose + manual fixes (`joints_25fps_final`) | 0.403 ± 0.031 | 0.753 | 0.38 |
+
+Higher in 4 of 5 paired seeds, lower in 1 (paired t-test p ≈ 0.38): no significant change.
+Only ~2% of training clips were edited and test clips were not, so a big change wasn't expected.
+The bigger gain came from switching the 2D model from YOLO to RTMPose.
 
 ## If you want to get the full data
 
