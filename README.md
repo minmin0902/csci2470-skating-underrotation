@@ -139,7 +139,8 @@ Every model uses the same split, input format and metrics (`scripts/models/commo
 | TCN+ (`--meta --vel --angles`) | 2D final | 0.394 ± 0.031 (ensemble 0.428) | 0.754 | 0.37 |
 | TCN+ (`--angles`) | 3D SAM 3D Body | 0.379 ± 0.022 (ensemble 0.388) | 0.757 | 0.37 |
 | BiGRU | 2D final | | | |
-| ST-GCN++ | 2D final | | | |
+| ST-GCN++ | 2D final | 0.372 ± 0.014 (ensemble 0.415) | 0.735 | 0.38 |
+| ST-GCN++ (`--opt sgd --lr 0.1 --wd 0.0005 --cosine`) | 2D final | 0.414 ± 0.039 (ensemble 0.457) | 0.745 | 0.45 |
 
 2D and 3D are within noise of each other (0.009 apart, std 0.020). F1 uses a threshold picked on validation and moves a lot between seeds.
 
