@@ -10,6 +10,8 @@ python scripts/models/bigru_sweep.py all     # val, then final (also what runs w
 The setting for each input is the one with the highest mean val PR-AUC over the seeds (rule fixed before any test run).
 Outputs in results/bigru/: val_sweep.csv, val_sweep/logs/, chosen.json, final_2d.json, final_3d.json (+ .log),
 tcn_rerun_2d.json, tcn_rerun_3d.json; per-clip predictions in results/preds/bigru_2d.csv and bigru_3d.csv.
+With --out results/<name> everything goes there instead, and the predictions to results/preds/<name>_2d.csv / _3d.csv.
+On Oscar (GPU, several runs share it): sbatch slurm/bigru.sh
 """
 import argparse, csv, json, os, re, shlex, signal, statistics, subprocess, sys, threading, time
 from concurrent.futures import ThreadPoolExecutor
@@ -95,7 +97,7 @@ def final_jobs(a):
     for ik, jf in INPUTS.items():
         if not os.path.exists(os.path.join(a.out, f"final_{ik}.json")):
             args = ["scripts/models/bigru.py", "--joints", jf, "--seeds", "5", "--jobs", str(n), "--threads", "1",
-                    "--log_epochs", *SAME, *chosen[ik]["args"], *a.extra, "--save_preds", f"results/preds/bigru_{ik}.csv",
+                    "--log_epochs", *SAME, *chosen[ik]["args"], *a.extra, "--save_preds", f"results/preds/{os.path.basename(a.out)}_{ik}.csv",
                     "--out", f"{rel}/final_{ik}.json"]
             jobs.append((f"BiGRU {ik} ({chosen[ik]['setting']}) 5 seeds", args, os.path.join(a.out, f"final_{ik}.log"), n))
         if not a.no_tcn and not os.path.exists(os.path.join(a.out, f"tcn_rerun_{ik}.json")):
@@ -198,7 +200,8 @@ def main():
     ap.add_argument("stage", nargs="?", default="all", choices=["val", "final", "all"], help="default: all")
     ap.add_argument("--python", default=sys.executable, help="a Python that has torch (default: the one running this)")
     # each run holds ~0.7 GB; on a 24 GB laptop 12 at once pushed the Mac into swap and made everything ~3x slower
-    ap.add_argument("--workers", type=int, default=min(6, os.cpu_count() or 4), help="val runs at the same time (default 6)")
+    cpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else (os.cpu_count() or 4)  # Slurm: -c
+    ap.add_argument("--workers", type=int, default=min(6, cpus), help="val runs at the same time (default 6)")
     ap.add_argument("--seeds", type=int, default=3, help="seeds per setting in the val screen")
     ap.add_argument("--every", type=int, default=60, help="seconds between progress tables")
     ap.add_argument("--no_tcn", action="store_true", help="final: skip the matched plain-TCN rerun")

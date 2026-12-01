@@ -1,5 +1,26 @@
-# seed 0 from the first run of this screen (bigru.py --val_only --seeds 3, all seeds in one process;
-# each seed reseeds torch/numpy at its start, so the result is the same as --seed_from 0 --seeds 1)
+$ /users/zzhao181/csci2470_env/bin/python scripts/models/bigru.py --joints joints_25fps_final.npz --val_only --seeds 1 --seed_from 0 --threads 1 --log_epochs --same_clips_as joints_25fps_final.npz joints3d_sam3db.npz --hidden 128
 BiGRU setting: joints_25fps_final.npz h128 L2 drop0.2 lr0.001 (coco2d)  [val only]
 train 2063 / val 238 / test 555 jumps, under-rotated: 14.2% / 13.0% / 16.6%
-seed 0: val pr_auc 0.548 (best epoch 14/26, 3586s)
+  seed 0 epoch 1: val pr_auc 0.317, best 0.317 @ 1 (2s)
+  seed 0 epoch 2: val pr_auc 0.387, best 0.387 @ 2 (3s)
+  seed 0 epoch 3: val pr_auc 0.434, best 0.434 @ 3 (5s)
+  seed 0 epoch 4: val pr_auc 0.508, best 0.508 @ 4 (6s)
+  seed 0 epoch 5: val pr_auc 0.498, best 0.508 @ 4 (7s)
+  seed 0 epoch 6: val pr_auc 0.549, best 0.549 @ 6 (9s)
+  seed 0 epoch 7: val pr_auc 0.532, best 0.549 @ 6 (10s)
+  seed 0 epoch 8: val pr_auc 0.551, best 0.551 @ 8 (11s)
+  seed 0 epoch 9: val pr_auc 0.472, best 0.551 @ 8 (13s)
+  seed 0 epoch 10: val pr_auc 0.513, best 0.551 @ 8 (14s)
+  seed 0 epoch 11: val pr_auc 0.467, best 0.551 @ 8 (16s)
+  seed 0 epoch 12: val pr_auc 0.521, best 0.551 @ 8 (17s)
+  seed 0 epoch 13: val pr_auc 0.503, best 0.551 @ 8 (19s)
+  seed 0 epoch 14: val pr_auc 0.500, best 0.551 @ 8 (21s)
+  seed 0 epoch 15: val pr_auc 0.456, best 0.551 @ 8 (22s)
+  seed 0 epoch 16: val pr_auc 0.492, best 0.551 @ 8 (24s)
+  seed 0 epoch 17: val pr_auc 0.445, best 0.551 @ 8 (26s)
+  seed 0 epoch 18: val pr_auc 0.439, best 0.551 @ 8 (28s)
+  seed 0 epoch 19: val pr_auc 0.538, best 0.551 @ 8 (30s)
+  seed 0 epoch 20: val pr_auc 0.464, best 0.551 @ 8 (32s)
+seed 0: val pr_auc 0.551 (best epoch 8/20, 35s)
+
+val PR-AUC: 0.551 ± 0.000 (ensemble 0.551)

@@ -8,13 +8,13 @@ much shorter). Masked mean+max pooling over time and one output logit, the same 
 Extra inputs come from tcn_plus.Features, so --vel / --angles / --meta / --joints2 mean exactly what
 they mean for TCN+ (see tcn_plus.py).
 Choose settings with --val_only (prints val PR-AUC only, the test set is never touched), then run the
-final 5 seeds once with the chosen settings. bigru_sweep.py runs both steps; see results/bigru/notes.md.
-On CPU, --jobs 5 --threads 1 trains the 5 seeds at once (same numbers as one after another).
+final 5 seeds once with the chosen settings. bigru_sweep.py runs both steps (on Oscar: sbatch slurm/bigru.sh);
+see results/bigru/notes.md. --jobs 5 trains the 5 seeds at once in separate processes.
 
 python scripts/models/bigru.py --val_only --seeds 3 --hidden 128     # tuning on val
-python scripts/models/bigru.py --drop 0.4 --seeds 5 --jobs 5 --threads 1 \
+python scripts/models/bigru.py --layers 1 --seeds 5 \
     --same_clips_as joints_25fps_final.npz joints3d_sam3db.npz --save_preds results/preds/bigru_2d.csv
-python scripts/models/bigru.py --joints joints3d_sam3db.npz --layers 1 --seeds 5 --jobs 5 --threads 1 \
+python scripts/models/bigru.py --joints joints3d_sam3db.npz --seeds 5 \
     --same_clips_as joints_25fps_final.npz joints3d_sam3db.npz --save_preds results/preds/bigru_3d.csv
 """
 import argparse, json, os, time

@@ -1,16 +1,13 @@
 {
  "2d": {
-  "setting": "drop0.4",
-  "args": [
-   "--drop",
-   "0.4"
-  ]
- },
- "3d": {
   "setting": "L1",
   "args": [
    "--layers",
    "1"
   ]
+ },
+ "3d": {
+  "setting": "base",
+  "args": []
  }
 }

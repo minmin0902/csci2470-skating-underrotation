@@ -1,15 +1,15 @@
-$ /opt/anaconda3/envs/csci2470/bin/python scripts/models/tcn.py --joints joints_25fps_final.npz --seeds 5 --same_clips_as joints_25fps_final.npz joints3d_sam3db.npz --out results/bigru/tcn_rerun_2d.json
+$ /users/zzhao181/csci2470_env/bin/python scripts/models/tcn.py --joints joints_25fps_final.npz --seeds 5 --same_clips_as joints_25fps_final.npz joints3d_sam3db.npz --out results/bigru_oscar/tcn_rerun_2d.json
 joints: joints_25fps_final.npz (coco2d)
 train 2063 / val 238 / test 555 jumps, under-rotated: 14.2% / 13.0% / 16.6%
-seed 0: pr_auc 0.407  roc_auc 0.776  precision 0.456  recall 0.337  f1 0.388  epochs 25  val_pr_auc 0.580  (5334s)
-seed 1: pr_auc 0.372  roc_auc 0.749  precision 0.500  recall 0.337  f1 0.403  epochs 27  val_pr_auc 0.537  (603s)
-seed 2: pr_auc 0.346  roc_auc 0.743  precision 0.447  recall 0.457  f1 0.452  epochs 18  val_pr_auc 0.536  (343s)
-seed 3: pr_auc 0.378  roc_auc 0.723  precision 0.423  recall 0.239  f1 0.306  epochs 19  val_pr_auc 0.574  (299s)
-seed 4: pr_auc 0.360  roc_auc 0.746  precision 0.435  recall 0.217  f1 0.290  epochs 32  val_pr_auc 0.564  (552s)
+seed 0: pr_auc 0.398  roc_auc 0.760  precision 0.443  recall 0.293  f1 0.353  epochs 35  val_pr_auc 0.604  (25s)
+seed 1: pr_auc 0.433  roc_auc 0.742  precision 0.517  recall 0.326  f1 0.400  epochs 28  val_pr_auc 0.533  (27s)
+seed 2: pr_auc 0.366  roc_auc 0.733  precision 0.429  recall 0.293  f1 0.348  epochs 15  val_pr_auc 0.539  (10s)
+seed 3: pr_auc 0.396  roc_auc 0.718  precision 0.483  recall 0.315  f1 0.382  epochs 17  val_pr_auc 0.531  (9s)
+seed 4: pr_auc 0.405  roc_auc 0.752  precision 0.500  recall 0.185  f1 0.270  epochs 17  val_pr_auc 0.567  (8s)
 
 test set (binary: ok vs under-rotated)
                     PR-AUC  ROC-AUC   prec  recall    F1
 always ok            0.166    0.500   0.00    0.00  0.00
 jump-type prior      0.233    0.610   0.19    0.74  0.30
-TCN (mean of 5)      0.373    0.747   0.45    0.32  0.37
-  ± std              0.020    0.017   0.03    0.09  0.06
+TCN (mean of 5)      0.400    0.741   0.47    0.28  0.35
+  ± std              0.021    0.015   0.03    0.05  0.04

@@ -1,0 +1,111 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9866456
+##  Job Name : bigru
+##  Nodelist : gpu2250
+##      CPUs : 
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/zzhao181/csci2470-skating-underrotation
+##   Job Started : Tue Dec  1 02:04:58 PM EST 2026
+###############################################################################
+name, memory.total [MiB], driver_version
+NVIDIA RTX A5500, 23028 MiB, 575.57.08
+torch 2.11.0+cu128 | CUDA available: True
+36 runs, up to 6 processes at a time. Ctrl-C stops; run the same command again to continue.
+
+[14:06, 1 min] done 0/36, running 6, waiting 30
+  2d base seed 0               epoch 16, best val 0.548
+  2d base seed 1               epoch 16, best val 0.543
+  2d base seed 2               epoch 16, best val 0.532
+  2d h32 seed 0                epoch 16, best val 0.530
+  2d h32 seed 1                epoch 16, best val 0.556
+  2d h32 seed 2                epoch 16, best val 0.529
+
+[14:07, 2 min] done 6/36, running 6, waiting 24
+  2d h128 seed 0               epoch 5, best val 0.508
+  2d drop0.4 seed 1            loading data
+  2d lr5e-4 seed 2             loading data
+  3d h128 seed 0               loading data
+  3d L1 seed 1                 loading data
+  3d lr5e-4 seed 1             epoch 2, best val 0.423
+
+[14:08, 3 min] done 9/36, running 6, waiting 21
+  2d h128 seed 2               epoch 2, best val 0.436
+  2d L1 seed 0                 loading data
+  2d drop0.4 seed 1            epoch 38, best val 0.554
+  2d lr5e-4 seed 2             epoch 27, best val 0.542
+  3d base seed 0               loading data
+  3d L1 seed 1                 epoch 42, best val 0.590
+
+[14:09, 4 min] done 14/36, running 6, waiting 16
+  2d L1 seed 0                 epoch 45, best val 0.614
+  2d drop0.4 seed 0            loading data
+  3d base seed 2               epoch 18, best val 0.556
+  3d h32 seed 2                epoch 19, best val 0.532
+  3d h128 seed 2               loading data
+  3d drop0.4 seed 2            loading data
+
+[14:10, 5 min] done 19/36, running 6, waiting 11
+  2d L1 seed 1                 loading data
+  2d lr5e-4 seed 1             epoch 18, best val 0.538
+  3d h32 seed 1                epoch 6, best val 0.461
+  3d drop0.4 seed 0            loading data
+  3d drop0.4 seed 1            loading data
+  3d drop0.4 seed 2            epoch 31, best val 0.565
+
+[14:11, 6 min] done 24/36, running 6, waiting 6
+  2d drop0.4 seed 2            loading data
+  2d lr5e-4 seed 0             loading data
+  3d h32 seed 0                epoch 14, best val 0.518
+  3d h128 seed 1               loading data
+  3d drop0.4 seed 1            epoch 22, best val 0.576
+  3d lr5e-4 seed 0             loading data
+
+[14:12, 7 min] done 28/36, running 6, waiting 2
+  2d h128 seed 1               loading data
+  2d L1 seed 2                 epoch 20, best val 0.561
+  2d drop0.4 seed 2            epoch 32, best val 0.573
+  2d lr5e-4 seed 0             epoch 29, best val 0.569
+  3d L1 seed 2                 loading data
+  3d lr5e-4 seed 2             loading data
+
+[14:13, 8 min] done 33/36, running 3, waiting 0
+  2d h128 seed 1               epoch 23, best val 0.577
+  3d base seed 1               epoch 12, best val 0.531
+  3d L1 seed 0                 epoch 23, best val 0.552
+
+[14:13, 9 min] done 36/36, running 0, waiting 0
+
+val PR-AUC per setting (mean ± std over seeds; the test set is not used here)
+  2d L1       0.578 ± 0.026  (3/3 seeds: 0.614 0.558 0.561)   <- chosen
+  2d base     0.571 ± 0.012  (3/3 seeds: 0.562 0.588 0.564)
+  2d drop0.4  0.571 ± 0.035  (3/3 seeds: 0.540 0.554 0.620)
+  2d h128     0.567 ± 0.012  (3/3 seeds: 0.551 0.577 0.574)
+  2d lr5e-4   0.567 ± 0.007  (3/3 seeds: 0.569 0.557 0.574)
+  2d h32      0.553 ± 0.004  (3/3 seeds: 0.556 0.556 0.548)
+  3d base     0.568 ± 0.007  (3/3 seeds: 0.559 0.575 0.570)   <- chosen
+  3d L1       0.563 ± 0.019  (3/3 seeds: 0.552 0.590 0.548)
+  3d h128     0.558 ± 0.017  (3/3 seeds: 0.535 0.576 0.562)
+  3d drop0.4  0.554 ± 0.023  (3/3 seeds: 0.522 0.576 0.565)
+  3d h32      0.552 ± 0.031  (3/3 seeds: 0.592 0.518 0.545)
+  3d lr5e-4   0.550 ± 0.012  (3/3 seeds: 0.543 0.539 0.567)
+4 runs, up to 6 processes at a time. Ctrl-C stops; run the same command again to continue.
+
+[14:14, 1 min] done 0/4, running 2, waiting 2
+  BiGRU 2d (L1) 5 seeds        epoch 22, best val 0.579; epoch 22, best val 0.558; epoch 22, best val 0.561; epoch 21, best val 0.569; epoch 20, best val 0.529
+  TCN 2d rerun 5 seeds         loading data
+
+[14:15, 2 min] done 2/4, running 2, waiting 0
+  BiGRU 3d (base) 5 seeds      loading data
+  TCN 3d rerun 5 seeds         loading data
+
+[14:16, 3 min] done 2/4, running 2, waiting 0
+  BiGRU 3d (base) 5 seeds      epoch 24, best val 0.559; epoch 29, best val 0.575; epoch 28, best val 0.570; epoch 28, best val 0.593; epoch 27, best val 0.554
+  TCN 3d rerun 5 seeds         loading data
+
+[14:17, 4 min] done 4/4, running 0, waiting 0
+
+test set, mean ± std over 5 seeds (README format):
+| BiGRU | 2D final | 0.415 ± 0.016 (ensemble 0.429) | 0.759 | 0.47 |
+  (matched plain-TCN rerun, 2d: PR-AUC 0.400 ± 0.021, ROC-AUC 0.741)
+| BiGRU | 3D SAM 3D Body | 0.464 ± 0.033 (ensemble 0.472) | 0.789 | 0.46 |
+  (matched plain-TCN rerun, 3d: PR-AUC 0.387 ± 0.015, ROC-AUC 0.758)

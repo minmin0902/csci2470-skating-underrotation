@@ -138,8 +138,8 @@ Every model uses the same split, input format and metrics (`scripts/models/commo
 | TCN | 3D SAM 3D Body (`joints3d_sam3db`) | 0.402 ± 0.020 | 0.763 | 0.44 |
 | TCN+ (`--meta --vel --angles`) | 2D final | 0.394 ± 0.031 (ensemble 0.428) | 0.754 | 0.37 |
 | TCN+ (`--angles`) | 3D SAM 3D Body | 0.379 ± 0.022 (ensemble 0.388) | 0.757 | 0.37 |
-| BiGRU (`--drop 0.4`) | 2D final | 0.420 ± 0.023 (ensemble 0.430) | 0.751 | 0.47 |
-| BiGRU (`--layers 1`) | 3D SAM 3D Body | 0.434 ± 0.029 (ensemble 0.437) | 0.774 | 0.44 |
+| BiGRU (`--layers 1`) | 2D final | 0.415 ± 0.016 (ensemble 0.429) | 0.759 | 0.47 |
+| BiGRU | 3D SAM 3D Body | 0.464 ± 0.033 (ensemble 0.472) | 0.789 | 0.46 |
 | ST-GCN++ | 2D final | 0.372 ± 0.014 (ensemble 0.415) | 0.735 | 0.38 |
 | ST-GCN++ (`--opt sgd --lr 0.1 --wd 0.0005 --cosine`) | 2D final | 0.414 ± 0.039 (ensemble 0.457) | 0.745 | 0.45 |
 | ST-GCN++ | 3D SAM 3D Body | 0.437 ± 0.034 (ensemble 0.492) | 0.775 | 0.42 |
@@ -150,7 +150,7 @@ For 3D TCN+, we screened metadata, velocity, and angle features, then evaluated 
 
 The matched baseline differs from the earlier 0.402 result above; exact clip identities, validation splits, and run versions should be checked before comparing those runs directly.
 
-For BiGRU, we tried six settings (hidden size, layers, dropout, learning rate) with 3 seeds each on validation only and kept the best: dropout 0.4 for 2D, one GRU layer for 3D. A plain TCN rerun on the same clips and machine gave 0.373 ± 0.020 (2D) and 0.376 ± 0.021 (3D), so BiGRU is about 0.05 above it on both inputs (Welch t-test over seeds p ≈ 0.02 and 0.01, which counts seed noise only, not test-set noise). Against the TCN rows above the gap is about 0.03. Details: [notes](results/bigru/notes.md). Predictions: `results/preds/bigru_2d.csv`, `results/preds/bigru_3d.csv`.
+For BiGRU (run on an Oscar GPU), we tried six settings (hidden size, layers, dropout, learning rate) with 3 seeds each on validation only and kept the best: one GRU layer for 2D, the base setting (two layers) for 3D. A plain TCN run in the same job on the same clips gave 0.400 ± 0.021 (2D) and 0.387 ± 0.015 (3D). So BiGRU is clearly better on 3D (+0.077, Welch t-test over seeds p = 0.006) but only within noise on 2D (+0.015, p = 0.28). The t-test counts seed noise only, not test-set noise. Details: [notes](results/bigru/notes.md). Predictions: `results/preds/bigru_2d.csv`, `results/preds/bigru_3d.csv`.
 
 **ST-GCN++ ablations — 2D, 5 seeds each, settings picked on val**
 

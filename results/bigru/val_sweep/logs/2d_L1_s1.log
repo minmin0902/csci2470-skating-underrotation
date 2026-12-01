@@ -1,5 +1,30 @@
-# seed 1 from the first run of this screen (bigru.py --val_only --seeds 3, all seeds in one process;
-# each seed reseeds torch/numpy at its start, so the result is the same as --seed_from 1 --seeds 1)
+$ /users/zzhao181/csci2470_env/bin/python scripts/models/bigru.py --joints joints_25fps_final.npz --val_only --seeds 1 --seed_from 1 --threads 1 --log_epochs --same_clips_as joints_25fps_final.npz joints3d_sam3db.npz --layers 1
 BiGRU setting: joints_25fps_final.npz h64 L1 drop0.2 lr0.001 (coco2d)  [val only]
 train 2063 / val 238 / test 555 jumps, under-rotated: 14.2% / 13.0% / 16.6%
-seed 1: val pr_auc 0.557 (best epoch 12/24, 1196s)
+  seed 1 epoch 1: val pr_auc 0.351, best 0.351 @ 1 (2s)
+  seed 1 epoch 2: val pr_auc 0.386, best 0.386 @ 2 (2s)
+  seed 1 epoch 3: val pr_auc 0.405, best 0.405 @ 3 (3s)
+  seed 1 epoch 4: val pr_auc 0.470, best 0.470 @ 4 (4s)
+  seed 1 epoch 5: val pr_auc 0.503, best 0.503 @ 5 (5s)
+  seed 1 epoch 6: val pr_auc 0.523, best 0.523 @ 6 (6s)
+  seed 1 epoch 7: val pr_auc 0.528, best 0.528 @ 7 (7s)
+  seed 1 epoch 8: val pr_auc 0.512, best 0.528 @ 7 (8s)
+  seed 1 epoch 9: val pr_auc 0.542, best 0.542 @ 9 (8s)
+  seed 1 epoch 10: val pr_auc 0.535, best 0.542 @ 9 (9s)
+  seed 1 epoch 11: val pr_auc 0.535, best 0.542 @ 9 (10s)
+  seed 1 epoch 12: val pr_auc 0.558, best 0.558 @ 12 (11s)
+  seed 1 epoch 13: val pr_auc 0.521, best 0.558 @ 12 (12s)
+  seed 1 epoch 14: val pr_auc 0.556, best 0.558 @ 12 (13s)
+  seed 1 epoch 15: val pr_auc 0.530, best 0.558 @ 12 (14s)
+  seed 1 epoch 16: val pr_auc 0.534, best 0.558 @ 12 (15s)
+  seed 1 epoch 17: val pr_auc 0.540, best 0.558 @ 12 (16s)
+  seed 1 epoch 18: val pr_auc 0.539, best 0.558 @ 12 (17s)
+  seed 1 epoch 19: val pr_auc 0.503, best 0.558 @ 12 (18s)
+  seed 1 epoch 20: val pr_auc 0.545, best 0.558 @ 12 (19s)
+  seed 1 epoch 21: val pr_auc 0.515, best 0.558 @ 12 (20s)
+  seed 1 epoch 22: val pr_auc 0.547, best 0.558 @ 12 (21s)
+  seed 1 epoch 23: val pr_auc 0.542, best 0.558 @ 12 (22s)
+  seed 1 epoch 24: val pr_auc 0.521, best 0.558 @ 12 (22s)
+seed 1: val pr_auc 0.558 (best epoch 12/24, 26s)
+
+val PR-AUC: 0.558 ± 0.000 (ensemble 0.558)
