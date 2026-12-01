@@ -1,0 +1,158 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9830114
+##  Job Name : stgcn
+##  Nodelist : gpu2601
+##      CPUs : 
+##  Mem/Node : 16384 MB
+## Directory : /oscar/home/kluo28/csci2470-skating-underrotation-main
+##   Job Started : Mon Nov 30 10:07:31 PM EST 2026
+###############################################################################
+name, memory.total [MiB], driver_version
+NVIDIA RTX A5000, 23028 MiB, 575.57.08
+torch 2.11.0+cu128 | CUDA available: True
+joints: joints_25fps_final.npz (coco2d)  options: --feats j,b
+train 2063 / val 238 / test 555 jumps, under-rotated: 14.2% / 13.0% / 16.6%
+1.38M parameters, device cuda
+  epoch  1  loss 1.201  val PR-AUC 0.235  (best 0.235 @ 1)  13s
+  epoch  2  loss 1.077  val PR-AUC 0.312  (best 0.312 @ 2)  8s
+  epoch  3  loss 1.060  val PR-AUC 0.318  (best 0.318 @ 3)  8s
+  epoch  4  loss 1.031  val PR-AUC 0.510  (best 0.510 @ 4)  8s
+  epoch  5  loss 0.992  val PR-AUC 0.294  (best 0.510 @ 4)  8s
+  epoch  6  loss 0.993  val PR-AUC 0.390  (best 0.510 @ 4)  8s
+  epoch  7  loss 0.963  val PR-AUC 0.469  (best 0.510 @ 4)  8s
+  epoch  8  loss 0.918  val PR-AUC 0.457  (best 0.510 @ 4)  8s
+  epoch  9  loss 0.901  val PR-AUC 0.429  (best 0.510 @ 4)  8s
+  epoch 10  loss 0.881  val PR-AUC 0.449  (best 0.510 @ 4)  8s
+  epoch 11  loss 0.852  val PR-AUC 0.364  (best 0.510 @ 4)  8s
+  epoch 12  loss 0.779  val PR-AUC 0.293  (best 0.510 @ 4)  8s
+  epoch 13  loss 0.743  val PR-AUC 0.478  (best 0.510 @ 4)  8s
+  epoch 14  loss 0.733  val PR-AUC 0.407  (best 0.510 @ 4)  8s
+  epoch 15  loss 0.716  val PR-AUC 0.354  (best 0.510 @ 4)  8s
+  epoch 16  loss 0.785  val PR-AUC 0.432  (best 0.510 @ 4)  8s
+seed 0: test PR-AUC 0.377  ROC-AUC 0.735  F1 0.392  val PR-AUC 0.510 (epoch 4)  (146s)
+  epoch  1  loss 1.186  val PR-AUC 0.275  (best 0.275 @ 1)  8s
+  epoch  2  loss 1.089  val PR-AUC 0.249  (best 0.275 @ 1)  8s
+  epoch  3  loss 1.078  val PR-AUC 0.292  (best 0.292 @ 3)  8s
+  epoch  4  loss 1.028  val PR-AUC 0.422  (best 0.422 @ 4)  8s
+  epoch  5  loss 1.009  val PR-AUC 0.458  (best 0.458 @ 5)  8s
+  epoch  6  loss 0.988  val PR-AUC 0.432  (best 0.458 @ 5)  8s
+  epoch  7  loss 0.976  val PR-AUC 0.353  (best 0.458 @ 5)  8s
+  epoch  8  loss 0.955  val PR-AUC 0.323  (best 0.458 @ 5)  8s
+  epoch  9  loss 0.921  val PR-AUC 0.334  (best 0.458 @ 5)  8s
+  epoch 10  loss 0.906  val PR-AUC 0.464  (best 0.464 @ 10)  8s
+  epoch 11  loss 0.890  val PR-AUC 0.345  (best 0.464 @ 10)  8s
+  epoch 12  loss 0.880  val PR-AUC 0.388  (best 0.464 @ 10)  8s
+  epoch 13  loss 0.805  val PR-AUC 0.328  (best 0.464 @ 10)  8s
+  epoch 14  loss 0.795  val PR-AUC 0.308  (best 0.464 @ 10)  8s
+  epoch 15  loss 0.744  val PR-AUC 0.385  (best 0.464 @ 10)  8s
+  epoch 16  loss 0.695  val PR-AUC 0.431  (best 0.464 @ 10)  8s
+  epoch 17  loss 0.757  val PR-AUC 0.307  (best 0.464 @ 10)  8s
+  epoch 18  loss 0.670  val PR-AUC 0.354  (best 0.464 @ 10)  8s
+  epoch 19  loss 0.544  val PR-AUC 0.472  (best 0.472 @ 19)  8s
+  epoch 20  loss 0.635  val PR-AUC 0.301  (best 0.472 @ 19)  8s
+  epoch 21  loss 0.584  val PR-AUC 0.315  (best 0.472 @ 19)  8s
+  epoch 22  loss 0.534  val PR-AUC 0.330  (best 0.472 @ 19)  8s
+  epoch 23  loss 0.504  val PR-AUC 0.348  (best 0.472 @ 19)  8s
+  epoch 24  loss 0.409  val PR-AUC 0.345  (best 0.472 @ 19)  8s
+  epoch 25  loss 0.409  val PR-AUC 0.293  (best 0.472 @ 19)  8s
+  epoch 26  loss 0.577  val PR-AUC 0.400  (best 0.472 @ 19)  8s
+  epoch 27  loss 0.463  val PR-AUC 0.328  (best 0.472 @ 19)  8s
+  epoch 28  loss 0.302  val PR-AUC 0.344  (best 0.472 @ 19)  8s
+  epoch 29  loss 0.347  val PR-AUC 0.367  (best 0.472 @ 19)  8s
+  epoch 30  loss 0.292  val PR-AUC 0.332  (best 0.472 @ 19)  8s
+  epoch 31  loss 0.334  val PR-AUC 0.351  (best 0.472 @ 19)  8s
+seed 1: test PR-AUC 0.447  ROC-AUC 0.784  F1 0.395  val PR-AUC 0.472 (epoch 19)  (260s)
+  epoch  1  loss 1.160  val PR-AUC 0.310  (best 0.310 @ 1)  8s
+  epoch  2  loss 1.091  val PR-AUC 0.349  (best 0.349 @ 2)  8s
+  epoch  3  loss 1.080  val PR-AUC 0.302  (best 0.349 @ 2)  8s
+  epoch  4  loss 1.015  val PR-AUC 0.427  (best 0.427 @ 4)  8s
+  epoch  5  loss 1.006  val PR-AUC 0.364  (best 0.427 @ 4)  8s
+  epoch  6  loss 0.998  val PR-AUC 0.496  (best 0.496 @ 6)  8s
+  epoch  7  loss 0.983  val PR-AUC 0.416  (best 0.496 @ 6)  8s
+  epoch  8  loss 0.942  val PR-AUC 0.447  (best 0.496 @ 6)  8s
+  epoch  9  loss 0.966  val PR-AUC 0.445  (best 0.496 @ 6)  8s
+  epoch 10  loss 0.901  val PR-AUC 0.505  (best 0.505 @ 10)  9s
+  epoch 11  loss 0.902  val PR-AUC 0.350  (best 0.505 @ 10)  8s
+  epoch 12  loss 0.868  val PR-AUC 0.484  (best 0.505 @ 10)  8s
+  epoch 13  loss 0.787  val PR-AUC 0.469  (best 0.505 @ 10)  8s
+  epoch 14  loss 0.836  val PR-AUC 0.572  (best 0.572 @ 14)  8s
+  epoch 15  loss 0.785  val PR-AUC 0.493  (best 0.572 @ 14)  8s
+  epoch 16  loss 0.762  val PR-AUC 0.473  (best 0.572 @ 14)  8s
+  epoch 17  loss 0.725  val PR-AUC 0.378  (best 0.572 @ 14)  8s
+  epoch 18  loss 0.624  val PR-AUC 0.393  (best 0.572 @ 14)  8s
+  epoch 19  loss 0.637  val PR-AUC 0.337  (best 0.572 @ 14)  8s
+  epoch 20  loss 0.613  val PR-AUC 0.404  (best 0.572 @ 14)  8s
+  epoch 21  loss 0.500  val PR-AUC 0.532  (best 0.572 @ 14)  8s
+  epoch 22  loss 0.564  val PR-AUC 0.321  (best 0.572 @ 14)  8s
+  epoch 23  loss 0.509  val PR-AUC 0.397  (best 0.572 @ 14)  8s
+  epoch 24  loss 0.504  val PR-AUC 0.468  (best 0.572 @ 14)  8s
+  epoch 25  loss 0.388  val PR-AUC 0.368  (best 0.572 @ 14)  8s
+  epoch 26  loss 0.360  val PR-AUC 0.372  (best 0.572 @ 14)  8s
+seed 2: test PR-AUC 0.362  ROC-AUC 0.734  F1 0.436  val PR-AUC 0.572 (epoch 14)  (219s)
+  epoch  1  loss 1.190  val PR-AUC 0.256  (best 0.256 @ 1)  8s
+  epoch  2  loss 1.070  val PR-AUC 0.350  (best 0.350 @ 2)  8s
+  epoch  3  loss 1.043  val PR-AUC 0.315  (best 0.350 @ 2)  8s
+  epoch  4  loss 1.010  val PR-AUC 0.400  (best 0.400 @ 4)  8s
+  epoch  5  loss 0.970  val PR-AUC 0.453  (best 0.453 @ 5)  8s
+  epoch  6  loss 0.949  val PR-AUC 0.409  (best 0.453 @ 5)  8s
+  epoch  7  loss 0.956  val PR-AUC 0.475  (best 0.475 @ 7)  8s
+  epoch  8  loss 0.922  val PR-AUC 0.409  (best 0.475 @ 7)  8s
+  epoch  9  loss 0.901  val PR-AUC 0.473  (best 0.475 @ 7)  8s
+  epoch 10  loss 0.820  val PR-AUC 0.515  (best 0.515 @ 10)  8s
+  epoch 11  loss 0.864  val PR-AUC 0.280  (best 0.515 @ 10)  8s
+  epoch 12  loss 0.766  val PR-AUC 0.381  (best 0.515 @ 10)  8s
+  epoch 13  loss 0.734  val PR-AUC 0.343  (best 0.515 @ 10)  8s
+  epoch 14  loss 0.747  val PR-AUC 0.316  (best 0.515 @ 10)  8s
+  epoch 15  loss 0.644  val PR-AUC 0.392  (best 0.515 @ 10)  8s
+  epoch 16  loss 0.663  val PR-AUC 0.325  (best 0.515 @ 10)  8s
+  epoch 17  loss 0.574  val PR-AUC 0.377  (best 0.515 @ 10)  8s
+  epoch 18  loss 0.699  val PR-AUC 0.368  (best 0.515 @ 10)  8s
+  epoch 19  loss 0.557  val PR-AUC 0.384  (best 0.515 @ 10)  8s
+  epoch 20  loss 0.578  val PR-AUC 0.335  (best 0.515 @ 10)  8s
+  epoch 21  loss 0.554  val PR-AUC 0.457  (best 0.515 @ 10)  8s
+  epoch 22  loss 0.490  val PR-AUC 0.433  (best 0.515 @ 10)  8s
+seed 3: test PR-AUC 0.356  ROC-AUC 0.736  F1 0.418  val PR-AUC 0.515 (epoch 10)  (185s)
+  epoch  1  loss 1.136  val PR-AUC 0.369  (best 0.369 @ 1)  8s
+  epoch  2  loss 1.093  val PR-AUC 0.240  (best 0.369 @ 1)  8s
+  epoch  3  loss 1.058  val PR-AUC 0.345  (best 0.369 @ 1)  8s
+  epoch  4  loss 1.045  val PR-AUC 0.329  (best 0.369 @ 1)  8s
+  epoch  5  loss 1.015  val PR-AUC 0.326  (best 0.369 @ 1)  8s
+  epoch  6  loss 1.016  val PR-AUC 0.406  (best 0.406 @ 6)  8s
+  epoch  7  loss 0.930  val PR-AUC 0.353  (best 0.406 @ 6)  8s
+  epoch  8  loss 0.966  val PR-AUC 0.391  (best 0.406 @ 6)  8s
+  epoch  9  loss 0.926  val PR-AUC 0.462  (best 0.462 @ 9)  8s
+  epoch 10  loss 0.855  val PR-AUC 0.438  (best 0.462 @ 9)  8s
+  epoch 11  loss 0.822  val PR-AUC 0.293  (best 0.462 @ 9)  8s
+  epoch 12  loss 0.841  val PR-AUC 0.421  (best 0.462 @ 9)  8s
+  epoch 13  loss 0.796  val PR-AUC 0.457  (best 0.462 @ 9)  8s
+  epoch 14  loss 0.798  val PR-AUC 0.419  (best 0.462 @ 9)  8s
+  epoch 15  loss 0.720  val PR-AUC 0.424  (best 0.462 @ 9)  8s
+  epoch 16  loss 0.715  val PR-AUC 0.422  (best 0.462 @ 9)  8s
+  epoch 17  loss 0.759  val PR-AUC 0.464  (best 0.464 @ 17)  8s
+  epoch 18  loss 0.640  val PR-AUC 0.559  (best 0.559 @ 18)  8s
+  epoch 19  loss 0.545  val PR-AUC 0.359  (best 0.559 @ 18)  8s
+  epoch 20  loss 0.537  val PR-AUC 0.536  (best 0.559 @ 18)  8s
+  epoch 21  loss 0.466  val PR-AUC 0.412  (best 0.559 @ 18)  8s
+  epoch 22  loss 0.543  val PR-AUC 0.293  (best 0.559 @ 18)  8s
+  epoch 23  loss 0.450  val PR-AUC 0.359  (best 0.559 @ 18)  8s
+  epoch 24  loss 0.353  val PR-AUC 0.408  (best 0.559 @ 18)  8s
+  epoch 25  loss 0.452  val PR-AUC 0.424  (best 0.559 @ 18)  8s
+  epoch 26  loss 0.386  val PR-AUC 0.510  (best 0.559 @ 18)  8s
+  epoch 27  loss 0.392  val PR-AUC 0.382  (best 0.559 @ 18)  8s
+  epoch 28  loss 0.404  val PR-AUC 0.324  (best 0.559 @ 18)  8s
+  epoch 29  loss 0.305  val PR-AUC 0.419  (best 0.559 @ 18)  8s
+  epoch 30  loss 0.243  val PR-AUC 0.495  (best 0.559 @ 18)  8s
+seed 4: test PR-AUC 0.408  ROC-AUC 0.775  F1 0.419  val PR-AUC 0.559 (epoch 18)  (251s)
+
+test set (binary: ok vs under-rotated)
+                        PR-AUC  ROC-AUC   prec  recall    F1  val PR
+always ok                0.166    0.500   0.00    0.00  0.00
+jump-type prior          0.233    0.610   0.19    0.74  0.30
+ST-GCN++ mean of 5       0.390    0.753   0.45    0.39  0.41   0.526
+  ± std                  0.034    0.022   0.03    0.05  0.02   0.036
+ensemble of 5            0.434    0.790   0.51    0.43  0.47   0.635
+
+README row:
+| ST-GCN++ (`--feats j,b`) | 2D final | 0.390 ± 0.034 (ensemble 0.434) | 0.753 | 0.41 |
+saved 4758 predictions -> results/preds/stgcn_joints_25fps_final_featsj,b.csv
+saved results -> results/stgcn_joints_25fps_final_featsj,b.json
