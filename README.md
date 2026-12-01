@@ -148,18 +148,24 @@ For 3D TCN+, we screened metadata, velocity, and angle features, then evaluated 
 
 The matched baseline differs from the earlier 0.402 result above; exact clip identities, validation splits, and run versions should be checked before comparing those runs directly.
 
-**ST-GCN++: what we tried** (5 seeds each, settings picked on val)
+**ST-GCN++ ablations — 2D, 5 seeds each, settings picked on val**
 
-For ST-GCN++, we re-wrote PYSKL's model (Duan et al. 2022) in plain PyTorch (`scripts/models/stgcn.py`) on top of `common.py`, so it uses the same input, split, training loop and metrics as TCN. Every block mixes each joint with the joints it is connected to in the skeleton (graph conv), then looks across frames (multi-scale temporal conv). It has 1.38M parameters, about 9x more than TCN. Unlike PYSKL, we keep every frame instead of resampling each clip to 100 frames, so the spin speed doesn't change, and padded frames are masked out.
+ST-GCN++ is in `scripts/models/stgcn.py`. It uses `common.py` like TCN, so the input, split, training loop and metrics are all the same. Each block first mixes every joint with the joints it is connected to in the skeleton, then looks across frames. It has 1.38M parameters, about 9 times as many as TCN. We keep every frame instead of resampling each clip to a fixed length, so the spin speed stays the same, and padded frames are ignored.
 
-We then tried a smaller model (`--base 32`), dropout 0.2, joints + bones as input (`--feats j,b`), and PYSKL's own optimizer (SGD + cosine). SGD + cosine had the highest val PR-AUC (0.577 vs 0.576 for the default), so it is the second ST-GCN++ row. The two are basically tied on val, so we report both.
+| Setting | Val PR-AUC | Test PR-AUC | Test ensemble |
+|---|---:|---:|---:|
+| Default, AdamW like TCN | 0.576 ± 0.039 | 0.372 ± 0.014 | 0.415 |
+| Smaller model, half the channels | 0.525 ± 0.035 | 0.397 ± 0.034 | 0.429 |
+| Dropout 0.2 | 0.575 ± 0.040 | 0.362 ± 0.032 | 0.398 |
+| Joints + bone vectors | 0.526 ± 0.036 | 0.390 ± 0.034 | 0.434 |
+| SGD + cosine, the original ST-GCN++ recipe | **0.577 ± 0.027** | 0.414 ± 0.039 | 0.457 |
 
-- **ST-GCN++ is about the same as TCN, not better.** 0.372 (default) and 0.414 (SGD + cosine) vs TCN 0.393. Both are 0.021 away, which is about one std or less. This matches the CTR-GCN results below: adding the skeleton graph doesn't clearly help with single-camera 2D joints.
-- **The optimizer mattered more than changing the model.** SGD + cosine was +0.04 over AdamW on test. Smaller model 0.397, dropout 0.362, bones 0.390: no consistent gain.
-- **It overfits in every setting.** Train loss keeps going down, but val PR-AUC stops improving after ~13–16 epochs (~28 with SGD) and then drops by 0.13–0.16 (0.09 with SGD). Early stopping keeps the best-val weights, so the numbers above come from before the drop. The smaller model and dropout didn't fix it. There are probably too few examples (~290 under-rotated training jumps) for a 1.38M-parameter model.
-- **Val is noisy** (238 clips, ~31 under-rotated). The smaller model and bones were clearly lower on val (0.525, 0.526) but higher on test (0.397, 0.390), so val and test don't always agree. That's why every row uses 5 seeds and reports std.
+SGD + cosine had the best val PR-AUC, only 0.001 above the default, so both are in the main table above. Neither clearly beats 2D TCN at 0.393 ± 0.020: both are about one std away. The CTR-GCN results below didn't beat TCN either, so adding the skeleton graph doesn't seem to help much with single-camera 2D joints. The optimizer mattered more than the model changes. SGD + cosine was 0.04 better than AdamW on test, while the smaller model, dropout and bones gave no consistent gain.
 
-Full table (val and test for every setting), checks and training curves: [results/stgcn/notes.md](results/stgcn/notes.md). Per-clip predictions are in `results/stgcn/preds/` (same format as `tcn_plus.py`).
+Every setting overfits. Train loss keeps going down, but val PR-AUC stops improving after about 15 epochs and then drops by 0.13–0.16. With SGD + cosine this happens later, around epoch 28, and the drop is smaller, about 0.09. Early stopping keeps the best-val weights, so the numbers above come from before the drop. A smaller model and dropout didn't fix it. We think there are just too few under-rotated jumps to train on, about 290, for a model this size. Val is also noisy, with only 238 jumps and about 31 of them under-rotated. The smaller model and bones were clearly worse on val but better on test.
+
+Details: [notes](results/stgcn/notes.md) and [training curves](results/stgcn/training_curves.png).
+
 ### Additional development experiments (after the initial 3D TCN submission)
 
 These studies use different evaluation scopes. **Val/outer-fold scores below
