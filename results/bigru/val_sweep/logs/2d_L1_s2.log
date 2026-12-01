@@ -1,0 +1,27 @@
+$ /opt/anaconda3/envs/csci2470/bin/python scripts/models/bigru.py --joints joints_25fps_final.npz --val_only --seeds 1 --seed_from 2 --threads 1 --log_epochs --same_clips_as joints_25fps_final.npz joints3d_sam3db.npz --layers 1
+BiGRU setting: joints_25fps_final.npz h64 L1 drop0.2 lr0.001 (coco2d)  [val only]
+train 2063 / val 238 / test 555 jumps, under-rotated: 14.2% / 13.0% / 16.6%
+  seed 2 epoch 1: val pr_auc 0.382, best 0.382 @ 1 (54s)
+  seed 2 epoch 2: val pr_auc 0.394, best 0.394 @ 2 (112s)
+  seed 2 epoch 3: val pr_auc 0.438, best 0.438 @ 3 (165s)
+  seed 2 epoch 4: val pr_auc 0.463, best 0.463 @ 4 (214s)
+  seed 2 epoch 5: val pr_auc 0.494, best 0.494 @ 5 (265s)
+  seed 2 epoch 6: val pr_auc 0.521, best 0.521 @ 6 (314s)
+  seed 2 epoch 7: val pr_auc 0.531, best 0.531 @ 7 (364s)
+  seed 2 epoch 8: val pr_auc 0.521, best 0.531 @ 7 (415s)
+  seed 2 epoch 9: val pr_auc 0.557, best 0.557 @ 9 (466s)
+  seed 2 epoch 10: val pr_auc 0.524, best 0.557 @ 9 (522s)
+  seed 2 epoch 11: val pr_auc 0.548, best 0.557 @ 9 (574s)
+  seed 2 epoch 12: val pr_auc 0.539, best 0.557 @ 9 (623s)
+  seed 2 epoch 13: val pr_auc 0.523, best 0.557 @ 9 (673s)
+  seed 2 epoch 14: val pr_auc 0.520, best 0.557 @ 9 (721s)
+  seed 2 epoch 15: val pr_auc 0.512, best 0.557 @ 9 (772s)
+  seed 2 epoch 16: val pr_auc 0.538, best 0.557 @ 9 (820s)
+  seed 2 epoch 17: val pr_auc 0.508, best 0.557 @ 9 (868s)
+  seed 2 epoch 18: val pr_auc 0.495, best 0.557 @ 9 (917s)
+  seed 2 epoch 19: val pr_auc 0.529, best 0.557 @ 9 (974s)
+  seed 2 epoch 20: val pr_auc 0.542, best 0.557 @ 9 (1026s)
+  seed 2 epoch 21: val pr_auc 0.509, best 0.557 @ 9 (1078s)
+seed 2: val pr_auc 0.557 (best epoch 9/21, 1080s)
+
+val PR-AUC: 0.557 ± 0.000 (ensemble 0.557)

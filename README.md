@@ -138,7 +138,8 @@ Every model uses the same split, input format and metrics (`scripts/models/commo
 | TCN | 3D SAM 3D Body (`joints3d_sam3db`) | 0.402 ± 0.020 | 0.763 | 0.44 |
 | TCN+ (`--meta --vel --angles`) | 2D final | 0.394 ± 0.031 (ensemble 0.428) | 0.754 | 0.37 |
 | TCN+ (`--angles`) | 3D SAM 3D Body | 0.379 ± 0.022 (ensemble 0.388) | 0.757 | 0.37 |
-| BiGRU | 2D final | | | |
+| BiGRU (`--drop 0.4`) | 2D final | 0.420 ± 0.023 (ensemble 0.430) | 0.751 | 0.47 |
+| BiGRU (`--layers 1`) | 3D SAM 3D Body | 0.434 ± 0.029 (ensemble 0.437) | 0.774 | 0.44 |
 | ST-GCN++ | 2D final | 0.372 ± 0.014 (ensemble 0.415) | 0.735 | 0.38 |
 | ST-GCN++ (`--opt sgd --lr 0.1 --wd 0.0005 --cosine`) | 2D final | 0.414 ± 0.039 (ensemble 0.457) | 0.745 | 0.45 |
 | ST-GCN++ | 3D SAM 3D Body | 0.437 ± 0.034 (ensemble 0.492) | 0.775 | 0.42 |
@@ -148,6 +149,8 @@ Every model uses the same split, input format and metrics (`scripts/models/commo
 For 3D TCN+, we screened metadata, velocity, and angle features, then evaluated angles-only over 5 seeds. Attention pooling and lower-learning-rate pilots did not improve validation performance. The matched plain 3D TCN baseline in this run achieved 0.374 ± 0.016 PR-AUC (ensemble 0.382), so the angles improvement was small. Predictions are in `results/preds/tcn_plus_3d_angles.csv`.
 
 The matched baseline differs from the earlier 0.402 result above; exact clip identities, validation splits, and run versions should be checked before comparing those runs directly.
+
+For BiGRU, we tried six settings (hidden size, layers, dropout, learning rate) with 3 seeds each on validation only and kept the best: dropout 0.4 for 2D, one GRU layer for 3D. A plain TCN rerun on the same clips and machine gave 0.373 ± 0.020 (2D) and 0.376 ± 0.021 (3D), so BiGRU is about 0.05 above it on both inputs (Welch t-test over seeds p ≈ 0.02 and 0.01, which counts seed noise only, not test-set noise). Against the TCN rows above the gap is about 0.03. Details: [notes](results/bigru/notes.md). Predictions: `results/preds/bigru_2d.csv`, `results/preds/bigru_3d.csv`.
 
 **ST-GCN++ ablations — 2D, 5 seeds each, settings picked on val**
 

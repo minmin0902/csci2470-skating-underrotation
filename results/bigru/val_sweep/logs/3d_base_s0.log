@@ -1,0 +1,5 @@
+# seed 0 from the first run of this screen (bigru.py --val_only --seeds 3, all seeds in one process;
+# each seed reseeds torch/numpy at its start, so the result is the same as --seed_from 0 --seeds 1)
+BiGRU setting: joints3d_sam3db.npz h64 L2 drop0.2 lr0.001 (coco3d)  [val only]
+train 2063 / val 238 / test 555 jumps, under-rotated: 14.2% / 13.0% / 16.6%
+seed 0: val pr_auc 0.537 (best epoch 9/21, 1949s)

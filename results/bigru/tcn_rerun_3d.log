@@ -1,0 +1,16 @@
+# from the first sweep (12 runs at a time, 1 thread each); same command as tcn_rerun_2d.log:
+$ /opt/anaconda3/envs/csci2470/bin/python scripts/models/tcn.py --joints joints3d_sam3db.npz --seeds 5 --same_clips_as joints_25fps_final.npz joints3d_sam3db.npz --out results/bigru/tcn_rerun_3d.json
+joints: joints3d_sam3db.npz (coco3d)
+train 2063 / val 238 / test 555 jumps, under-rotated: 14.2% / 13.0% / 16.6%
+seed 0: pr_auc 0.388  roc_auc 0.752  precision 0.508  recall 0.348  f1 0.413  epochs 26  val_pr_auc 0.615  (1166s)
+seed 1: pr_auc 0.411  roc_auc 0.740  precision 0.545  recall 0.391  f1 0.456  epochs 18  val_pr_auc 0.600  (725s)
+seed 2: pr_auc 0.357  roc_auc 0.746  precision 0.483  recall 0.304  f1 0.373  epochs 25  val_pr_auc 0.550  (876s)
+seed 3: pr_auc 0.363  roc_auc 0.744  precision 0.480  recall 0.261  f1 0.338  epochs 19  val_pr_auc 0.572  (618s)
+seed 4: pr_auc 0.358  roc_auc 0.734  precision 0.442  recall 0.207  f1 0.281  epochs 20  val_pr_auc 0.557  (684s)
+
+test set (binary: ok vs under-rotated)
+                    PR-AUC  ROC-AUC   prec  recall    F1
+always ok            0.166    0.500   0.00    0.00  0.00
+jump-type prior      0.233    0.610   0.19    0.74  0.30
+TCN (mean of 5)      0.376    0.743   0.49    0.30  0.37
+  ± std              0.021    0.006   0.03    0.06  0.06
