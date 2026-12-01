@@ -1,0 +1,32 @@
+{
+  "experiment": "fc Xavier uniform plus zero bias ONLY",
+  "config": {
+    "batch": 64,
+    "epochs": 60,
+    "patience": 12,
+    "lr": 0.001,
+    "weight_decay": 0.001
+  },
+  "seeds": [
+    0,
+    1
+  ],
+  "threads": 4,
+  "reference": "/oscar/home/yluo122/ctrgcn_3d/runs/pilot",
+  "reference_manifest_sha256": "d9bbaaf250336dcde7eabc89188d9bd4199a439d060f2e581b69074cc0d0f7bb",
+  "original_source_hashes": {
+    "run.py": "f7f92c2768163ffde77045617808c6cbf891c54e7b671a802873e22c3a800021",
+    "model_adapter.py": "31b1befcc4a3d0875928dc6094dbfad7cc365ea786ae83d7d64e956e6beb4d65",
+    "coco_graph.py": "b3009cc48291e64969a47b2b5d254943be1868a152f2311445004f609b278912",
+    "vendor/ctrgcn.py": "3a348ccf7c37f9f53deaf5fbd32af19b6cc1d631f8b044b2605e8b475a384934"
+  },
+  "runner_sha256": "14711db580962ddb6956835d9efe08a38ed8bd95c60469c6b987c9816de1ef18",
+  "torch": "2.5.1+cu121",
+  "device": "cuda",
+  "gpu": "NVIDIA A40",
+  "reference_gpu": "NVIDIA A40",
+  "train_clips": 2063,
+  "val_clips": 238,
+  "test_inference": false,
+  "unchanged": "Backbone, graph, masks, dropout0, augmentation, optimizer, lr, batch, epochs, patience; original post-constructor RNG stream preserved."
+}

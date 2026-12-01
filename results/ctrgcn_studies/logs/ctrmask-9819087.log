@@ -1,0 +1,163 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9819087
+##  Job Name : ctrmask
+##  Nodelist : gpu2504
+##      CPUs : 
+##  Mem/Node : 24576 MB
+## Directory : /oscar/home/yluo122/ctrgcn_3d
+##   Job Started : Mon Nov 30 07:04:03 PM EST 2026
+###############################################################################
+2.5.1+cu121 True
+NVIDIA RTX A5500
+tcn_reference seed=0 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+tcn_reference seed=0 extra=32 mean_abs_dp=0.000313 max_abs_dp=0.004270
+tcn_reference seed=0 extra=64 mean_abs_dp=0.000313 max_abs_dp=0.004005
+tcn_reference seed=1 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+tcn_reference seed=1 extra=32 mean_abs_dp=0.000230 max_abs_dp=0.004229
+tcn_reference seed=1 extra=64 mean_abs_dp=0.000229 max_abs_dp=0.004289
+ctrgcn64_xavier seed=0 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+ctrgcn64_xavier seed=0 extra=32 mean_abs_dp=0.033988 max_abs_dp=0.104418
+ctrgcn64_xavier seed=0 extra=64 mean_abs_dp=0.056887 max_abs_dp=0.190002
+ctrgcn64_xavier seed=1 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+ctrgcn64_xavier seed=1 extra=32 mean_abs_dp=0.019315 max_abs_dp=0.067300
+ctrgcn64_xavier seed=1 extra=64 mean_abs_dp=0.033597 max_abs_dp=0.128265
+ctrgcn64_masked_relation seed=0 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+ctrgcn64_masked_relation seed=0 extra=32 mean_abs_dp=0.000015 max_abs_dp=0.000134
+ctrgcn64_masked_relation seed=0 extra=64 mean_abs_dp=0.000007 max_abs_dp=0.000052
+ctrgcn64_masked_relation seed=1 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+ctrgcn64_masked_relation seed=1 extra=32 mean_abs_dp=0.000017 max_abs_dp=0.000141
+ctrgcn64_masked_relation seed=1 extra=64 mean_abs_dp=0.000008 max_abs_dp=0.000036
+DONE: inference-only; no model/buffer updates. Results: /oscar/home/yluo122/ctrgcn_3d/runs/padding_relation_mask/summary.json
+NOTE: GPU model differs from reference; record this reproducibility limitation.
+HEAD Xavier: std=0.09083; bias=0; dropout unchanged
+START ctrgcn seed=0
+ctrgcn seed=0 epoch=1 train_AP=0.2431 val_AP=0.2308 best=0.2308
+ctrgcn seed=0 epoch=2 train_AP=0.3560 val_AP=0.3283 best=0.3283
+ctrgcn seed=0 epoch=3 train_AP=0.3429 val_AP=0.3157 best=0.3283
+ctrgcn seed=0 epoch=4 train_AP=0.4280 val_AP=0.2357 best=0.3283
+ctrgcn seed=0 epoch=5 train_AP=0.4907 val_AP=0.2547 best=0.3283
+ctrgcn seed=0 epoch=6 train_AP=0.4681 val_AP=0.3989 best=0.3989
+ctrgcn seed=0 epoch=7 train_AP=0.4471 val_AP=0.3023 best=0.3989
+ctrgcn seed=0 epoch=8 train_AP=0.5967 val_AP=0.3504 best=0.3989
+ctrgcn seed=0 epoch=9 train_AP=0.5418 val_AP=0.2768 best=0.3989
+ctrgcn seed=0 epoch=10 train_AP=0.6980 val_AP=0.3123 best=0.3989
+ctrgcn seed=0 epoch=11 train_AP=0.7507 val_AP=0.3399 best=0.3989
+ctrgcn seed=0 epoch=12 train_AP=0.7619 val_AP=0.3094 best=0.3989
+ctrgcn seed=0 epoch=13 train_AP=0.7342 val_AP=0.3171 best=0.3989
+ctrgcn seed=0 epoch=14 train_AP=0.7901 val_AP=0.2376 best=0.3989
+ctrgcn seed=0 epoch=15 train_AP=0.8063 val_AP=0.3133 best=0.3989
+ctrgcn seed=0 epoch=16 train_AP=0.9476 val_AP=0.2497 best=0.3989
+ctrgcn seed=0 epoch=17 train_AP=0.8074 val_AP=0.2770 best=0.3989
+ctrgcn seed=0 epoch=18 train_AP=0.9113 val_AP=0.2760 best=0.3989
+HEAD Xavier: std=0.09030; bias=0; dropout unchanged
+HEAD Xavier: std=0.08616; bias=0; dropout unchanged
+START ctrgcn seed=1
+ctrgcn seed=1 epoch=1 train_AP=0.3279 val_AP=0.1770 best=0.1770
+ctrgcn seed=1 epoch=2 train_AP=0.3725 val_AP=0.2093 best=0.2093
+ctrgcn seed=1 epoch=3 train_AP=0.4222 val_AP=0.3593 best=0.3593
+ctrgcn seed=1 epoch=4 train_AP=0.4478 val_AP=0.3696 best=0.3696
+ctrgcn seed=1 epoch=5 train_AP=0.4737 val_AP=0.3625 best=0.3696
+ctrgcn seed=1 epoch=6 train_AP=0.5079 val_AP=0.4637 best=0.4637
+ctrgcn seed=1 epoch=7 train_AP=0.4894 val_AP=0.4442 best=0.4637
+ctrgcn seed=1 epoch=8 train_AP=0.5797 val_AP=0.2936 best=0.4637
+ctrgcn seed=1 epoch=9 train_AP=0.4623 val_AP=0.3033 best=0.4637
+ctrgcn seed=1 epoch=10 train_AP=0.6264 val_AP=0.3629 best=0.4637
+ctrgcn seed=1 epoch=11 train_AP=0.6992 val_AP=0.3626 best=0.4637
+ctrgcn seed=1 epoch=12 train_AP=0.8505 val_AP=0.3681 best=0.4637
+ctrgcn seed=1 epoch=13 train_AP=0.8076 val_AP=0.4878 best=0.4878
+ctrgcn seed=1 epoch=14 train_AP=0.7954 val_AP=0.3707 best=0.4878
+ctrgcn seed=1 epoch=15 train_AP=0.8969 val_AP=0.3517 best=0.4878
+ctrgcn seed=1 epoch=16 train_AP=0.9423 val_AP=0.2847 best=0.4878
+ctrgcn seed=1 epoch=17 train_AP=0.8773 val_AP=0.3271 best=0.4878
+ctrgcn seed=1 epoch=18 train_AP=0.9668 val_AP=0.3319 best=0.4878
+ctrgcn seed=1 epoch=19 train_AP=0.9676 val_AP=0.3644 best=0.4878
+ctrgcn seed=1 epoch=20 train_AP=0.9796 val_AP=0.3136 best=0.4878
+ctrgcn seed=1 epoch=21 train_AP=0.9563 val_AP=0.2991 best=0.4878
+ctrgcn seed=1 epoch=22 train_AP=0.9730 val_AP=0.3199 best=0.4878
+ctrgcn seed=1 epoch=23 train_AP=0.9863 val_AP=0.2814 best=0.4878
+ctrgcn seed=1 epoch=24 train_AP=0.8896 val_AP=0.4304 best=0.4878
+ctrgcn seed=1 epoch=25 train_AP=0.9585 val_AP=0.3473 best=0.4878
+HEAD Xavier: std=0.09095; bias=0; dropout unchanged
+{
+  "models": {
+    "tcn_reference": {
+      "seeds": [
+        0,
+        1
+      ],
+      "mean_val_ap": 0.5916607583799228,
+      "std_ddof0": 0.011834220386239713,
+      "ensemble_val_ap": 0.5884574363142064
+    },
+    "ctrgcn64_xavier": {
+      "seeds": [
+        0,
+        1
+      ],
+      "mean_val_ap": 0.48661246005535874,
+      "std_ddof0": 0.0061524757539040695,
+      "ensemble_val_ap": 0.5029491502019072
+    },
+    "ctrgcn64_masked_relation": {
+      "seeds": [
+        0,
+        1
+      ],
+      "mean_val_ap": 0.4433483954033991,
+      "std_ddof0": 0.044409973384945095,
+      "ensemble_val_ap": 0.44935119744637547
+    }
+  },
+  "per_seed": [
+    {
+      "model": "tcn_reference",
+      "seed": 0,
+      "val_ap": 0.6034949787661625,
+      "best_epoch": 10,
+      "epochs": 22
+    },
+    {
+      "model": "tcn_reference",
+      "seed": 1,
+      "val_ap": 0.5798265379936831,
+      "best_epoch": 8,
+      "epochs": 20
+    },
+    {
+      "model": "ctrgcn64_xavier",
+      "seed": 0,
+      "val_ap": 0.49276493580926284,
+      "best_epoch": 6,
+      "epochs": 18
+    },
+    {
+      "model": "ctrgcn64_xavier",
+      "seed": 1,
+      "val_ap": 0.4804599843014547,
+      "best_epoch": 7,
+      "epochs": 19
+    },
+    {
+      "model": "ctrgcn64_masked_relation",
+      "seed": 0,
+      "val_ap": 0.398938422018454,
+      "best_epoch": 6,
+      "epochs": 18
+    },
+    {
+      "model": "ctrgcn64_masked_relation",
+      "seed": 1,
+      "val_ap": 0.48775836878834417,
+      "best_epoch": 13,
+      "epochs": 25
+    }
+  ],
+  "paired_gain_vs_original_ctr": [
+    -0.09382651379080886,
+    0.007298384486889464
+  ],
+  "mean_gain_vs_original_ctr": -0.0432640646519597,
+  "test_evaluated": false,
+  "automatic_extension": false,
+  "limitation": "Exploratory two-seed comparison on the same val split; initialization cause and stable superiority are not established."
+}

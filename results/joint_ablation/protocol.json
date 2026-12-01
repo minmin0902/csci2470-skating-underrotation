@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30",
+  "modality": "SAM 3D Body COCO17 XYZ",
+  "settings": {"A":"TCN17 joint coordinates", "B":"TCN13 retained indices0,5-16", "C":"TCN13 coordinates concatenated with13 bone vectors"},
+  "bone_parents": ["nose-midshoulder", "left shoulder-left hip", "right shoulder-right hip", "left elbow-left shoulder", "right elbow-right shoulder", "left wrist-left elbow", "right wrist-right elbow", "left hip-midhip", "right hip-midhip", "left knee-left hip", "right knee-right hip", "left ankle-left knee", "right ankle-right knee"],
+  "normalization": "Unchanged common.normalize performed on full17 XYZ; feature selection and differences after original mirror augmentation.",
+  "pilot_seeds": [0,1],
+  "reference": "Reuse original raw17 baseline only after source,data,split,hyperparameter,device/version and forward-parity verification; no reuse across a changed environment.",
+  "extension_rule": "A candidate qualifies if both seed0/1 AP deltas versus A are nonnegative and mean gain>=0.01. Extend only the qualifying candidate with highest mean AP to seeds2/3/4; tie favors B. Otherwise stop after pilots. All seeds retained.",
+  "features_off": ["meta","angles","velocity","new augmentation"],
+  "scope": "Validation-only study; no test evaluation or 2D+3D fusion. Prior test results already seen.",
+  "limitations": ["One fixed validation split, reused for multiple model choices; exploratory, not independent confirmation.","First-layer parameter count changes with input dimensionality; architecture depth/width remain fixed.","Bone vectors add an explicit representation, not new pose information."],
+  "test_evaluated": false
+}

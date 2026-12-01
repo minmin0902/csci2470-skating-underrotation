@@ -1,0 +1,10 @@
+{
+  "primary_comparison": "Masked-relation Xavier64 CTR vs original Xavier64 CTR on matched seeds0/1; prior TCN contextual reference",
+  "changed": "Temporal means in graph relations exclude padding; retain Xavier64 and zero bias",
+  "seeds": [
+    0,
+    1
+  ],
+  "test_evaluated": false,
+  "extra_training": "None automatically; report both seeds even if worse."
+}

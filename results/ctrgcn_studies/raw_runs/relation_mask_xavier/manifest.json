@@ -1,0 +1,36 @@
+{
+  "experiment": "Temporal relation masked means ONLY vs Xavier64 reference",
+  "config": {
+    "batch": 64,
+    "epochs": 60,
+    "patience": 12,
+    "lr": 0.001,
+    "weight_decay": 0.001
+  },
+  "seeds": [
+    0,
+    1
+  ],
+  "threads": 4,
+  "reference": "/oscar/home/yluo122/ctrgcn_3d/runs/init_xavier",
+  "reference_manifest_sha256": "3b9572dcff8737cee4485a45d7dc176c5c90cd54c737804c543fadf9957f2e22",
+  "original_source_hashes": {
+    "run.py": "f7f92c2768163ffde77045617808c6cbf891c54e7b671a802873e22c3a800021",
+    "model_adapter.py": "31b1befcc4a3d0875928dc6094dbfad7cc365ea786ae83d7d64e956e6beb4d65",
+    "coco_graph.py": "b3009cc48291e64969a47b2b5d254943be1868a152f2311445004f609b278912",
+    "vendor/ctrgcn.py": "3a348ccf7c37f9f53deaf5fbd32af19b6cc1d631f8b044b2605e8b475a384934"
+  },
+  "runner_sha256": "e9a3f435705254d3746dec223f3e1972d5e0b534db4337e94f251321dce08954",
+  "relation_source_hashes": {
+    "ctrgcn_relation_core.py": "7ce9e92d3be4fdb3cb26580b4e30dbc3fb5e098caf4e5bac3aee23c225ed7eba",
+    "model_relation_adapter.py": "b864d42f1310e32f07c9eb3c6b884c4a7f0bbbe558770ee3d926fe8c6da9b1b3"
+  },
+  "torch": "2.5.1+cu121",
+  "device": "cuda",
+  "gpu": "NVIDIA RTX A5500",
+  "reference_gpu": "NVIDIA A40",
+  "train_clips": 2063,
+  "val_clips": 238,
+  "test_inference": false,
+  "unchanged": "Same64-channel width, depth, graph, Xavier head, dropout0, augmentation, optimizer, lr, batch, epochs, patience; only relation temporal means read per-layer valid lengths. BN/convolutions unchanged. Extra initialization RNG preserved."
+}

@@ -1,0 +1,14 @@
+{
+  "repository": "https://github.com/Uason-Chen/CTR-GCN",
+  "commit": "e13d7582e281d06711eeecb380a472b278ae1663",
+  "license": "CC-BY-NC-4.0",
+  "files": [
+    "model/ctrgcn.py",
+    "LICENSE"
+  ],
+  "upstream_source_modified": false,
+  "sha256": {
+    "ctrgcn.py": "3a348ccf7c37f9f53deaf5fbd32af19b6cc1d631f8b044b2605e8b475a384934",
+    "LICENSE": "4b531055125dcda36059651634bdb424ad2612f4759b3d2067a731d2823d1cdc"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "tcn",
+  "seed": 0,
+  "val_ap": 0.6034949787661625,
+  "epochs": 22,
+  "best_epoch": 10,
+  "seconds": 10.232343073934317,
+  "parameters": 150721,
+  "checkpoint_sha256": "dc47a94122b54a7ca4882ea38d4e1558077681dc80eddd44aaf51f17ef7633c2",
+  "prediction_sha256": "75b64e1574c3f2fff708b01aa3a5963e3f170f6fb42c74db4f4daea213a4a252",
+  "checkpoint_predictions_verified": true,
+  "test_evaluated": false
+}

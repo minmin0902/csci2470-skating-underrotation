@@ -1,0 +1,8 @@
+{
+  "tests_passed": 9,
+  "input_alignment_verified": true,
+  "mean_rows_verified": true,
+  "exported_metrics_match": true,
+  "frozen_plan_hash_matches": true,
+  "test_weight_search": false
+}

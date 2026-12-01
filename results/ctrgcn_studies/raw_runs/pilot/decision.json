@@ -1,0 +1,10 @@
+{
+  "paired_pilot_gains": [
+    -0.22452104585993005,
+    -0.14322548704705063
+  ],
+  "mean_gain": -0.18387326645349034,
+  "eligible": false,
+  "extended": false,
+  "test_used_for_selection": false
+}

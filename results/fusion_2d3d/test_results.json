@@ -1,0 +1,37 @@
+{
+  "plan_id": "82645a9e037d0b0da5433ab9e3d23522919972538e7634b07a62b3b23eb14c7d",
+  "test_clips": 555,
+  "seeds": [
+    "mean"
+  ],
+  "positive_clips": 92,
+  "results": {
+    "2d": {
+      "pr_auc_ap": 0.4280055842856322,
+      "roc_auc": 0.7749553948727581,
+      "precision": 0.4666666666666667,
+      "recall": 0.3804347826086957,
+      "f1": 0.41916167664670656,
+      "threshold_from_val": 0.5970179438591003
+    },
+    "3d": {
+      "pr_auc_ap": 0.3876343709707672,
+      "roc_auc": 0.7762700723072589,
+      "precision": 0.4942528735632184,
+      "recall": 0.4673913043478261,
+      "f1": 0.48044692737430167,
+      "threshold_from_val": 0.5506882071495056
+    },
+    "fusion": {
+      "pr_auc_ap": 0.3876343709707672,
+      "roc_auc": 0.7762700723072589,
+      "precision": 0.4942528735632184,
+      "recall": 0.4673913043478261,
+      "f1": 0.48044692737430167,
+      "threshold_from_val": 0.5506882071495056
+    }
+  },
+  "weight_2d_frozen": 0.0,
+  "test_used_for_selection": false,
+  "scope": "Aggregate held-out evaluation; scores alone cannot verify program-disjoint split construction."
+}

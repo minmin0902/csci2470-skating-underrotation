@@ -1,0 +1,33 @@
+{
+  "models": {
+    "tcn": {
+      "seeds": [
+        0,
+        1
+      ],
+      "mean_val_ap": 0.5916607583799228,
+      "std_ddof0": 0.011834220386239713,
+      "ensemble_val_ap": 0.5884574363142064
+    },
+    "ctrgcn": {
+      "seeds": [
+        0,
+        1
+      ],
+      "mean_val_ap": 0.4077874919264325,
+      "std_ddof0": 0.028813559020199997,
+      "ensemble_val_ap": 0.47918099076310117
+    }
+  },
+  "decision": {
+    "paired_pilot_gains": [
+      -0.22452104585993005,
+      -0.14322548704705063
+    ],
+    "mean_gain": -0.18387326645349034,
+    "eligible": false,
+    "extended": false,
+    "test_used_for_selection": false
+  },
+  "test_evaluated": false
+}

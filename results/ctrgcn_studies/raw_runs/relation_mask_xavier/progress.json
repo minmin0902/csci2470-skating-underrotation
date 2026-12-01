@@ -1,0 +1,31 @@
+{
+  "status": "complete",
+  "runs": [
+    {
+      "kind": "ctrgcn",
+      "seed": 0,
+      "val_ap": 0.398938422018454,
+      "epochs": 18,
+      "best_epoch": 6,
+      "seconds": 312.49634850397706,
+      "parameters": 1421231,
+      "checkpoint_sha256": "9a40e732a889295331713d9ddc8e09d33a6c96bc35e8ec3af1cbd8b401c8dfe8",
+      "prediction_sha256": "b3d01ee573ef723aa063307f230fb00c10fc3d10fc5c6ab15ff16d61226002dd",
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "kind": "ctrgcn",
+      "seed": 1,
+      "val_ap": 0.48775836878834417,
+      "epochs": 25,
+      "best_epoch": 13,
+      "seconds": 431.19620282622054,
+      "parameters": 1421231,
+      "checkpoint_sha256": "607dfd391f8c43c25905d2a852e3b355c2c4edb16343789a192a10925116fb59",
+      "prediction_sha256": "a4f222e3483ad5131eca88625b3a2b5de7c6d7976120c7b1770e585db7ee9fb9",
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "kind": "ctrgcn",
+  "seed": 0,
+  "val_ap": 0.49276493580926284,
+  "epochs": 18,
+  "best_epoch": 6,
+  "seconds": 304.60893749818206,
+  "parameters": 1421231,
+  "checkpoint_sha256": "4a1cbc3dc0ea2402276e120c821e06a22838b7e11318092c39b3093c54e5b0ff",
+  "prediction_sha256": "3e9b7f387847063911fea9ae016dc2399d1c02b97ae61584dc2eb9a44d712e22",
+  "checkpoint_predictions_verified": true,
+  "test_evaluated": false
+}

@@ -1,0 +1,83 @@
+{
+  "models": {
+    "tcn_reference": {
+      "seeds": [
+        0,
+        1
+      ],
+      "mean_val_ap": 0.5916607583799228,
+      "std_ddof0": 0.011834220386239713,
+      "ensemble_val_ap": 0.5884574363142064
+    },
+    "ctrgcn_original": {
+      "seeds": [
+        0,
+        1
+      ],
+      "mean_val_ap": 0.4077874919264325,
+      "std_ddof0": 0.028813559020199997,
+      "ensemble_val_ap": 0.47918099076310117
+    },
+    "ctrgcn_xavier": {
+      "seeds": [
+        0,
+        1
+      ],
+      "mean_val_ap": 0.48661246005535874,
+      "std_ddof0": 0.0061524757539040695,
+      "ensemble_val_ap": 0.5029491502019072
+    }
+  },
+  "per_seed": [
+    {
+      "model": "tcn_reference",
+      "seed": 0,
+      "val_ap": 0.6034949787661625,
+      "best_epoch": 10,
+      "epochs": 22
+    },
+    {
+      "model": "tcn_reference",
+      "seed": 1,
+      "val_ap": 0.5798265379936831,
+      "best_epoch": 8,
+      "epochs": 20
+    },
+    {
+      "model": "ctrgcn_original",
+      "seed": 0,
+      "val_ap": 0.3789739329062325,
+      "best_epoch": 7,
+      "epochs": 19
+    },
+    {
+      "model": "ctrgcn_original",
+      "seed": 1,
+      "val_ap": 0.4366010509466325,
+      "best_epoch": 24,
+      "epochs": 36
+    },
+    {
+      "model": "ctrgcn_xavier",
+      "seed": 0,
+      "val_ap": 0.49276493580926284,
+      "best_epoch": 6,
+      "epochs": 18
+    },
+    {
+      "model": "ctrgcn_xavier",
+      "seed": 1,
+      "val_ap": 0.4804599843014547,
+      "best_epoch": 7,
+      "epochs": 19
+    }
+  ],
+  "paired_gain_vs_original_ctr": [
+    0.11379100290303035,
+    0.043858933354822216
+  ],
+  "mean_gain_vs_original_ctr": 0.07882496812892628,
+  "test_evaluated": false,
+  "automatic_extension": false,
+  "limitation": "Exploratory two-seed comparison on the same val split; initialization cause and stable superiority are not established."
+}

@@ -1,0 +1,55 @@
+CTR-GCN development studies, audited from ctrgcn_3d.zip on2026-11-30.
+
+All model performance here is ORIGINAL-SPLIT VALIDATION AP (238clips),two seeds
+0/1,not test. Compare with the matched Oscar TCN below,not the earlier CPU
+single-model or five-model results. All ten raw prediction CSVs,checkpoint hashes,
+source/data hashes and summary metrics were checked; no new training or local
+GPU inference was performed during this audit. Model weights are deliberately
+excluded from this GitHub package and remain in the downloaded archive.
+
+Order and results (mean+/-std(ddof=0); two-model ensemble AP):
+TCN on Oscar:0.591661+/-0.011834;ensemble0.588457.
+Original64ch CTR:0.407787+/-0.028814;ensemble0.479181.
+64ch Xavier classifier CTR:0.486612+/-0.006152;ensemble0.502949.
+32ch Xavier CTR:0.427965+/-0.005614;ensemble0.462288.
+64ch Xavier masked-relation CTR:0.443348+/-0.044410;ensemble0.449351.
+
+Head initialization changed fc.weight to Xavier uniform,fc.bias to zero while
+preserving subsequent RNG streams. Backbone/graph/dropout stayed unchanged.
+Xavier improved both pilot seeds versus original CTR,but did not match TCN.
+Width32 was a separate depth-preserving capacity experiment and did not help.
+Raw TCN/original CTR/Xavier64 ran on A40;small32 ran on RTX3090;masked-relation
+on A5500. All reporttorch2.5.1+cu121. Hardware differences limit fine-grained
+causal comparisons. These are exploratory two-seed pilots,no significance claim.
+
+Padding checks froze saved weights and appended32/64 zero frames with zero masks,
+preserving all valid data. Original models reproduced saved val predictions;
+repeat predictions had zero reported drift. For+64frames,mean absolute probability
+change averaged across the two seeds was0.000270949(TCN),0.0452420(Xavier CTR),
+0.00000746497(masked operation with OLD Xavier checkpoints). Logits were recorded
+as well. This substantially reduced structural sensitivity in that perturbation.
+It is NOT a new-model classification score,not accuracy under original225-frame
+training,and not evidence that all padding effects or overfitting were fixed.
+BatchNorm and convolution boundary effects remain. No padding length was selected
+based on val AP. Fresh masked-model training then gave lower mean AP0.443348.
+
+Train/val curves are now available. For freshly trained masked CTR,selected epochs
+6/13 had train/val AP0.468/0.399 and0.808/0.488. LAST epochs18/25 had0.911/0.276
+and0.959/0.347. A substantial late train-validation gap remains. Last-epoch
+weights were NOT used for final metrics; early stopping selected prior weights.
+Curves alone do not establish one unique cause(BatchNorm,capacity,optimization,
+data or padding). We do not attribute the full validation deficit to padding.
+
+Failed launches are retained in logs:9811335 lacked pandas and9818189 lacked
+torch in the selected interpreter. They are setup failures,not performance runs.
+Successful training/result artifacts determine the table. Dependencies include
+torch,numpy,pandas,scikit-learn;matplotlib for plots. CUDA/venv must be activated
+before sbatch. Source-check README/validation files reflect preparation-time
+synthetic checks;they are not the final GPU-status record.
+
+Raw artifacts:raw_runs/ retains summary/manifest/protocol/result/curve/prediction
+and sensitivity records,without weights. Logs include successful and failed jobs.
+audited_summary.json records the independent hash/CSV audit. Code in
+scripts/models/ctrgcn_studies/ is from the downloaded successful-run snapshot;
+Slurm jobs are in slurm/ctrgcn_studies/. Original core license is retained.
+No CTR test evaluation and no automatic five-seed extension were completed.

@@ -1,0 +1,22 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9813779
+##  Job Name : ctrpad
+##  Nodelist : gpu2106
+##      CPUs : 
+##  Mem/Node : 24576 MB
+## Directory : /oscar/home/yluo122/ctrgcn_3d
+##   Job Started : Mon Nov 30 05:17:31 PM EST 2026
+###############################################################################
+tcn_reference seed=0 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+tcn_reference seed=0 extra=32 mean_abs_dp=0.000313 max_abs_dp=0.004270
+tcn_reference seed=0 extra=64 mean_abs_dp=0.000313 max_abs_dp=0.004005
+tcn_reference seed=1 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+tcn_reference seed=1 extra=32 mean_abs_dp=0.000230 max_abs_dp=0.004229
+tcn_reference seed=1 extra=64 mean_abs_dp=0.000229 max_abs_dp=0.004289
+ctrgcn64_xavier seed=0 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+ctrgcn64_xavier seed=0 extra=32 mean_abs_dp=0.033988 max_abs_dp=0.104418
+ctrgcn64_xavier seed=0 extra=64 mean_abs_dp=0.056887 max_abs_dp=0.190002
+ctrgcn64_xavier seed=1 extra=0 mean_abs_dp=0.000000 max_abs_dp=0.000000
+ctrgcn64_xavier seed=1 extra=32 mean_abs_dp=0.019315 max_abs_dp=0.067300
+ctrgcn64_xavier seed=1 extra=64 mean_abs_dp=0.033597 max_abs_dp=0.128265
+DONE: inference-only; no model/buffer updates. Results: /oscar/home/yluo122/ctrgcn_3d/runs/padding_probe/summary.json

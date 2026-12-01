@@ -1,0 +1,24 @@
+{
+  "2d": {
+    "sha256": "41c4c3952050c019411ace74502ddb2e1c71210d5556480a4c76722387951f56",
+    "rows": 4758,
+    "mean_rows_per_split": {
+      "val": 238,
+      "test": 555
+    },
+    "max_mean_probability_error": 7.748603825241673e-08
+  },
+  "3d": {
+    "sha256": "1ea67a623ead142401972c0b0ce03a967ed80780525d45da45bcfd4ebe58796d",
+    "rows": 4758,
+    "mean_rows_per_split": {
+      "val": 238,
+      "test": 555
+    },
+    "max_mean_probability_error": 9.536743161842054e-08
+  },
+  "clip_seed_split_label_jump_alignment": true,
+  "exact_val_test_ids_match_3d_manifest": true,
+  "model_performance_not_computed_in_audit": true,
+  "training_membership_of_2d_not_provable_from_csv": true
+}

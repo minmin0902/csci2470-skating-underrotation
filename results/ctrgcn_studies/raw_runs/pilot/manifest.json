@@ -1,0 +1,23 @@
+{
+  "source_hashes": {
+    "run.py": "f7f92c2768163ffde77045617808c6cbf891c54e7b671a802873e22c3a800021",
+    "model_adapter.py": "31b1befcc4a3d0875928dc6094dbfad7cc365ea786ae83d7d64e956e6beb4d65",
+    "coco_graph.py": "b3009cc48291e64969a47b2b5d254943be1868a152f2311445004f609b278912",
+    "vendor/ctrgcn.py": "3a348ccf7c37f9f53deaf5fbd32af19b6cc1d631f8b044b2605e8b475a384934"
+  },
+  "reference_manifest_sha256": "c83a325b364eb700636beb23624443a8379e48c4fad3e14740b2a30b96aced51",
+  "torch": "2.5.1+cu121",
+  "device": "cuda",
+  "gpu": "NVIDIA A40",
+  "config": {
+    "batch": 64,
+    "epochs": 60,
+    "patience": 12,
+    "lr": 0.001,
+    "weight_decay": 0.001
+  },
+  "train_clips": 2063,
+  "val_clips": 238,
+  "test_inference": false,
+  "note": "Both models rerun in this environment; GPU random arithmetic may differ from earlier CPU runs. Padding-aware final pool only; official CTR temporal means and BatchNorm retained."
+}

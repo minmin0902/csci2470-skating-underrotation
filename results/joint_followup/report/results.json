@@ -1,0 +1,242 @@
+{
+  "schema": "joint-followup-v1",
+  "grouped_stability": {
+    "folds": [
+      {
+        "fold": 0,
+        "counts": {
+          "train": {
+            "clips": 1391,
+            "programs": 521,
+            "positives": 192
+          },
+          "inner_stop": {
+            "clips": 141,
+            "programs": 57,
+            "positives": 23
+          },
+          "outer_assessment": {
+            "clips": 769,
+            "programs": 283,
+            "positives": 109
+          }
+        },
+        "models": {
+          "j17": {
+            "ensemble": {
+              "pr_auc": 0.4177517924484426,
+              "roc_auc": 0.7680289129830415,
+              "precision": 0.254601226993865,
+              "recall": 0.7614678899082569,
+              "f1": 0.3816091954022989
+            },
+            "seed_mean_ap": 0.4031371614444933,
+            "seed_std_ddof0": 0.02711444720839018,
+            "threshold_from_inner_ensemble": 0.3296807110309601,
+            "seed_aps": [
+              0.3760227142361031,
+              0.4302516086528835
+            ]
+          },
+          "j13": {
+            "ensemble": {
+              "pr_auc": 0.35420317698502585,
+              "roc_auc": 0.746344175701974,
+              "precision": 0.38524590163934425,
+              "recall": 0.43119266055045874,
+              "f1": 0.4069264069264069
+            },
+            "seed_mean_ap": 0.3300768659908677,
+            "seed_std_ddof0": 0.04525942730927526,
+            "threshold_from_inner_ensemble": 0.22748598456382751,
+            "seed_aps": [
+              0.2848174386815925,
+              0.375336293300143
+            ]
+          }
+        },
+        "paired_ensemble_ap_gain": -0.06354861546341678,
+        "paired_seed_mean_ap_gain": -0.07306029545362558
+      },
+      {
+        "fold": 1,
+        "counts": {
+          "train": {
+            "clips": 1383,
+            "programs": 515,
+            "positives": 198
+          },
+          "inner_stop": {
+            "clips": 152,
+            "programs": 57,
+            "positives": 19
+          },
+          "outer_assessment": {
+            "clips": 766,
+            "programs": 289,
+            "positives": 107
+          }
+        },
+        "models": {
+          "j17": {
+            "ensemble": {
+              "pr_auc": 0.37491415799051203,
+              "roc_auc": 0.7366301249415002,
+              "precision": 0.4897959183673469,
+              "recall": 0.22429906542056074,
+              "f1": 0.3076923076923077
+            },
+            "seed_mean_ap": 0.36153207870352777,
+            "seed_std_ddof0": 0.02454981846859039,
+            "threshold_from_inner_ensemble": 0.7328333854675293,
+            "seed_aps": [
+              0.3369822602349374,
+              0.38608189717211816
+            ]
+          },
+          "j13": {
+            "ensemble": {
+              "pr_auc": 0.4062147493098232,
+              "roc_auc": 0.7270148766894048,
+              "precision": 0.37398373983739835,
+              "recall": 0.42990654205607476,
+              "f1": 0.4
+            },
+            "seed_mean_ap": 0.36629366679510417,
+            "seed_std_ddof0": 0.028217393408048796,
+            "threshold_from_inner_ensemble": 0.5392749905586243,
+            "seed_aps": [
+              0.39451106020315296,
+              0.33807627338705537
+            ]
+          }
+        },
+        "paired_ensemble_ap_gain": 0.03130059131931118,
+        "paired_seed_mean_ap_gain": 0.004761588091576396
+      },
+      {
+        "fold": 2,
+        "counts": {
+          "train": {
+            "clips": 1388,
+            "programs": 515,
+            "positives": 201
+          },
+          "inner_stop": {
+            "clips": 147,
+            "programs": 57,
+            "positives": 15
+          },
+          "outer_assessment": {
+            "clips": 766,
+            "programs": 289,
+            "positives": 108
+          }
+        },
+        "models": {
+          "j17": {
+            "ensemble": {
+              "pr_auc": 0.34197919395415,
+              "roc_auc": 0.7148063717212654,
+              "precision": 0.45714285714285713,
+              "recall": 0.14814814814814814,
+              "f1": 0.22377622377622378
+            },
+            "seed_mean_ap": 0.33490190686350096,
+            "seed_std_ddof0": 0.025407934887913403,
+            "threshold_from_inner_ensemble": 0.8217313289642334,
+            "seed_aps": [
+              0.3603098417514144,
+              0.3094939719755876
+            ]
+          },
+          "j13": {
+            "ensemble": {
+              "pr_auc": 0.3888473794455608,
+              "roc_auc": 0.7526032871777553,
+              "precision": 0.45161290322580644,
+              "recall": 0.3888888888888889,
+              "f1": 0.417910447761194
+            },
+            "seed_mean_ap": 0.3762091115370716,
+            "seed_std_ddof0": 0.012449618662640521,
+            "threshold_from_inner_ensemble": 0.562380850315094,
+            "seed_aps": [
+              0.3886587301997121,
+              0.36375949287443105
+            ]
+          }
+        },
+        "paired_ensemble_ap_gain": 0.04686818549141081,
+        "paired_seed_mean_ap_gain": 0.04130720467357063
+      }
+    ],
+    "macro_summary": {
+      "j17": {
+        "mean_fold_ensemble_ap": 0.37821504813103485,
+        "std_across_folds_ddof0": 0.03102196616844447,
+        "mean_fold_seed_mean_ap": 0.3665237156705074
+      },
+      "j13": {
+        "mean_fold_ensemble_ap": 0.3830884352468033,
+        "std_across_folds_ddof0": 0.021620591922789853,
+        "mean_fold_seed_mean_ap": 0.3575265481076812
+      }
+    },
+    "j13_ensemble_winning_folds": 2,
+    "inner_checkpoint_rechecks": 12,
+    "assessment_clips": 2301,
+    "original_test_excluded": true
+  },
+  "angles_original_split": {
+    "seeds": [
+      0,
+      1
+    ],
+    "runs": [
+      {
+        "seed": 0,
+        "j13_ap": 0.6298281501775032,
+        "j13_angles_ap": 0.6076454203288313,
+        "gain": -0.022182729848671867
+      },
+      {
+        "seed": 1,
+        "j13_ap": 0.5907052744269172,
+        "j13_angles_ap": 0.6187150782035397,
+        "gain": 0.028009803776622433
+      }
+    ],
+    "j13_mean_ap": 0.6102667123022102,
+    "angles_mean_ap": 0.6131802492661855,
+    "j13_ensemble_ap": 0.6166624922412807,
+    "angles_ensemble_ap": 0.6422732536191403,
+    "decision": {
+      "reference_j13_aps": [
+        0.6298281501775032,
+        0.5907052744269172
+      ],
+      "angles_aps": [
+        0.6076454203288313,
+        0.6187150782035397
+      ],
+      "paired_gains": [
+        -0.022182729848671867,
+        0.028009803776622433
+      ],
+      "mean_gain": 0.002913536963975283,
+      "extend": false,
+      "test_used_for_selection": false
+    }
+  },
+  "test_evaluated": false,
+  "fusion_rerun": false,
+  "ctrgcn_changed": false,
+  "limitations": [
+    "Feature hypotheses previously selected using original development data; not a completely new blind holdout.",
+    "Outer folds have overlapping training data; fold/seed differences are descriptive, not independent significance replicates.",
+    "Each outer ensemble averages2models, unlike the previous5model ensemble; compare17/13 within identical folds only.",
+    "CV uses fewer training clips and different early-stop samples than the original split; absolute AP differences are not attributable solely to assessment-video composition.",
+    "Angles choice uses the old development split only; no outer-fold feedback controls its settings."
+  ]
+}

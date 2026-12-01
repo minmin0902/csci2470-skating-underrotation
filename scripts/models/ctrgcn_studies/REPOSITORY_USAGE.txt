@@ -1,0 +1,18 @@
+CTR-GCN archive: original runner + separately named diagnostic variants.
+Official core/license/source notice retained in vendor/. Modified cores keep
+their original code; changes are documented in results/ctrgcn_studies/source_checks.
+Classifiers are binary,graph COCO17,person1; these are adaptations,not an exact
+paper reproduction. Final masked pooling alone is not full padding invariance.
+
+From repository root: python scripts/models/ctrgcn_studies/link_data.py
+Submit FROM scripts/models/ctrgcn_studies/ with an activated CUDA environment:
+export CTR_PYTHON="$(command -v python)"
+sbatch ../../../slurm/ctrgcn_studies/oscar.sbatch
+The remaining jobs are in the same slurm directory. Original patch instructions
+assume scripts/weights/runs are together; here run from this code directory.
+Existing reference run checkpoints are required for diagnostic/patch jobs.
+They are NOT included. Do not run patches against absent or unrelated refs.
+No cluster submissions or training are performed by copying these files.
+Do not merge source-check/synthetic smoke numbers with GPU training results.
+
+Dependencies:torch,numpy,pandas,scikit-learn;matplotlib for reports. Old GPU references/checkpoints are required for diagnostic jobs and full report rebuilding.

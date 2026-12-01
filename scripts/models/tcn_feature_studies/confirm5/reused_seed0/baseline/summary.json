@@ -1,0 +1,19 @@
+{
+  "setting": "baseline",
+  "seed_mean_val_ap": 0.5594829423334419,
+  "ensemble_val_ap": 0.5594829423334419,
+  "num_seeds": 1,
+  "vocab": {},
+  "config": {
+    "vel": false,
+    "angles": false,
+    "hidden": 64,
+    "levels": 6,
+    "drop": 0.2,
+    "lr": 0.001,
+    "bs": 64,
+    "epochs": 60,
+    "patience": 12
+  },
+  "test_evaluated": false
+}

@@ -1,0 +1,10 @@
+{
+  "primary_comparison": "Xavier CTR vs original CTR on matched seeds0/1; TCN contextual reference",
+  "changed": "fc.weight Xavier uniform, fc.bias zero",
+  "seeds": [
+    0,
+    1
+  ],
+  "test_evaluated": false,
+  "extra_training": "None automatically; report both seeds even if worse."
+}

@@ -1,0 +1,14 @@
+{
+  "checks_passed": [
+    "Non-head weights and buffers exactly unchanged under the same seed",
+    "CPU post-constructor RNG state exactly preserved",
+    "Same parameter count; Xavier weight bounds and zero bias",
+    "Synthetic CPU two-epoch training and best-checkpoint prediction roundtrip",
+    "Slurm shell script syntax"
+  ],
+  "cuda_training_run_here": false,
+  "real_data_training_run_here": false,
+  "test_evaluated": false,
+  "original_uploaded_files_modified": false,
+  "cpu_smoke_scores_are_not_performance_results": true
+}

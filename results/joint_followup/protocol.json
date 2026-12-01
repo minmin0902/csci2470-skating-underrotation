@@ -1,0 +1,8 @@
+{
+  "date":"2026-11-30",
+  "stability":{"outer_folds":3,"outer_group":"program sample id","outer_splitter":"StratifiedGroupKFold shuffle=True random_state=247031","inner_holdout":"common.val_split frac0.1 seed247100+fold, drawn from outer-training programs only","seeds":[0,1],"models":["j17","j13"],"checkpoint_selection":"inner AP only","evaluation":"outer assessment predictions once after best-inner checkpoint; no model/epoch selection on outer folds","primary_summary":"macro-average outer-fold ensemble AP, plus paired fold/seed AP differences","training":"same hidden64/levels6/dropout.2/AdamW lr.001 wd.001/batch64/max60/patience12","extra_tuning":false},
+  "angles":{"original_split":true,"reference":"saved j13-only seeds0/1","pilot_seeds":[0,1],"input":"39 retained coordinates plus10 existing shoulder/hip angle features","extension":"If both pilot seed gains versus j13 are nonnegative and mean gain>=0.01, add seeds2/3/4. Otherwise stop. All completed seeds retained."},
+  "separation":"Outer results do not choose the angles setting. Angles uses only the original development split.",
+  "limitations":["Original development data previously informed feature selection; grouped reassessment is not a completely new blind holdout.","Outer training sets overlap across folds, so fold/seed observations are not independent significance-test replicates.","Inner holdout, not outer assessment, controls early stopping and F1 thresholds."],
+  "test_evaluated":false,"fusion_rerun":false,"ctrgcn_changed":false
+}

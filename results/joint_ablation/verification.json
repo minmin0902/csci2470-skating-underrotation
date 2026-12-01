@@ -1,0 +1,10 @@
+{
+  "feature_unit_checks": 4,
+  "selection_edge_checks": 2,
+  "reloaded_and_verified_checkpoints": 12,
+  "exported_prediction_rows": 2856,
+  "ensemble_metrics_independently_recomputed": true,
+  "curves_visually_checked": true,
+  "test_evaluated": false,
+  "fusion_rerun": false
+}

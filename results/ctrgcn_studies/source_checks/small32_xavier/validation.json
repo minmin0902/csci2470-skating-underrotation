@@ -1,0 +1,12 @@
+{
+  "checks_passed": [
+    "Normalized core source differs only in base_channel64->32",
+    "Parameter count1421231->368095, head128inputs, zero bias",
+    "Synthetic two-epoch train/backprop and best-checkpoint prediction roundtrip",
+    "Slurm shell syntax"
+  ],
+  "real_data_training_run": false,
+  "cuda_training_run": false,
+  "test_evaluated": false,
+  "original_sources_modified": false
+}

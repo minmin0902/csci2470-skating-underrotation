@@ -1,0 +1,198 @@
+{
+  "schema": "tcn3d-five-seed-confirmation-v1",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "val_clips": 238,
+  "val_positive_clips": 31,
+  "metrics": {
+    "baseline_per_seed_ap": [
+      0.5594829423334419,
+      0.5549181835002167,
+      0.595519362360522,
+      0.5608445183547829,
+      0.5673472220834975
+    ],
+    "angles_per_seed_ap": [
+      0.6224174477368963,
+      0.6159286157358108,
+      0.6374913421766508,
+      0.5892840887043648,
+      0.5628467102787715
+    ],
+    "paired_deltas_angles_minus_baseline": [
+      0.06293450540345447,
+      0.0610104322355941,
+      0.04197197981612877,
+      0.02843957034958189,
+      -0.004500511804725993
+    ],
+    "paired_delta_mean": 0.03797119520000665,
+    "paired_delta_std_ddof0": 0.024757533581620104,
+    "angles_wins": 4,
+    "ties": 0,
+    "angles_losses": 1,
+    "baseline_mean_ap": 0.5676224457264922,
+    "baseline_std_ddof0": 0.014504508260505002,
+    "angles_mean_ap": 0.6055936409264989,
+    "angles_std_ddof0": 0.026459845420692706,
+    "baseline_ensemble_ap": 0.5604494088813513,
+    "angles_ensemble_ap": 0.6265498498370123,
+    "new_seeds_1_to_4_mean_delta": 0.03173036764914469
+  },
+  "runs": [
+    {
+      "setting": "baseline",
+      "seed": 0,
+      "val_ap": 0.5594829423334419,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "setting": "baseline",
+      "seed": 1,
+      "val_ap": 0.5549181835002167,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "setting": "baseline",
+      "seed": 2,
+      "val_ap": 0.595519362360522,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "setting": "baseline",
+      "seed": 3,
+      "val_ap": 0.5608445183547829,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "setting": "baseline",
+      "seed": 4,
+      "val_ap": 0.5673472220834975,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "setting": "angles",
+      "seed": 0,
+      "val_ap": 0.6224174477368963,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "setting": "angles",
+      "seed": 1,
+      "val_ap": 0.6159286157358108,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "setting": "angles",
+      "seed": 2,
+      "val_ap": 0.6374913421766508,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "setting": "angles",
+      "seed": 3,
+      "val_ap": 0.5892840887043648,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    },
+    {
+      "setting": "angles",
+      "seed": 4,
+      "val_ap": 0.5628467102787715,
+      "checkpoint_predictions_verified": true,
+      "test_evaluated": false
+    }
+  ],
+  "sources": [
+    {
+      "setting": "baseline",
+      "seed": 0,
+      "checkpoint_sha256": "dc7defa31e5409cd56cf25fd96303f241c8d0d0ca3770083e55c92718d348764",
+      "prediction_sha256": "c5893d88177d747a2a8dfa916864c44accc8dd4bb251359272e9cb43967dd9c4",
+      "source_folder": "confirm5/reused_seed0/baseline"
+    },
+    {
+      "setting": "baseline",
+      "seed": 1,
+      "checkpoint_sha256": "e8e0dfbbfec48c33cd837e9e748d642f2a38f80d6b6c5b484c8bc2a39226019d",
+      "prediction_sha256": "6fa3a56a8c4d4528d1d316bc0a24327cbc5eb73a01962101b129f9180500a81c",
+      "source_folder": "confirm5/baseline_new/baseline"
+    },
+    {
+      "setting": "baseline",
+      "seed": 2,
+      "checkpoint_sha256": "45eea2db4beee51d529a94b4feeb6c7f6d57fa198bff4b33cce7d973b9466221",
+      "prediction_sha256": "ef83d53f4bc3a331bdc1df9d0137df10b9ab4930231c09fe710d026a228c314d",
+      "source_folder": "confirm5/baseline_new/baseline"
+    },
+    {
+      "setting": "baseline",
+      "seed": 3,
+      "checkpoint_sha256": "e0dbe73a02632b93abe398049e083032ec836109c50cda1cccfcac6a25d0c441",
+      "prediction_sha256": "f47b4c18ba51ec4b3d10193350e20c88facc5afd104c6f77deee9c3233173fb8",
+      "source_folder": "confirm5/baseline_new/baseline"
+    },
+    {
+      "setting": "baseline",
+      "seed": 4,
+      "checkpoint_sha256": "537e64a793b1ec92278dff43be69869e73b0ea4e4d726ff841c71dc40c8b475b",
+      "prediction_sha256": "0ba4f02f1fbaf6cbebf939144e6162399106462a46ec7cf972554d6b0de48181",
+      "source_folder": "confirm5/baseline_new/baseline"
+    },
+    {
+      "setting": "angles",
+      "seed": 0,
+      "checkpoint_sha256": "17d268f032871ed2a14032963a5cce28ac63870f29535651c0e042b4cc2f0d18",
+      "prediction_sha256": "301b4d808f2ab491c2c5efec1cab5605c0c3d4f944d47f794511717007591191",
+      "source_folder": "confirm5/reused_seed0/angles"
+    },
+    {
+      "setting": "angles",
+      "seed": 1,
+      "checkpoint_sha256": "6594bc0000689468893f6f6f59658352244db5054e315f4049e2d7863af27b5b",
+      "prediction_sha256": "3cc2970478ee20b5672aee31c49fc5fb1af73bbf3e806de0dd5c86fe64c32af3",
+      "source_folder": "confirm5/angles_new/angles"
+    },
+    {
+      "setting": "angles",
+      "seed": 2,
+      "checkpoint_sha256": "f8887ada67a4799db1afb73e70e6303f2320abb5fff21c043228f8da6a6bd406",
+      "prediction_sha256": "10c853a37cccd786903222d67363236d98f15b1e26b03775d046830459fd7a42",
+      "source_folder": "confirm5/angles_new/angles"
+    },
+    {
+      "setting": "angles",
+      "seed": 3,
+      "checkpoint_sha256": "42db9d24b27b1fd252f9157d5f4f6ff699f39f7805d6956eec221a7e3ab8f44e",
+      "prediction_sha256": "a21659c6574a52f7a2018f0d446505e857ab4e8169f801d8ee883292ed736635",
+      "source_folder": "confirm5/angles_new/angles"
+    },
+    {
+      "setting": "angles",
+      "seed": 4,
+      "checkpoint_sha256": "43eebdf0923a8dbc72a4f505491203bd5a9da1e2cb831fa64fb03f617e44fc33",
+      "prediction_sha256": "5f73d076cd691b29613fe91f144ed285cd3b5c9f13842cdc2dcfa4dfdb61867a",
+      "source_folder": "confirm5/angles_new/angles"
+    }
+  ],
+  "test_scores_computed": false,
+  "std_convention": "numpy.std(ddof=0), descriptive spread across the five seeds, matching upstream reporting.",
+  "limitations": [
+    "All seeds use the same validation split; this checks initialization/training variation, not variation across datasets.",
+    "Seed0 was used to choose angles in the earlier screen and is reused, so the complete five-seed result is not an independent validation holdout.",
+    "No test scores, statistical significance claim, or population-level superiority claim is produced."
+  ]
+}

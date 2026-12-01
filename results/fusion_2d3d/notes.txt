@@ -1,0 +1,21 @@
+Late score fusion (no new model training)
+
+Inputs: tcn_plus_2d_best.csv (meta+vel+angles) and tcn_plus_3d_angles.csv (angles),
+seed="mean" only. Exact val/test clips and labels/jump agree; counts238/555.
+Plan: p = w*p2d + (1-w)*p3d; scan w=0,.05,...,1 on val AP only, ties closest
+to0.5. Classification thresholds maximize val F1, same tie behavior as common.py.
+The CSV-only script uses sklearn definitions matching common.py; no torch needed.
+Frozen w2d=0, w3d=1. Val AP:2d0.568420,3d0.626550,fusion0.626550.
+Test AP:2d0.428006,3d0.387634,fusion0.387634. No improvement from fusion.
+These are five-model ensemble scores, NOT mean+/-std across individual seeds.
+No test weights were searched and no alternative was chosen after evaluation.
+Previously known unimodal test results are not a new independent holdout.
+This does not rule out feature-level fusion. No new training is included.
+
+Reproduce from repo root, using fresh output directories:
+python scripts/models/fuse_2d3d.py tune --2d results/preds/tcn_plus_2d_best.csv --3d results/preds/tcn_plus_3d_angles.csv --seed-mode mean --out results/fusion_2d3d/new_val_plan
+python scripts/models/fuse_2d3d.py evaluate --2d results/preds/tcn_plus_2d_best.csv --3d results/preds/tcn_plus_3d_angles.csv --plan results/fusion_2d3d/new_val_plan/plan.json --out results/fusion_2d3d/new_test
+
+Nine focused tests passed, including ignoring non-mean rows, shuffled alignment,
+label/missing/duplicate rejection, val-only selection and changed-plan/input
+rejection. Exported metrics independently checked against input predictions.

@@ -1,0 +1,15 @@
+{
+  "angle_feature_tests": 2,
+  "group_split_and_inner_training_tests": 2,
+  "cv_completed_runs": 12,
+  "angles_completed_runs": 2,
+  "inner_checkpoint_and_threshold_rechecks": 12,
+  "angles_and_reference_weight_prediction_rechecks": 4,
+  "assessment_prediction_rows": 13806,
+  "program_outer_fold_unique": true,
+  "original_test_programs_excluded": true,
+  "exported_ensemble_metrics_match": true,
+  "chart_visually_checked": true,
+  "test_evaluated": false,
+  "fusion_rerun": false
+}

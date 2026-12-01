@@ -1,0 +1,12 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9818189
+##  Job Name : ctrmask
+##  Nodelist : gpu2503
+##      CPUs : 
+##  Mem/Node : 24576 MB
+## Directory : /oscar/home/yluo122/ctrgcn_3d
+##   Job Started : Mon Nov 30 06:47:26 PM EST 2026
+###############################################################################
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'

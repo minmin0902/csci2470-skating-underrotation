@@ -1,0 +1,257 @@
+{
+  "status": "verified_from_downloaded_artifacts",
+  "model_summary": {
+    "tcn": {
+      "mean_val_ap": 0.5916607583799228,
+      "std_ddof0": 0.011834220386239713,
+      "ensemble_val_ap": 0.5884574363142064,
+      "seeds": [
+        0,
+        1
+      ]
+    },
+    "ctr_original": {
+      "mean_val_ap": 0.4077874919264325,
+      "std_ddof0": 0.028813559020199997,
+      "ensemble_val_ap": 0.47918099076310117,
+      "seeds": [
+        0,
+        1
+      ]
+    },
+    "ctr_xavier64": {
+      "mean_val_ap": 0.48661246005535874,
+      "std_ddof0": 0.0061524757539040695,
+      "ensemble_val_ap": 0.5029491502019072,
+      "seeds": [
+        0,
+        1
+      ]
+    },
+    "ctr_xavier32": {
+      "mean_val_ap": 0.42796465730796385,
+      "std_ddof0": 0.0056142783832023035,
+      "ensemble_val_ap": 0.4622882740583712,
+      "seeds": [
+        0,
+        1
+      ]
+    },
+    "ctr_relation_mask": {
+      "mean_val_ap": 0.4433483954033991,
+      "std_ddof0": 0.044409973384945095,
+      "ensemble_val_ap": 0.44935119744637547,
+      "seeds": [
+        0,
+        1
+      ]
+    }
+  },
+  "per_seed": [
+    {
+      "model": "tcn",
+      "stage": "pilot",
+      "seed": 0,
+      "val_ap": 0.6034949787661625,
+      "best_epoch": 10,
+      "epochs": 22,
+      "train_ap_at_selected": 0.4591477194494822,
+      "val_ap_at_selected": 0.6034949787661625,
+      "last_train_ap": 0.6025613477212911,
+      "last_val_ap": 0.525718191242781,
+      "gpu": "NVIDIA A40",
+      "torch": "2.5.1+cu121",
+      "parameters": 150721,
+      "checkpoint_sha256": "dc47a94122b54a7ca4882ea38d4e1558077681dc80eddd44aaf51f17ef7633c2"
+    },
+    {
+      "model": "tcn",
+      "stage": "pilot",
+      "seed": 1,
+      "val_ap": 0.5798265379936831,
+      "best_epoch": 8,
+      "epochs": 20,
+      "train_ap_at_selected": 0.4727797652074247,
+      "val_ap_at_selected": 0.5798265379936831,
+      "last_train_ap": 0.6026912162911818,
+      "last_val_ap": 0.5206639919853849,
+      "gpu": "NVIDIA A40",
+      "torch": "2.5.1+cu121",
+      "parameters": 150721,
+      "checkpoint_sha256": "f227964dd8935cb542aedf9e4a5ab91c445fbb77783b59968dbb9e5ace360220"
+    },
+    {
+      "model": "ctr_original",
+      "stage": "pilot",
+      "seed": 0,
+      "val_ap": 0.3789739329062325,
+      "best_epoch": 7,
+      "epochs": 19,
+      "train_ap_at_selected": 0.6423550428878266,
+      "val_ap_at_selected": 0.3789739329062325,
+      "last_train_ap": 0.8672479702329995,
+      "last_val_ap": 0.25635355746261973,
+      "gpu": "NVIDIA A40",
+      "torch": "2.5.1+cu121",
+      "parameters": 1421231,
+      "checkpoint_sha256": "3cb067296dd57f6a0cdd3568944039102b686b706ea7b01ea7be85659db151c8"
+    },
+    {
+      "model": "ctr_original",
+      "stage": "pilot",
+      "seed": 1,
+      "val_ap": 0.4366010509466325,
+      "best_epoch": 24,
+      "epochs": 36,
+      "train_ap_at_selected": 0.9787255088229051,
+      "val_ap_at_selected": 0.4366010509466325,
+      "last_train_ap": 0.9844408930329817,
+      "last_val_ap": 0.3123663180135399,
+      "gpu": "NVIDIA A40",
+      "torch": "2.5.1+cu121",
+      "parameters": 1421231,
+      "checkpoint_sha256": "2109d93cb7a2ee0ef59f6d41d35044470c23f12f8c90614fa2a6b0db7b9ff9a1"
+    },
+    {
+      "model": "ctr_xavier64",
+      "stage": "init_xavier",
+      "seed": 0,
+      "val_ap": 0.49276493580926284,
+      "best_epoch": 6,
+      "epochs": 18,
+      "train_ap_at_selected": 0.46556992428541966,
+      "val_ap_at_selected": 0.49276493580926284,
+      "last_train_ap": 0.8221926262774064,
+      "last_val_ap": 0.2600301699295459,
+      "gpu": "NVIDIA A40",
+      "torch": "2.5.1+cu121",
+      "parameters": 1421231,
+      "checkpoint_sha256": "4a1cbc3dc0ea2402276e120c821e06a22838b7e11318092c39b3093c54e5b0ff"
+    },
+    {
+      "model": "ctr_xavier64",
+      "stage": "init_xavier",
+      "seed": 1,
+      "val_ap": 0.4804599843014547,
+      "best_epoch": 7,
+      "epochs": 19,
+      "train_ap_at_selected": 0.4897694659427862,
+      "val_ap_at_selected": 0.4804599843014547,
+      "last_train_ap": 0.949475944184806,
+      "last_val_ap": 0.28232785688969586,
+      "gpu": "NVIDIA A40",
+      "torch": "2.5.1+cu121",
+      "parameters": 1421231,
+      "checkpoint_sha256": "158fc411bc2566bbbb35c718e6528100efb4c163313f2d279a458b952a03b8e2"
+    },
+    {
+      "model": "ctr_xavier32",
+      "stage": "small32_xavier",
+      "seed": 0,
+      "val_ap": 0.42235037892476157,
+      "best_epoch": 8,
+      "epochs": 20,
+      "train_ap_at_selected": 0.49472235663578124,
+      "val_ap_at_selected": 0.42235037892476157,
+      "last_train_ap": 0.8871107099380089,
+      "last_val_ap": 0.2910425129466867,
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "torch": "2.5.1+cu121",
+      "parameters": 368095,
+      "checkpoint_sha256": "114d4d98c41e259f39e7119bf12c6b6280eb12d50cc0adceceb92a465d8703be"
+    },
+    {
+      "model": "ctr_xavier32",
+      "stage": "small32_xavier",
+      "seed": 1,
+      "val_ap": 0.4335789356911662,
+      "best_epoch": 6,
+      "epochs": 18,
+      "train_ap_at_selected": 0.4574329198586531,
+      "val_ap_at_selected": 0.4335789356911662,
+      "last_train_ap": 0.8062774671319278,
+      "last_val_ap": 0.2399428628008077,
+      "gpu": "NVIDIA GeForce RTX 3090",
+      "torch": "2.5.1+cu121",
+      "parameters": 368095,
+      "checkpoint_sha256": "4ba0cec2b863a2a8a3f53cf39e77443cd35ba2085330cb7e71ec6abedeba3aee"
+    },
+    {
+      "model": "ctr_relation_mask",
+      "stage": "relation_mask_xavier",
+      "seed": 0,
+      "val_ap": 0.398938422018454,
+      "best_epoch": 6,
+      "epochs": 18,
+      "train_ap_at_selected": 0.46814237426729516,
+      "val_ap_at_selected": 0.398938422018454,
+      "last_train_ap": 0.9113156150424411,
+      "last_val_ap": 0.2759893987943505,
+      "gpu": "NVIDIA RTX A5500",
+      "torch": "2.5.1+cu121",
+      "parameters": 1421231,
+      "checkpoint_sha256": "9a40e732a889295331713d9ddc8e09d33a6c96bc35e8ec3af1cbd8b401c8dfe8"
+    },
+    {
+      "model": "ctr_relation_mask",
+      "stage": "relation_mask_xavier",
+      "seed": 1,
+      "val_ap": 0.48775836878834417,
+      "best_epoch": 13,
+      "epochs": 25,
+      "train_ap_at_selected": 0.8076466002827449,
+      "val_ap_at_selected": 0.48775836878834417,
+      "last_train_ap": 0.9585358317837849,
+      "last_val_ap": 0.34730318143551325,
+      "gpu": "NVIDIA RTX A5500",
+      "torch": "2.5.1+cu121",
+      "parameters": 1421231,
+      "checkpoint_sha256": "607dfd391f8c43c25905d2a852e3b355c2c4edb16343789a192a10925116fb59"
+    }
+  ],
+  "padding_sensitivity": [
+    {
+      "model": "tcn_reference",
+      "extra_zero_frames": 32,
+      "mean_across_seeds_abs_probability_change": 0.0002715474183787592,
+      "maximum_over_seeds_abs_probability_change": 0.004270315170288086
+    },
+    {
+      "model": "ctrgcn64_xavier",
+      "extra_zero_frames": 32,
+      "mean_across_seeds_abs_probability_change": 0.026651399210095406,
+      "maximum_over_seeds_abs_probability_change": 0.10441786050796509
+    },
+    {
+      "model": "ctrgcn64_masked_relation",
+      "extra_zero_frames": 32,
+      "mean_across_seeds_abs_probability_change": 1.6029235666792374e-05,
+      "maximum_over_seeds_abs_probability_change": 0.0001405477523803711
+    },
+    {
+      "model": "tcn_reference",
+      "extra_zero_frames": 64,
+      "mean_across_seeds_abs_probability_change": 0.00027094890538137406,
+      "maximum_over_seeds_abs_probability_change": 0.004288852214813232
+    },
+    {
+      "model": "ctrgcn64_xavier",
+      "extra_zero_frames": 64,
+      "mean_across_seeds_abs_probability_change": 0.045242032036185265,
+      "maximum_over_seeds_abs_probability_change": 0.19000238180160522
+    },
+    {
+      "model": "ctrgcn64_masked_relation",
+      "extra_zero_frames": 64,
+      "mean_across_seeds_abs_probability_change": 7.464965392500744e-06,
+      "maximum_over_seeds_abs_probability_change": 5.188584327697754e-05
+    }
+  ],
+  "ten_checkpoint_and_prediction_hash_pairs_verified": true,
+  "metrics_recomputed_from_csv": true,
+  "source_and_data_hashes_match": true,
+  "training_curves_present": true,
+  "test_evaluated": false,
+  "weights_reinferred_locally": false,
+  "note": "Hash and CSV/curve audit, not a new GPU inference run. Diagnostic modified-operation sensitivity used old Xavier checkpoints, not newly trained masked checkpoints."
+}

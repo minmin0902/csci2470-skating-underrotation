@@ -1,0 +1,214 @@
+{
+  "schema": "3d-joint-input-ablation-v1",
+  "pilot": {
+    "j17": {
+      "seeds": [
+        0,
+        1
+      ],
+      "aps": [
+        0.5594829423334419,
+        0.5549181835002167
+      ],
+      "mean_ap": 0.5572005629168293,
+      "std_ddof0": 0.002282379416612579,
+      "ensemble_ap": 0.5669311379712023
+    },
+    "j13": {
+      "seeds": [
+        0,
+        1
+      ],
+      "aps": [
+        0.6298281501775032,
+        0.5907052744269172
+      ],
+      "mean_ap": 0.6102667123022102,
+      "std_ddof0": 0.019561437875292964,
+      "ensemble_ap": 0.6166624922412807
+    },
+    "j13_bones": {
+      "seeds": [
+        0,
+        1
+      ],
+      "aps": [
+        0.6200400435650786,
+        0.5537777432184696
+      ],
+      "mean_ap": 0.5869088933917741,
+      "std_ddof0": 0.03313115017330448,
+      "ensemble_ap": 0.5900178096772694
+    }
+  },
+  "decision": {
+    "reference_aps": [
+      0.5594829423334419,
+      0.5549181835002167
+    ],
+    "candidates": [
+      {
+        "mode": "j13",
+        "pilot_aps": [
+          0.6298281501775032,
+          0.5907052744269172
+        ],
+        "mean_val_ap": 0.6102667123022102,
+        "paired_gains": [
+          0.07034520784406129,
+          0.035787090926700516
+        ],
+        "mean_gain": 0.0530661493853809,
+        "eligible": true
+      },
+      {
+        "mode": "j13_bones",
+        "pilot_aps": [
+          0.6200400435650786,
+          0.5537777432184696
+        ],
+        "mean_val_ap": 0.5869088933917741,
+        "paired_gains": [
+          0.06055710123163671,
+          -0.0011404402817470904
+        ],
+        "mean_gain": 0.02970833047494481,
+        "eligible": false
+      }
+    ],
+    "selected_extension": "j13",
+    "test_used_for_selection": false
+  },
+  "confirmation": {
+    "j17": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "aps": [
+        0.5594829423334419,
+        0.5549181835002167,
+        0.595519362360522,
+        0.5608445183547829,
+        0.5673472220834975
+      ],
+      "mean_ap": 0.5676224457264922,
+      "std_ddof0": 0.014504508260505002,
+      "ensemble_ap": 0.5604494088813513
+    },
+    "j13": {
+      "seeds": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "aps": [
+        0.6298281501775032,
+        0.5907052744269172,
+        0.5848140618158314,
+        0.5388092528239414,
+        0.5961330762185191
+      ],
+      "mean_ap": 0.5880579630925424,
+      "std_ddof0": 0.029164782176538544,
+      "ensemble_ap": 0.6404420648605845
+    }
+  },
+  "val_clips": 238,
+  "val_positives": 31,
+  "runs": [
+    {
+      "mode": "j13",
+      "seed": 0,
+      "val_ap": 0.6298281501775032,
+      "epochs": 14,
+      "parameters": 147649,
+      "checkpoint_predictions_verified": true,
+      "checkpoint_sha256": "b863780d4ae1c5270f5aca6ebf17be0d79cd9a54e0885aae5bfa19863b3e69cb"
+    },
+    {
+      "mode": "j13",
+      "seed": 1,
+      "val_ap": 0.5907052744269172,
+      "epochs": 25,
+      "parameters": 147649,
+      "checkpoint_predictions_verified": true,
+      "checkpoint_sha256": "68ee3d4f76b702af514d02da4a8bf9cda1c2e0465145099711c91b530c77c858"
+    },
+    {
+      "mode": "j13",
+      "seed": 2,
+      "val_ap": 0.5848140618158314,
+      "epochs": 21,
+      "parameters": 147649,
+      "checkpoint_predictions_verified": true,
+      "checkpoint_sha256": "2ca91349cbdd4c58bd160023e42a0c9093b3b7efec7e174ca00223df0f5a3702"
+    },
+    {
+      "mode": "j13",
+      "seed": 3,
+      "val_ap": 0.5388092528239414,
+      "epochs": 31,
+      "parameters": 147649,
+      "checkpoint_predictions_verified": true,
+      "checkpoint_sha256": "671fc5a02ae2348214d8c8adb56916812e8398d3fa2eb798a1097b249d3c3554"
+    },
+    {
+      "mode": "j13",
+      "seed": 4,
+      "val_ap": 0.5961330762185191,
+      "epochs": 20,
+      "parameters": 147649,
+      "checkpoint_predictions_verified": true,
+      "checkpoint_sha256": "3429ae576b97678e39219023ad1d08f0ab800c9576cd146625a8b953f314b83a"
+    },
+    {
+      "mode": "j13_bones",
+      "seed": 0,
+      "val_ap": 0.6200400435650786,
+      "epochs": 23,
+      "parameters": 157633,
+      "checkpoint_predictions_verified": true,
+      "checkpoint_sha256": "adc42bef2adfc5617386d6b202d1d9327c1650371d962450b73011c2774fc5d7"
+    },
+    {
+      "mode": "j13_bones",
+      "seed": 1,
+      "val_ap": 0.5537777432184696,
+      "epochs": 22,
+      "parameters": 157633,
+      "checkpoint_predictions_verified": true,
+      "checkpoint_sha256": "a4091dd1eb52a4c97022aee58aa049c26620008a0c52a2477054356645c39210"
+    }
+  ],
+  "bone_added_pilot_pairwise_gains": [
+    -0.009788106612424574,
+    -0.036927531208447606
+  ],
+  "selected_five_seed_paired_gains": [
+    0.07034520784406129,
+    0.035787090926700516,
+    -0.010705300544690655,
+    -0.022035265530841452,
+    0.02878585413502155
+  ],
+  "new_seeds_2_to_4_mean_gain": -0.0013182373135035192,
+  "parameter_counts": {
+    "j17": 150721,
+    "j13": 147649,
+    "j13_bones": 157633
+  },
+  "test_evaluated": false,
+  "fusion_rerun": false,
+  "limitations": [
+    "Fixed validation split reused for multiple exploratory choices; not independent evidence of generalization.",
+    "Input dimension changes first-layer parameter count.",
+    "Bone vectors are deterministic geometry, not new information.",
+    "Only best qualifying candidate extended; other hypotheses remain two-seed pilots."
+  ]
+}

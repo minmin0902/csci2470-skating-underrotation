@@ -1,0 +1,12 @@
+{
+  "pilot_seeds": [
+    0,
+    1
+  ],
+  "primary_reference": "Raw-joint TCN rerun in same environment",
+  "extension": "CTR >= TCN for both pilot seeds and mean val AP gain >=0.01; extend both to seeds2/3/4 only if requested.",
+  "extension_min_mean_gain": 0.01,
+  "test_used_for_selection": false,
+  "extra_features": false,
+  "reporting": "Pilot and five-seed confirmation reuse the same val split; descriptive std, no significance claim. Test remains a previously used benchmark, not a new blind holdout."
+}

@@ -1,0 +1,13 @@
+{
+  "local_cpu_unit_checks_passed": 4,
+  "slurm_shell_syntax_passed": true,
+  "diagnostic_and_training_imports_passed": true,
+  "parameter_count_unchanged": 1421231,
+  "width": 64,
+  "dropout": 0,
+  "cuda_run_completed_here": false,
+  "real_data_training_completed_here": false,
+  "test_evaluated": false,
+  "original_sources_and_results_modified": false,
+  "scores_from_local_synthetic_checks_are_not_performance": true
+}

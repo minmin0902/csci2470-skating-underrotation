@@ -1,0 +1,13 @@
+{
+  "local_checks_passed": [
+    "Zero-padding preserves all original values and valid lengths",
+    "Known padding-invariant and padding-sensitive examples distinguished",
+    "Actual CTR forward on synthetic inputs is finite; repeat predictions exact; weights and buffers unchanged",
+    "Slurm shell syntax"
+  ],
+  "trained_checkpoint_diagnostic_run_here": false,
+  "cuda_diagnostic_run_here": false,
+  "training_performed": false,
+  "test_evaluated": false,
+  "original_sources_modified": false
+}

@@ -1,0 +1,7 @@
+model,seed,val_ap,best_epoch,epochs
+tcn_reference,0,0.6034949787661625,10,22
+tcn_reference,1,0.5798265379936831,8,20
+ctrgcn64_xavier,0,0.49276493580926284,6,18
+ctrgcn64_xavier,1,0.4804599843014547,7,19
+ctrgcn64_masked_relation,0,0.398938422018454,6,18
+ctrgcn64_masked_relation,1,0.48775836878834417,13,25

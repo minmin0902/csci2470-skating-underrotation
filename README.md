@@ -147,6 +147,107 @@ For 3D TCN+, we screened metadata, velocity, and angle features, then evaluated 
 
 The matched baseline differs from the earlier 0.402 result above; exact clip identities, validation splits, and run versions should be checked before comparing those runs directly.
 
+### Additional development experiments (after the initial 3D TCN submission)
+
+These studies use different evaluation scopes. **Val/outer-fold scores below
+are not entries in the final-test model table above.** No new 13-joint or
+CTR-GCN test score is included.
+
+**Late 2D+3D score fusion — five-model ensembles**
+
+| Method | Val AP | Test AP | Test ROC-AUC | Test F1 |
+|---|---:|---:|---:|---:|
+| 2D TCN+ ensemble | 0.568 | 0.428 | 0.775 | 0.419 |
+| 3D angles ensemble | 0.627 | 0.388 | 0.776 | 0.480 |
+| Val-selected score fusion | 0.627 | 0.388 | 0.776 | 0.480 |
+
+Only `seed="mean"` rows were used;238 val/555 test clip identities and labels
+were aligned. A fixed weight grid 0,.05,..., 1 selected **w2D=0, w3D=1** on val
+AP, so the selected method was just 3D. We did not reselect the weight on test.
+This did not improve test AP. F1 thresholds were chosen on val. This is score
+fusion, not a newly trained multimodal feature-fusion model.
+Details: [fusion records](results/fusion_2d3d/notes.txt).
+
+**3D TCN input ablations — original development split, Val AP only**
+
+| Input | Seeds | Mean Val AP ± std | Ensemble Val AP |
+|---|---|---:|---:|
+| 17 COCO joints, raw TCN | 0–4 | 0.568 ± 0.015 | 0.560 |
+| 13 joints, remove eyes/ears | 0–4 | 0.588 ± 0.029 | 0.640 |
+
+The 13-joint model won 3/5 paired seeds. Its added seeds 2–4 had mean gain −0.0013,
+so the initial single-model advantage did not persist consistently. First-layer
+parameter counts also change with input dimension; improvement cannot be
+attributed exclusively to removing noisy facial measurements.
+
+Matched two-seed pilots (0, 1):
+
+| Input | Mean Val AP | Ensemble Val AP |
+|---|---:|---:|
+| 13 joints | 0.610 | 0.617 |
+| 13 joints + bone vectors | 0.587 | 0.590 |
+| 13 joints + angles | 0.613 | 0.642 |
+
+Bone vectors were lower than coordinates alone in both seeds. Angles helped
+one seed and hurt the other; mean gain was only 0.0029. Neither met its
+predeclared five-seed extension gate. No meta, velocity or new augmentation
+was enabled. Details: [joint ablations](results/joint_ablation/README.txt) and
+[follow-up](results/joint_followup/README.txt).
+
+**Program-grouped stability check — outer development assessment, not test**
+
+Three outer folds were formed from the original train+val programs. Each outer
+training portion had a separate 10% program holdout for early stopping and F1
+thresholds. All 12 runs (2 models ×2 seeds ×3 folds) were retained. Outer labels did
+not select checkpoints or settings. Ensembles here average **two** models:
+
+| Outer fold | 17-joint AP | 13-joint AP |
+|---|---:|---:|
+| 0 | 0.418 | 0.354 |
+| 1 | 0.375 | 0.406 |
+| 2 | 0.342 | 0.389 |
+| Macro mean | 0.378 | 0.383 |
+
+13 joints won 2/3 ensemble folds but lost substantially in one; average gain was
+only 0.0049. Mean individual-seed AP across folds was 0.367 vs 0.358. We therefore
+did not establish stable superiority over 17 joints. Each fold trains on fewer
+clips than the original split, so absolute AP is not comparable to the original
+five-model Val AP 0.640. Development data had already informed feature design;
+this is not a completely new blind evaluation. No significance claim is made.
+Details: [grouped results](results/joint_followup/report/index.html).
+
+**CTR-GCN diagnostics — original-split validation only, seeds 0/1**
+
+| Model | Mean Val AP ± std | Ensemble Val AP |
+|---|---:|---:|
+| Matched Oscar TCN | 0.592 ± 0.012 | 0.588 |
+| Original CTR-GCN (64 channels) | 0.408 ± 0.029 | 0.479 |
+| CTR-GCN, Xavier classifier (64 channels) | 0.487 ± 0.006 | 0.503 |
+| CTR-GCN, Xavier classifier (32 channels) | 0.428 ± 0.006 | 0.462 |
+| CTR-GCN, Xavier64 + masked relation means | 0.443 ± 0.044 | 0.449 |
+
+We adapted the official core to 17 COCO joints, one person, binary output and
+masked final pooling. Xavier head initialization improved both pilot seeds, but
+still did not match TCN. Shrinking width and masking temporal graph-relation
+means did not improve the Xavier reference's mean AP. These are two-seed
+exploratory results, not a five-seed Test comparison. Some GPU allocations
+differed (A40, RTX3090, A5500), so small changes are not clean causal evidence.
+
+A frozen-weight padding diagnostic appended 32/64 zero frames with zero masks.
+At +64 frames, average absolute probability drift was 0.04524 for Xavier CTR and
+0.00000746 with masked relation means, using the SAME old Xavier checkpoints;
+TCN drift was 0.000271. This reduced structural sensitivity, not classification
+error. Fresh masked-model training still had lower Val AP. BatchNorm and temporal
+boundary effects were not removed. No claim that padding caused the full deficit.
+
+Training curves also show a substantial late train/val gap: masked seeds 0/1
+ended at train/val AP 0.911/0.276 and 0.959/0.347. Reported model scores use earlier
+Val-selected checkpoints (epochs 6/13), not those last epochs. The curves do not
+identify a unique cause. Failed missing-dependency launches are archived as setup
+failures, not scored experiments. No CTR Test score or five-seed claim is added.
+Details: [CTR report](results/ctrgcn_studies/index.html) and
+[audited raw records](results/ctrgcn_studies/audited_summary.json).
+
 **How we got to the final joints** (same TCN each time, files in `dataset/ours/ablation/`)
 
 - **2D: the pose model mattered most.** YOLO11x-pose 0.353 → filling YOLO's missing frames with other models 0.354 (no change)

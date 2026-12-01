@@ -1,0 +1,133 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 9811439
+##  Job Name : ctr3d
+##  Nodelist : gpu1506
+##      CPUs : 
+##  Mem/Node : 24576 MB
+## Directory : /oscar/home/yluo122/ctrgcn_3d
+##   Job Started : Mon Nov 30 03:54:38 PM EST 2026
+###############################################################################
+2.5.1+cu121 True
+GPU: NVIDIA A40
+Full batch64 forward/backward passed; peak allocated GB: 7.774708224
+START tcn seed=0
+tcn seed=0 epoch=1 train_AP=0.3105 val_AP=0.4104 best=0.4104
+tcn seed=0 epoch=2 train_AP=0.4001 val_AP=0.5132 best=0.5132
+tcn seed=0 epoch=3 train_AP=0.4111 val_AP=0.5584 best=0.5584
+tcn seed=0 epoch=4 train_AP=0.4367 val_AP=0.4980 best=0.5584
+tcn seed=0 epoch=5 train_AP=0.4332 val_AP=0.5169 best=0.5584
+tcn seed=0 epoch=6 train_AP=0.4300 val_AP=0.4869 best=0.5584
+tcn seed=0 epoch=7 train_AP=0.4283 val_AP=0.5183 best=0.5584
+tcn seed=0 epoch=8 train_AP=0.4290 val_AP=0.5152 best=0.5584
+tcn seed=0 epoch=9 train_AP=0.4647 val_AP=0.5627 best=0.5627
+tcn seed=0 epoch=10 train_AP=0.4591 val_AP=0.6035 best=0.6035
+tcn seed=0 epoch=11 train_AP=0.4913 val_AP=0.5462 best=0.6035
+tcn seed=0 epoch=12 train_AP=0.4724 val_AP=0.4929 best=0.6035
+tcn seed=0 epoch=13 train_AP=0.4905 val_AP=0.5438 best=0.6035
+tcn seed=0 epoch=14 train_AP=0.5089 val_AP=0.4649 best=0.6035
+tcn seed=0 epoch=15 train_AP=0.5267 val_AP=0.5486 best=0.6035
+tcn seed=0 epoch=16 train_AP=0.5010 val_AP=0.5025 best=0.6035
+tcn seed=0 epoch=17 train_AP=0.5507 val_AP=0.5243 best=0.6035
+tcn seed=0 epoch=18 train_AP=0.5506 val_AP=0.5444 best=0.6035
+tcn seed=0 epoch=19 train_AP=0.5730 val_AP=0.5258 best=0.6035
+tcn seed=0 epoch=20 train_AP=0.5889 val_AP=0.4764 best=0.6035
+tcn seed=0 epoch=21 train_AP=0.5776 val_AP=0.4644 best=0.6035
+tcn seed=0 epoch=22 train_AP=0.6026 val_AP=0.5257 best=0.6035
+START ctrgcn seed=0
+ctrgcn seed=0 epoch=1 train_AP=0.2444 val_AP=0.1992 best=0.1992
+ctrgcn seed=0 epoch=2 train_AP=0.3813 val_AP=0.3165 best=0.3165
+ctrgcn seed=0 epoch=3 train_AP=0.5524 val_AP=0.3276 best=0.3276
+ctrgcn seed=0 epoch=4 train_AP=0.5497 val_AP=0.2336 best=0.3276
+ctrgcn seed=0 epoch=5 train_AP=0.6346 val_AP=0.2324 best=0.3276
+ctrgcn seed=0 epoch=6 train_AP=0.7152 val_AP=0.3443 best=0.3443
+ctrgcn seed=0 epoch=7 train_AP=0.6424 val_AP=0.3790 best=0.3790
+ctrgcn seed=0 epoch=8 train_AP=0.7500 val_AP=0.3145 best=0.3790
+ctrgcn seed=0 epoch=9 train_AP=0.7999 val_AP=0.3057 best=0.3790
+ctrgcn seed=0 epoch=10 train_AP=0.9042 val_AP=0.3392 best=0.3790
+ctrgcn seed=0 epoch=11 train_AP=0.9220 val_AP=0.2551 best=0.3790
+ctrgcn seed=0 epoch=12 train_AP=0.9387 val_AP=0.3557 best=0.3790
+ctrgcn seed=0 epoch=13 train_AP=0.8928 val_AP=0.2523 best=0.3790
+ctrgcn seed=0 epoch=14 train_AP=0.9499 val_AP=0.3359 best=0.3790
+ctrgcn seed=0 epoch=15 train_AP=0.9295 val_AP=0.3527 best=0.3790
+ctrgcn seed=0 epoch=16 train_AP=0.9697 val_AP=0.3464 best=0.3790
+ctrgcn seed=0 epoch=17 train_AP=0.9610 val_AP=0.2300 best=0.3790
+ctrgcn seed=0 epoch=18 train_AP=0.8128 val_AP=0.2543 best=0.3790
+ctrgcn seed=0 epoch=19 train_AP=0.8672 val_AP=0.2564 best=0.3790
+START tcn seed=1
+tcn seed=1 epoch=1 train_AP=0.3569 val_AP=0.3314 best=0.3314
+tcn seed=1 epoch=2 train_AP=0.4056 val_AP=0.4500 best=0.4500
+tcn seed=1 epoch=3 train_AP=0.4135 val_AP=0.5388 best=0.5388
+tcn seed=1 epoch=4 train_AP=0.4273 val_AP=0.5544 best=0.5544
+tcn seed=1 epoch=5 train_AP=0.4401 val_AP=0.5024 best=0.5544
+tcn seed=1 epoch=6 train_AP=0.4539 val_AP=0.4595 best=0.5544
+tcn seed=1 epoch=7 train_AP=0.4598 val_AP=0.5320 best=0.5544
+tcn seed=1 epoch=8 train_AP=0.4728 val_AP=0.5798 best=0.5798
+tcn seed=1 epoch=9 train_AP=0.4738 val_AP=0.5769 best=0.5798
+tcn seed=1 epoch=10 train_AP=0.4648 val_AP=0.5772 best=0.5798
+tcn seed=1 epoch=11 train_AP=0.4908 val_AP=0.5230 best=0.5798
+tcn seed=1 epoch=12 train_AP=0.5015 val_AP=0.5351 best=0.5798
+tcn seed=1 epoch=13 train_AP=0.5031 val_AP=0.5381 best=0.5798
+tcn seed=1 epoch=14 train_AP=0.5134 val_AP=0.4578 best=0.5798
+tcn seed=1 epoch=15 train_AP=0.4912 val_AP=0.3936 best=0.5798
+tcn seed=1 epoch=16 train_AP=0.5329 val_AP=0.4661 best=0.5798
+tcn seed=1 epoch=17 train_AP=0.5383 val_AP=0.5370 best=0.5798
+tcn seed=1 epoch=18 train_AP=0.5641 val_AP=0.5296 best=0.5798
+tcn seed=1 epoch=19 train_AP=0.5754 val_AP=0.5315 best=0.5798
+tcn seed=1 epoch=20 train_AP=0.6027 val_AP=0.5207 best=0.5798
+START ctrgcn seed=1
+ctrgcn seed=1 epoch=1 train_AP=0.3208 val_AP=0.2037 best=0.2037
+ctrgcn seed=1 epoch=2 train_AP=0.4399 val_AP=0.2375 best=0.2375
+ctrgcn seed=1 epoch=3 train_AP=0.5383 val_AP=0.3384 best=0.3384
+ctrgcn seed=1 epoch=4 train_AP=0.5430 val_AP=0.3169 best=0.3384
+ctrgcn seed=1 epoch=5 train_AP=0.5586 val_AP=0.3469 best=0.3469
+ctrgcn seed=1 epoch=6 train_AP=0.6563 val_AP=0.3349 best=0.3469
+ctrgcn seed=1 epoch=7 train_AP=0.7872 val_AP=0.3869 best=0.3869
+ctrgcn seed=1 epoch=8 train_AP=0.5990 val_AP=0.2956 best=0.3869
+ctrgcn seed=1 epoch=9 train_AP=0.7642 val_AP=0.4007 best=0.4007
+ctrgcn seed=1 epoch=10 train_AP=0.8682 val_AP=0.3918 best=0.4007
+ctrgcn seed=1 epoch=11 train_AP=0.8989 val_AP=0.3067 best=0.4007
+ctrgcn seed=1 epoch=12 train_AP=0.9493 val_AP=0.3087 best=0.4007
+ctrgcn seed=1 epoch=13 train_AP=0.8943 val_AP=0.2873 best=0.4007
+ctrgcn seed=1 epoch=14 train_AP=0.9006 val_AP=0.3024 best=0.4007
+ctrgcn seed=1 epoch=15 train_AP=0.9815 val_AP=0.3833 best=0.4007
+ctrgcn seed=1 epoch=16 train_AP=0.9796 val_AP=0.2885 best=0.4007
+ctrgcn seed=1 epoch=17 train_AP=0.9414 val_AP=0.3447 best=0.4007
+ctrgcn seed=1 epoch=18 train_AP=0.9954 val_AP=0.3351 best=0.4007
+ctrgcn seed=1 epoch=19 train_AP=0.9431 val_AP=0.2467 best=0.4007
+ctrgcn seed=1 epoch=20 train_AP=0.9530 val_AP=0.4158 best=0.4158
+ctrgcn seed=1 epoch=21 train_AP=0.9856 val_AP=0.2968 best=0.4158
+ctrgcn seed=1 epoch=22 train_AP=0.9806 val_AP=0.2221 best=0.4158
+ctrgcn seed=1 epoch=23 train_AP=0.9523 val_AP=0.4251 best=0.4251
+ctrgcn seed=1 epoch=24 train_AP=0.9787 val_AP=0.4366 best=0.4366
+ctrgcn seed=1 epoch=25 train_AP=0.9779 val_AP=0.3390 best=0.4366
+ctrgcn seed=1 epoch=26 train_AP=0.9074 val_AP=0.3344 best=0.4366
+ctrgcn seed=1 epoch=27 train_AP=0.9865 val_AP=0.3428 best=0.4366
+ctrgcn seed=1 epoch=28 train_AP=0.9534 val_AP=0.3453 best=0.4366
+ctrgcn seed=1 epoch=29 train_AP=0.9332 val_AP=0.2657 best=0.4366
+ctrgcn seed=1 epoch=30 train_AP=0.9713 val_AP=0.2863 best=0.4366
+ctrgcn seed=1 epoch=31 train_AP=0.9110 val_AP=0.2722 best=0.4366
+ctrgcn seed=1 epoch=32 train_AP=0.9896 val_AP=0.3128 best=0.4366
+ctrgcn seed=1 epoch=33 train_AP=0.9607 val_AP=0.3272 best=0.4366
+ctrgcn seed=1 epoch=34 train_AP=0.9207 val_AP=0.3403 best=0.4366
+ctrgcn seed=1 epoch=35 train_AP=0.9937 val_AP=0.4194 best=0.4366
+ctrgcn seed=1 epoch=36 train_AP=0.9844 val_AP=0.3124 best=0.4366
+{
+  "tcn": {
+    "seeds": [
+      0,
+      1
+    ],
+    "mean_val_ap": 0.5916607583799228,
+    "std_ddof0": 0.011834220386239713,
+    "ensemble_val_ap": 0.5884574363142064
+  },
+  "ctrgcn": {
+    "seeds": [
+      0,
+      1
+    ],
+    "mean_val_ap": 0.4077874919264325,
+    "std_ddof0": 0.028813559020199997,
+    "ensemble_val_ap": 0.47918099076310117
+  }
+}
