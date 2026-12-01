@@ -8,7 +8,7 @@ The dot on each line is the epoch with the best val PR-AUC: the weights early st
 """
 import argparse, glob, os, re
 import matplotlib
-matplotlib.use("Agg")                                                  # save to a file, no window
+matplotlib.use("Agg")                                               
 import matplotlib.pyplot as plt
 from matplotlib.lines import Line2D
 
@@ -16,8 +16,8 @@ EPOCH = re.compile(r"\s+epoch\s+(\d+)\s+loss ([\d.]+)\s+val PR-AUC ([\d.]+)")
 # options printed in the log -> column title, in the order we want the columns
 NAMES = {"defaults": "default (AdamW)", "--base 32": "smaller model (--base 32)", "--drop 0.2": "dropout 0.2",
          "--feats j,b": "joints + bones", "--opt sgd --lr 0.1 --wd 0.0005 --cosine": "SGD + cosine (PYSKL)"}
-LOSS, VAL = "#257de0", "#f47230"                                      # blue, orange
-LOSS_MAX = 1.3                                                         # top of the loss axis (SGD's first epochs go higher)
+LOSS, VAL = "#257de0", "#f47230"                                      
+LOSS_MAX = 1.3                                                         
 TEXT, TEXT2, GRID = "#191919", "#666666", "#e6e6e6"
 
 
@@ -30,7 +30,7 @@ def read_log(path):
         m = EPOCH.match(line)
         if m:
             cur.append((int(m[1]), float(m[2]), float(m[3])))
-        elif line.startswith("seed ") and cur:                         # "seed k: test ..." closes one run
+        elif line.startswith("seed ") and cur:                        
             seeds.append(cur); cur = []
     return opts, seeds
 
@@ -50,7 +50,7 @@ def main():
         top, bot = axes[0, c], axes[1, c]
         for s in seeds:
             ep, loss, val = zip(*s)
-            b = max(range(len(val)), key=val.__getitem__)              # best val epoch
+            b = max(range(len(val)), key=val.__getitem__)              
             top.plot(ep, loss, color=LOSS, lw=1.2, alpha=0.8)
             bot.plot(ep, val, color=VAL, lw=1.2, alpha=0.8)
             for ax, y, col in ((top, loss, LOSS), (bot, val, VAL)):
@@ -58,13 +58,13 @@ def main():
         top.set_title(f"{NAMES.get(opts, opts)}\n{len(seeds)} seeds", fontsize=10, color=TEXT)
         bot.set_xlabel("epoch", color=TEXT2)
         highest = max(l for s in seeds for _, l, _ in s)
-        if highest > LOSS_MAX:                                         # say so instead of hiding it
+        if highest > LOSS_MAX:                                         
             top.text(0.97, 0.95, f"first epochs off scale\n(loss up to {highest:.1f})", transform=top.transAxes,
                      ha="right", va="top", fontsize=7, color=TEXT2)
-    axes[0, 0].set_ylim(0.2, LOSS_MAX)                                 # rows share y, so this sets the whole row
+    axes[0, 0].set_ylim(0.2, LOSS_MAX)                                 
     axes[0, 0].set_ylabel("train loss", color=TEXT2)
     axes[1, 0].set_ylabel("val PR-AUC", color=TEXT2)
-    for ax in axes.flat:                                               # light grid, no box around the panels
+    for ax in axes.flat:                                             
         ax.grid(color=GRID, lw=0.8); ax.set_axisbelow(True)
         ax.spines[["top", "right"]].set_visible(False)
         ax.spines[["left", "bottom"]].set_color(GRID)
