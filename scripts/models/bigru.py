@@ -7,6 +7,14 @@ much shorter). Masked mean+max pooling over time and one output logit, the same 
 
 Extra inputs come from tcn_plus.Features, so --vel / --angles / --meta / --joints2 mean exactly what
 they mean for TCN+ (see tcn_plus.py).
+
+Finer labels (results/bigru_labels/notes.md): the judges' mark says how much rotation was missing,
+ok < q < '<' < '<<', but the binary target lumps q, '<' and '<<' together.
+  --target ordinal   one severity score s and a learned cut-off per level: the logits for "at least q",
+                     "at least <" and "at least <<" are s + cut_k (CORAL-style), trained with one BCE per cut-off.
+                     "At least q" is exactly the binary target, so it is the score that gets evaluated.
+  --aux W            keep the binary head and add the same ordinal head next to it, with loss weight W.
+Either way the reported numbers are the usual binary PR-AUC / ROC-AUC / F1.
 Choose settings with --val_only (prints val PR-AUC only, the test set is never touched), then run the
 final 5 seeds once with the chosen settings. bigru_sweep.py runs both steps (on Oscar: sbatch slurm/bigru.sh);
 see results/bigru/notes.md. --jobs 5 trains the 5 seeds at once in separate processes.
@@ -26,11 +34,13 @@ from common import load_dataset, val_split, best_threshold, scores, baselines, F
 from tcn_plus import Features, build
 
 DEV = torch.device("cuda" if torch.cuda.is_available() else "cpu")  # GPU on Oscar, CPU anywhere else
+LEVELS = {"ok": 0, "q": 1, "<": 2, "<<": 3}  # judges' marks, from fully rotated to most under-rotated
 
 
 class BiGRU(nn.Module):
-    def __init__(self, parts, vel=False, angles=False, n_meta=0, hidden=64, layers=2, drop=0.2):
+    def __init__(self, parts, vel=False, angles=False, n_meta=0, hidden=64, layers=2, drop=0.2, target="binary", aux=False):
         super().__init__()
+        self.target, self.aux = target, aux
         self.feat = Features(parts, vel, angles)
         with torch.no_grad():
             c_in = self.feat(torch.zeros(1, 4, 51 * len(parts)), torch.ones(1, 4)).shape[-1]
@@ -38,8 +48,16 @@ class BiGRU(nn.Module):
         self.gru = nn.GRU(hidden, hidden, num_layers=layers, batch_first=True, bidirectional=True,
                           dropout=drop if layers > 1 else 0.0)
         self.head = nn.Sequential(nn.Dropout(drop), nn.Linear(4 * hidden + n_meta, 1))
+        # created after everything else and the cut-offs without random numbers, so a seed starts from the same weights
+        if target == "ordinal":
+            self.cuts = nn.Parameter(torch.tensor([0.0, -1.0, -2.0]))  # "at least q / < / <<"
+        if aux:
+            self.aux_head = nn.Sequential(nn.Dropout(drop), nn.Linear(4 * hidden + n_meta, 1))
+            self.aux_cuts = nn.Parameter(torch.tensor([0.0, -1.0, -2.0]))
 
-    def forward(self, x, mask, z):  # x (B,T,C), mask (B,T): 1 on the clip's real frames (always a prefix), z (B,n_meta)
+    def forward(self, x, mask, z):
+        """x (B,T,C), mask (B,T): 1 on the clip's real frames (always a prefix), z (B,n_meta).
+        Returns logits (B,K); column 0 is the score for "under-rotated" (binary: K=1, ordinal: K=3, aux: K=4)."""
         h = self.inp(self.feat(x, mask))
         lengths = mask.sum(1).long().clamp(min=1).cpu()
         T = int(lengths.max())  # no need to run the GRU past the longest clip in the batch
@@ -49,7 +67,13 @@ class BiGRU(nn.Module):
         m = mask[:, :T, None]
         mean = (out * m).sum(1) / m.sum(1).clamp(min=1)
         mx = out.masked_fill(m == 0, -1e9).max(1).values
-        return self.head(torch.cat([mean, mx, z], 1)).squeeze(1)
+        f = torch.cat([mean, mx, z], 1)
+        s = self.head(f)  # (B,1)
+        if self.target == "ordinal":
+            return s + self.cuts  # at least q, at least <, at least <<
+        if self.aux:
+            return torch.cat([s, self.aux_head(f) + self.aux_cuts], 1)
+        return s
 
 
 def augment(x, flips):
@@ -72,23 +96,40 @@ def _set_threads(n):
 @torch.no_grad()
 def predict(model, X, M, Z, bs=256):
     model.eval()
-    return np.concatenate([torch.sigmoid(model(*(torch.from_numpy(t[i:i + bs]).to(DEV) for t in (X, M, Z)))).cpu().numpy()
+    return np.concatenate([torch.sigmoid(model(*(torch.from_numpy(t[i:i + bs]).to(DEV) for t in (X, M, Z)))[:, 0]).cpu().numpy()
                            for i in range(0, len(X), bs)])
 
 
 def run(seed, tr, va, te, a, parts, n_meta):
+    """tr = (X, M, Z, y) or (X, M, Z, y, level), level 0 ok, 1 q, 2 <, 3 << (needed for --target ordinal / --aux).
+    Callers that don't set a.target / a.aux (e.g. learning_curve.py) get the binary target, as before."""
+    target, aux = getattr(a, "target", "binary"), getattr(a, "aux", 0.0)
     torch.manual_seed(seed); np.random.seed(seed)
-    model = BiGRU(parts, a.vel, a.angles, n_meta, a.hidden, a.layers, a.drop).to(DEV)
+    model = BiGRU(parts, a.vel, a.angles, n_meta, a.hidden, a.layers, a.drop, target, aux > 0).to(DEV)
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, weight_decay=a.wd)
     pos_w = torch.tensor((1 - tr[3].mean()) / tr[3].mean(), device=DEV)  # ~6: under-rotated jumps are rare
-    lossf = nn.BCEWithLogitsLoss(pos_weight=pos_w)
-    Xtr, Mtr, Ztr, ytr = (torch.from_numpy(t).to(DEV) for t in tr)
+    lossf = nn.BCEWithLogitsLoss(pos_weight=pos_w)  # same weight for every cut-off, so "at least q" matches binary
+    Xtr, Mtr, Ztr, ytr = (torch.from_numpy(t).to(DEV) for t in tr[:4])
+    if len(tr) > 4:
+        Ltr = torch.from_numpy(tr[4]).to(DEV)
+    else:
+        assert target == "binary" and aux == 0, "--target ordinal / --aux need the levels: tr = (X, M, Z, y, level)"
+        Ltr = ytr.long()
+    cut_levels = torch.arange(1, 4, device=DEV)
+
+    def loss_of(logits, y, level):
+        at_least = (level[:, None] >= cut_levels).float()  # (B,3): at least q / < / <<
+        if target == "ordinal":
+            return lossf(logits, at_least)
+        loss = lossf(logits[:, 0], y)
+        return loss + aux * lossf(logits[:, 1:], at_least) if aux > 0 else loss
+
     flips = [FORMATS[f]["flip"] for f in parts]
     best, best_ep, best_state, wait, t0 = -1, 0, None, 0, time.time()
     for ep in range(a.epochs):
         model.train()
         for idx in torch.randperm(len(Xtr), device=DEV).split(a.bs):
-            loss = lossf(model(augment(Xtr[idx], flips), Mtr[idx], Ztr[idx]), ytr[idx])
+            loss = loss_of(model(augment(Xtr[idx], flips), Mtr[idx], Ztr[idx]), ytr[idx], Ltr[idx])
             opt.zero_grad(); loss.backward()
             if a.clip > 0: nn.utils.clip_grad_norm_(model.parameters(), a.clip)
             opt.step()
@@ -123,14 +164,18 @@ def main():
     ap.add_argument("--hidden", type=int, default=64); ap.add_argument("--layers", type=int, default=2)
     ap.add_argument("--drop", type=float, default=0.2)
     ap.add_argument("--clip", type=float, default=1.0, help="gradient-norm clipping (0 = off)")
+    ap.add_argument("--target", default="binary", choices=["binary", "ordinal"],
+                    help="ordinal: train on the level ok < q < '<' < '<<' (see the top of this file)")
+    ap.add_argument("--aux", type=float, default=0.0, help="weight of an extra ordinal head next to the binary one (0 = none)")
     ap.add_argument("--same_clips_as", nargs="*", default=[], help="only use clips that exist in all these joints files (fair comparison)")
     ap.add_argument("--val_only", action="store_true", help="tuning: train + report val PR-AUC only, never look at test")
     ap.add_argument("--threads", type=int, default=0, help="torch CPU threads (0 = torch default; 1 per process with --jobs)")
-    ap.add_argument("--jobs", type=int, default=1, help="train this many seeds at once in separate processes (CPU only; GPU: leave at 1)")
+    ap.add_argument("--jobs", type=int, default=1, help="train this many seeds at once in separate processes (also on one GPU)")
     ap.add_argument("--log_epochs", action="store_true", help="print val PR-AUC after every epoch")
     ap.add_argument("--out", default="", help="JSON with every seed's numbers (default: results/bigru_<joints>.json, not written for --val_only)")
     ap.add_argument("--save_preds", default="", help="CSV with every val/test clip's predicted probability, per seed and seed mean")
     a = ap.parse_args()
+    assert not (a.target == "ordinal" and a.aux > 0), "--aux adds an ordinal head to the binary target; not with --target ordinal"
     if a.threads: torch.set_num_threads(a.threads)
 
     files = [a.joints] + ([a.joints2] if a.joints2 else [])
@@ -145,7 +190,11 @@ def main():
     tr, va, te = (build(r, files, fmts, vocab) for r in (tr_rows, va_rows, test_rows))
     n_meta = tr[2].shape[1] if a.meta else 0
     if not a.meta: tr, va, te = ((x, m, z[:, :0], y) for x, m, z, y in (tr, va, te))
+    level = np.array([LEVELS[r["label"]] for r in tr_rows])
+    assert (tr[3] == (level > 0)).all(), "levels and binary labels are out of line"
+    tr = (*tr, level)
     opts = "".join(f" {o}" for o in ("meta", "vel", "angles") if getattr(a, o))
+    opts += " ordinal" if a.target == "ordinal" else f" aux{a.aux:g}" if a.aux > 0 else ""
     tag = "+".join(files) + opts + f" h{a.hidden} L{a.layers} drop{a.drop} lr{a.lr}"
     print(f"BiGRU setting: {tag} ({', '.join(fmts)}){'  [val only]' if a.val_only else ''}")
     print(f"train {len(tr_rows)} / val {len(va_rows)} / test {len(test_rows)} jumps, "

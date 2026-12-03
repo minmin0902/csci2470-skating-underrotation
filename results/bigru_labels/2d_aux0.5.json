@@ -1,0 +1,109 @@
+{
+ "setting": "joints_25fps_final.npz aux0.5 h64 L1 drop0.2 lr0.001",
+ "args": {
+  "joints": "joints_25fps_final.npz",
+  "joints2": "",
+  "meta": false,
+  "vel": false,
+  "angles": false,
+  "seeds": 5,
+  "seed_from": 0,
+  "epochs": 60,
+  "patience": 12,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.001,
+  "hidden": 64,
+  "layers": 1,
+  "drop": 0.2,
+  "clip": 1.0,
+  "target": "binary",
+  "aux": 0.5,
+  "same_clips_as": [
+   "joints_25fps_final.npz",
+   "joints3d_sam3db.npz"
+  ],
+  "val_only": false,
+  "threads": 1,
+  "jobs": 5,
+  "log_epochs": true,
+  "out": "results/bigru_labels/2d_aux0.5.json",
+  "save_preds": "results/bigru_labels/preds/2d_aux0.5.csv"
+ },
+ "runs": [
+  {
+   "pr_auc": 0.4293056874274477,
+   "roc_auc": 0.7626068175415531,
+   "precision": 0.5373134328358209,
+   "recall": 0.391304347826087,
+   "f1": 0.4528301886792453,
+   "val_pr_auc": 0.5990109039124176,
+   "epochs": 36,
+   "best_epoch": 24
+  },
+  {
+   "pr_auc": 0.40589889500278054,
+   "roc_auc": 0.7518311578551976,
+   "precision": 0.5588235294117647,
+   "recall": 0.20652173913043478,
+   "f1": 0.30158730158730157,
+   "val_pr_auc": 0.5769205494218499,
+   "epochs": 28,
+   "best_epoch": 16
+  },
+  {
+   "pr_auc": 0.43092749815333764,
+   "roc_auc": 0.7549065639966194,
+   "precision": 0.4891304347826087,
+   "recall": 0.4891304347826087,
+   "f1": 0.4891304347826087,
+   "val_pr_auc": 0.5516167537235538,
+   "epochs": 25,
+   "best_epoch": 13
+  },
+  {
+   "pr_auc": 0.40037561529170035,
+   "roc_auc": 0.7475115034275519,
+   "precision": 0.4777777777777778,
+   "recall": 0.4673913043478261,
+   "f1": 0.4725274725274725,
+   "val_pr_auc": 0.5902368277737352,
+   "epochs": 30,
+   "best_epoch": 18
+  },
+  {
+   "pr_auc": 0.412914693409994,
+   "roc_auc": 0.7651187904967603,
+   "precision": 0.5063291139240507,
+   "recall": 0.43478260869565216,
+   "f1": 0.4678362573099415,
+   "val_pr_auc": 0.5798986267986208,
+   "epochs": 32,
+   "best_epoch": 20
+  }
+ ],
+ "ensemble": {
+  "pr_auc": 0.422902074916873,
+  "roc_auc": 0.7618320969105079,
+  "precision": 0.5,
+  "recall": 0.4782608695652174,
+  "f1": 0.4888888888888889,
+  "val_pr_auc": 0.5820292550362758
+ },
+ "baselines": {
+  "always ok": {
+   "pr_auc": 0.16576576576576577,
+   "roc_auc": 0.5,
+   "precision": 0.0,
+   "recall": 0.0,
+   "f1": 0.0
+  },
+  "jump-type prior": {
+   "pr_auc": 0.2332095052231154,
+   "roc_auc": 0.6102216170532444,
+   "precision": 0.18528610354223432,
+   "recall": 0.7391304347826086,
+   "f1": 0.2962962962962963
+  }
+ }
+}

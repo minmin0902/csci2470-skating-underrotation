@@ -1,0 +1,55 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10019417
+##  Job Name : bigru_labels
+##  Nodelist : gpu2105
+##      CPUs : 
+##  Mem/Node : 49152 MB
+## Directory : /oscar/home/zzhao181/csci2470-skating-underrotation
+##   Job Started : Thu Dec  3 02:26:33 PM EST 2026
+###############################################################################
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 3090, 24576 MiB, 575.57.08
+torch 2.11.0+cu128 | CUDA available: True
+8 runs, up to 10 processes at a time. Ctrl-C stops; run the same command again to continue.
+
+[14:28, 1 min] done 0/8, running 2, waiting 6
+  2d binary                    epoch 16, best val 0.573; epoch 16, best val 0.554; epoch 16, best val 0.543; epoch 16, best val 0.534; epoch 16, best val 0.513
+  2d ordinal                   epoch 17, best val 0.549; epoch 17, best val 0.535; epoch 16, best val 0.512; epoch 16, best val 0.530; epoch 17, best val 0.506
+
+[14:29, 2 min] done 2/8, running 2, waiting 4
+  3d binary                    loading data
+  3d ordinal                   loading data
+
+[14:30, 3 min] done 2/8, running 2, waiting 4
+  3d binary                    epoch 16, best val 0.570; epoch 16, best val 0.537; epoch 16, best val 0.559; epoch 16, best val 0.579; epoch 15, best val 0.547
+  3d ordinal                   epoch 15, best val 0.574; epoch 15, best val 0.544; epoch 14, best val 0.532; epoch 14, best val 0.542; epoch 14, best val 0.545
+
+[14:31, 4 min] done 2/8, running 2, waiting 4
+  3d binary                    epoch 36, best val 0.614; epoch 35, best val 0.547; epoch 32, best val 0.580; epoch 36, best val 0.616; epoch 23, best val 0.547
+  3d ordinal                   epoch 35, best val 0.579; epoch 35, best val 0.572; epoch 35, best val 0.601; epoch 35, best val 0.542; epoch 34, best val 0.607
+
+[14:32, 5 min] done 4/8, running 2, waiting 2
+  2d aux1                      epoch 9, best val 0.519; epoch 9, best val 0.526; epoch 9, best val 0.536; epoch 9, best val 0.529; epoch 8, best val 0.509
+  3d aux1                      epoch 11, best val 0.520; epoch 11, best val 0.526; epoch 11, best val 0.553; epoch 11, best val 0.518; epoch 10, best val 0.575
+
+[14:33, 6 min] done 5/8, running 2, waiting 1
+  2d aux0.5                    loading data
+  2d aux1                      epoch 58, best val 0.664; epoch 28, best val 0.568; epoch 25, best val 0.538; epoch 41, best val 0.597; epoch 31, best val 0.579
+
+[14:34, 7 min] done 6/8, running 2, waiting 0
+  2d aux0.5                    epoch 21, best val 0.581; epoch 21, best val 0.577; epoch 22, best val 0.552; epoch 21, best val 0.590; epoch 22, best val 0.580
+  3d aux0.5                    epoch 12, best val 0.544; epoch 12, best val 0.547; epoch 11, best val 0.563; epoch 12, best val 0.552; epoch 11, best val 0.567
+
+[14:34, 8 min] done 8/8, running 0, waiting 0
+
+test set, 5 seeds (mean ± std); the variant with the best val PR-AUC is marked *
+                val PR-AUC     test PR-AUC    ens    ROC    F1       vs binary    AUC vs ok: q    <    <<  spearman
+2d binary      0.578±0.025     0.433±0.024  0.441  0.768  0.47                       0.77 0.77 0.79      0.02
+2d ordinal     0.545±0.021     0.427±0.018  0.441  0.760  0.48   -0.006 p=0.70       0.75 0.77 0.79      0.01
+2d aux0.5      0.580±0.016     0.416±0.012  0.423  0.756  0.44   -0.017 p=0.25       0.73 0.77 0.77      0.02
+2d aux1 *      0.589±0.042     0.418±0.019  0.419  0.760  0.48   -0.015 p=0.37       0.77 0.77 0.79      0.01
+3d binary      0.581±0.030     0.459±0.031  0.464  0.786  0.47                       0.79 0.80 0.83     -0.01
+3d ordinal *   0.584±0.027     0.439±0.017  0.450  0.781  0.44   -0.019 p=0.31       0.75 0.80 0.81      0.00
+3d aux0.5      0.570±0.008     0.443±0.022  0.437  0.790  0.45   -0.015 p=0.44       0.75 0.81 0.81      0.01
+3d aux1        0.572±0.025     0.444±0.035  0.437  0.785  0.42   -0.015 p=0.54       0.76 0.81 0.81      0.01
+saved -> results/bigru_labels/summary.csv
