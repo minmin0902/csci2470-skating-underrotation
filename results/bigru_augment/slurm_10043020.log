@@ -1,0 +1,67 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10043020
+##  Job Name : bigru_augment
+##  Nodelist : gpu1414
+##      CPUs : 
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/kluo28/csci2470-skating-underrotation-main
+##   Job Started : Thu Dec  3 10:04:45 PM EST 2026
+###############################################################################
+name, memory.total [MiB], driver_version
+Quadro RTX 6000, 24576 MiB, 575.57.08
+torch 2.11.0+cu128 | CUDA available: True
+device cuda; to run: 2d none, 2d speed, 2d rot, 2d both, 3d none, 3d speed, 3d rot, 3d both
+2d: joints_25fps_final.npz (coco2d), chosen settings --layers 1; train 2063 / val 238 / test 555 jumps, under-rotated 14.2% / 13.0% / 16.6%
+3d: joints3d_sam3db.npz (coco3d), chosen settings (base); train 2063 / val 238 / test 555 jumps, under-rotated 14.2% / 13.0% / 16.6%
+2d none  seed 0: test pr_auc 0.409 roc 0.754 f1 0.470  val pr_auc 0.591 (best epoch 22/34, 103s; 148s so far)
+2d none  seed 3: test pr_auc 0.395 roc 0.739 f1 0.237  val pr_auc 0.572 (best epoch 24/36, 109s; 154s so far)
+2d speed seed 2: test pr_auc 0.423 roc 0.759 f1 0.497  val pr_auc 0.546 (best epoch 18/30, 111s; 155s so far)
+2d speed seed 0: test pr_auc 0.428 roc 0.766 f1 0.457  val pr_auc 0.588 (best epoch 21/33, 120s; 165s so far)
+2d none  seed 1: test pr_auc 0.422 roc 0.757 f1 0.502  val pr_auc 0.544 (best epoch 29/41, 122s; 167s so far)
+2d none  seed 4: test pr_auc 0.440 roc 0.767 f1 0.454  val pr_auc 0.575 (best epoch 29/41, 122s; 167s so far)
+2d none  seed 2: test pr_auc 0.423 roc 0.765 f1 0.503  val pr_auc 0.549 (best epoch 31/43, 127s; 172s so far)
+2d speed seed 3: test pr_auc 0.404 roc 0.755 f1 0.465  val pr_auc 0.591 (best epoch 24/36, 130s; 174s so far)
+2d speed seed 1: test pr_auc 0.431 roc 0.762 f1 0.500  val pr_auc 0.565 (best epoch 24/36, 130s; 175s so far)
+2d speed seed 4: test pr_auc 0.420 roc 0.767 f1 0.457  val pr_auc 0.584 (best epoch 35/47, 167s; 212s so far)
+2d rot   seed 0: test pr_auc 0.413 roc 0.763 f1 0.509  val pr_auc 0.627 (best epoch 24/36, 100s; 248s so far)
+2d rot   seed 1: test pr_auc 0.427 roc 0.759 f1 0.460  val pr_auc 0.571 (best epoch 23/35, 98s; 251s so far)
+2d both  seed 2: test pr_auc 0.408 roc 0.749 f1 0.483  val pr_auc 0.533 (best epoch 11/23, 80s; 254s so far)
+2d both  seed 1: test pr_auc 0.392 roc 0.744 f1 0.461  val pr_auc 0.562 (best epoch 12/24, 83s; 255s so far)
+2d rot   seed 2: test pr_auc 0.425 roc 0.775 f1 0.408  val pr_auc 0.563 (best epoch 25/37, 104s; 259s so far)
+2d rot   seed 3: test pr_auc 0.454 roc 0.764 f1 0.476  val pr_auc 0.572 (best epoch 24/36, 102s; 267s so far)
+2d rot   seed 4: test pr_auc 0.422 roc 0.757 f1 0.492  val pr_auc 0.544 (best epoch 26/38, 109s; 276s so far)
+2d both  seed 3: test pr_auc 0.408 roc 0.757 f1 0.480  val pr_auc 0.572 (best epoch 17/29, 103s; 277s so far)
+2d both  seed 0: test pr_auc 0.406 roc 0.771 f1 0.428  val pr_auc 0.607 (best epoch 24/36, 130s; 296s so far)
+3d none  seed 1: test pr_auc 0.401 roc 0.751 f1 0.468  val pr_auc 0.549 (best epoch 15/27, 117s; 369s so far)
+3d none  seed 2: test pr_auc 0.433 roc 0.768 f1 0.429  val pr_auc 0.577 (best epoch 15/27, 118s; 373s so far)
+3d none  seed 4: test pr_auc 0.432 roc 0.771 f1 0.397  val pr_auc 0.579 (best epoch 16/28, 124s; 383s so far)
+3d speed seed 0: test pr_auc 0.420 roc 0.777 f1 0.429  val pr_auc 0.566 (best epoch 10/22, 116s; 383s so far)
+3d speed seed 2: test pr_auc 0.408 roc 0.760 f1 0.290  val pr_auc 0.586 (best epoch 8/20, 106s; 383s so far)
+3d none  seed 3: test pr_auc 0.468 roc 0.793 f1 0.497  val pr_auc 0.585 (best epoch 20/32, 140s; 395s so far)
+3d speed seed 1: test pr_auc 0.433 roc 0.773 f1 0.451  val pr_auc 0.556 (best epoch 13/25, 132s; 407s so far)
+2d both  seed 4: test pr_auc 0.419 roc 0.755 f1 0.492  val pr_auc 0.575 (best epoch 36/48, 196s; 408s so far)
+3d none  seed 0: test pr_auc 0.466 roc 0.803 f1 0.487  val pr_auc 0.558 (best epoch 29/41, 179s; 427s so far)
+3d rot   seed 0: test pr_auc 0.412 roc 0.781 f1 0.464  val pr_auc 0.559 (best epoch 10/22, 100s; 473s so far)
+3d rot   seed 2: test pr_auc 0.400 roc 0.759 f1 0.370  val pr_auc 0.581 (best epoch 8/20, 91s; 474s so far)
+3d rot   seed 1: test pr_auc 0.448 roc 0.781 f1 0.464  val pr_auc 0.562 (best epoch 13/25, 115s; 497s so far)
+3d speed seed 4: test pr_auc 0.466 roc 0.803 f1 0.428  val pr_auc 0.529 (best epoch 14/26, 139s; 508s so far)
+3d rot   seed 3: test pr_auc 0.468 roc 0.802 f1 0.480  val pr_auc 0.594 (best epoch 22/34, 150s; 533s so far)
+3d rot   seed 4: test pr_auc 0.456 roc 0.796 f1 0.500  val pr_auc 0.565 (best epoch 20/32, 141s; 536s so far)
+3d speed seed 3: test pr_auc 0.484 roc 0.791 f1 0.543  val pr_auc 0.641 (best epoch 35/47, 243s; 539s so far)
+3d both  seed 1: test pr_auc 0.434 roc 0.788 f1 0.468  val pr_auc 0.558 (best epoch 15/27, 135s; 543s so far)
+3d both  seed 0: test pr_auc 0.480 roc 0.782 f1 0.403  val pr_auc 0.515 (best epoch 18/30, 141s; 549s so far)
+3d both  seed 2: test pr_auc 0.456 roc 0.769 f1 0.444  val pr_auc 0.604 (best epoch 21/33, 132s; 559s so far)
+3d both  seed 3: test pr_auc 0.444 roc 0.794 f1 0.449  val pr_auc 0.599 (best epoch 22/34, 97s; 569s so far)
+3d both  seed 4: test pr_auc 0.470 roc 0.803 f1 0.348  val pr_auc 0.592 (best epoch 24/36, 98s; 572s so far)
+
+test set (mean ± std over seeds); the variant with the best val PR-AUC is marked *
+             speed  rot     val PR-AUC    test PR-AUC    ens    ROC    F1         vs none
+2d none          0    0    0.566±0.017    0.418±0.015  0.426  0.756  0.43                
+2d speed       0.1    0    0.575±0.017    0.421±0.009  0.435  0.762  0.48   +0.004 p=0.69
+2d rot *         0   10    0.575±0.028    0.428±0.014  0.430  0.764  0.47   +0.010 p=0.34
+2d both        0.1   10    0.570±0.024    0.407±0.008  0.409  0.755  0.47   -0.011 p=0.23
+3d none          0    0    0.570±0.014    0.440±0.025  0.431  0.777  0.46                
+3d speed *     0.1    0    0.576±0.037    0.442±0.028  0.448  0.781  0.43   +0.002 p=0.92
+3d rot           0   10    0.572±0.013    0.437±0.026  0.436  0.784  0.46   -0.003 p=0.85
+3d both        0.1   10    0.574±0.034    0.457±0.017  0.448  0.787  0.42   +0.017 p=0.30
+saved -> /oscar/home/kluo28/csci2470-skating-underrotation-main/results/bigru_augment/summary.csv
