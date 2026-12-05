@@ -1,0 +1,52 @@
+{
+ "threshold": 0.6904957294464111,
+ "groups": {
+  "-2 or lower (jump went wrong)": {
+   "jumps": 141,
+   "under": 68,
+   "caught": 43,
+   "false_alarms": 29,
+   "ok": 73,
+   "roc_auc": 0.6369863013698631
+  },
+  "between -2 and 0": {
+   "jumps": 58,
+   "under": 20,
+   "caught": 6,
+   "false_alarms": 0,
+   "ok": 38,
+   "roc_auc": 0.8394736842105264
+  },
+  "0 or higher (clean)": {
+   "jumps": 356,
+   "under": 4,
+   "caught": 0,
+   "false_alarms": 2,
+   "ok": 352,
+   "roc_auc": 0.6569602272727273
+  }
+ },
+ "outcomes": {
+  "caught": {
+   "jumps": 49,
+   "judge": -4.356535471331389,
+   "went_wrong": 43
+  },
+  "missed": {
+   "jumps": 43,
+   "judge": -2.630721668512366,
+   "went_wrong": 25
+  },
+  "false alarm": {
+   "jumps": 31,
+   "judge": -4.3986175115207375,
+   "went_wrong": 29
+  },
+  "correct ok": {
+   "jumps": 432,
+   "judge": 1.1825259038800704,
+   "went_wrong": 44
+  }
+ },
+ "spearman_ok": -0.3017990193692466
+}
