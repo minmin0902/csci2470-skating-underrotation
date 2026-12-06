@@ -208,11 +208,13 @@ Why does every model stop around 0.46?
 | TCN | 0.389 ± 0.013 (0.399) | 0.408 ± 0.014 (0.423) | 0.463 ± 0.014 (0.499) |
 | ST-GCN++ | 0.437 ± 0.034 (0.492) | | |
 | BiGRU | 0.440 ± 0.024 (0.445) | 0.497 ± 0.021 (0.528) | 0.490 ± 0.026 (0.517) * |
-| BiGRU, second run to double-check | | | |
+| BiGRU, second run to double-check | 0.440 ± 0.025 (0.431) | 0.473 ± 0.035 (0.500) | 0.473 ± 0.032 (0.500) † |
 
 **TCN follow-up.** We reran all three settings with seeds 0–4 and the same train/val/test split. The solo-only score here is the matched rerun, so it differs from the earlier 0.402. Adding combinations increased ensemble AP by 0.025, but the 95% program-bootstrap CI includes zero (−0.011 to +0.050). Adding the six foot joints gave a larger gain of 0.076 (CI +0.039 to +0.118). Among low-GOE jumps, ROC-AUC improved from 0.532 to 0.612. At the val-selected thresholds, false alarms fell from 43 to 25, but detected under-rotated jumps also fell from 44 to 33, so the “bad landing” confusion remains. These intervals are conditional on the fitted ensembles and the repeatedly viewed test set.
 
 \* From `bigru_feet.py` with 10 seeds. Its own run without the feet gives 0.467 ± 0.052 (0.478), so the feet add +0.04 there.
+
+† Second run of the same two scripts (`bigru_combos.py`, `bigru_feet.py`) on another Oscar account and other GPUs (Quadro RTX 6000, L40S), seeds 0–4. The combinations hold up: ensemble +0.068 (95% CI +0.029 to +0.107, bootstrap over test jumps). The feet don't repeat: `bigru_feet.py`'s own 17-joint run here gives 0.479 ± 0.033 (0.509), so the feet change the ensemble by −0.009 (CI −0.063 to +0.045). For BiGRU the feet effect is within run-to-run noise. Files: `results/combos_check/`, `results/feet_check/`.
 
 Files: `joints3d_sam3db_combos.npz` (combinations), `joints3d_sam3db_feet.npz` and `joints3d_sam3db_combos_feet.npz` (with the feet). Joints 0–16 are the usual 17; 17–19 are left big toe, small toe, heel; 20–22 are the same for the right foot.
 

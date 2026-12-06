@@ -1,0 +1,19 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10171268
+##  Job Name : bigru_check_combos
+##  Nodelist : gpu1414
+##      CPUs : 
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/zzhao181/csci2470-skating-underrotation
+##   Job Started : Sun Dec  6 02:46:09 PM EST 2026
+###############################################################################
+Quadro RTX 6000, 575.57.08
+solo train 2063 jumps (293 under-rotated) / val 238 / test 555
+combinations added: 1116 clips, 199 with an under-rotated jump (median 150 frames, solo 125)
+
+train on                  clips  under     test PR-AUC  ensemble  ROC-AUC  val PR
+solo only                  2063    293     0.440 ± 0.025     0.431    0.777   0.570
+solo + combinations        3179    492     0.473 ± 0.035     0.500    0.796   0.589
+
+ensemble, same test jumps: combinations change PR-AUC by +0.068  (95% CI +0.029 to +0.107, bootstrap over test jumps)
+saved -> results/combos_check/

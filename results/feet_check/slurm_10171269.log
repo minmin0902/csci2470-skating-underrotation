@@ -1,0 +1,18 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10171269
+##  Job Name : bigru_check_feet
+##  Nodelist : gpu2704
+##      CPUs : 
+##  Mem/Node : 32768 MB
+## Directory : /oscar/home/zzhao181/csci2470-skating-underrotation
+##   Job Started : Sun Dec  6 02:46:09 PM EST 2026
+###############################################################################
+NVIDIA L40S, 575.57.08
+train 3179 clips (solo + combinations) / val 238 / test 555; 23 joints in the file
+
+input                      test PR-AUC  ensemble  ROC-AUC  val PR   went-wrong jumps only: ROC-AUC   caught / false alarms
+17 joints                  0.479 ± 0.033     0.509    0.808   0.596   0.623 (seeds 0.613 ± 0.021)   50 of 92 / 37
+17 joints + feet           0.473 ± 0.032     0.500    0.802   0.620   0.619 (seeds 0.607 ± 0.032)   53 of 92 / 41
+
+ensemble, same test jumps: 17 joints + feet vs 17 joints: PR-AUC -0.009  (95% CI -0.063 to +0.045)
+saved -> results/feet_check/
