@@ -1,0 +1,25 @@
+Turn count from the 3D joints, 25 fps against 50 fps (scripts/data/turn_check.py),
+copied from the Oscar log of job 10122218 (slurm/after_50fps.sh).
+
+fully rotated jumps with a landing window: 2440; with 50 fps joints: 2440, with 100 fps joints: 0
+
+Same 2440 jumps, turns counted in the second half of the flight (more planned rotations should give more turns):
+                        follows the planned rotations (correlation)    clips with a step against the spin   spread inside one jump type
+25 fps, raw                                                    0.25                                   19%                          0.95
+25 fps, fixed                                                  0.30                                   19%                          0.68
+50 fps, raw                                                    0.22                                   33%                          0.97
+50 fps, fixed                                                  0.28                                   33%                          0.70
+median turns by planned rotations:
+     25 raw  25 fixed  50 raw  50 fixed  jumps
+rot                                           
+1.0    0.91      0.94    0.79      0.91     21
+1.5    1.15      1.23    1.17      1.24     35
+2.0    1.48      1.51    1.45      1.52     86
+2.5    1.99      2.00    1.96      2.00    536
+3.0    2.04      2.09    2.01      2.07   1038
+3.5    2.35      2.42    2.25      2.35    421
+4.0    2.31      2.42    2.13      2.32    303
+
+How to read: the window is the same length for every jump, so look at the spread and at the steps against the spin.
+If 50 fps gives a clearly smaller spread and more turns for the fast jumps (3.5, 4) than 25 fps, more frames help us
+follow the rotation, and the first half of the flight is worth extracting too. If not, the frame rate is not the problem.

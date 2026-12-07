@@ -34,6 +34,10 @@ scripts/
     extract_rtmpose_all.py  RTMPose-x on every frame inside that skater box
     extract_3d_sam3db.py    SAM 3D Body on every frame inside that skater box
     pack_*.py               pack the per-clip .npz files into one file in dataset/ours/
+    rife_landing.py         cut 1 s around the landing of every solo jump and make it 100 fps with RIFE
+    extract_3d_landing.py   SAM 3D Body on those frames (pack_landing.py packs them)
+    extract_img_landing.py  ResNet-50 image features of the landing (whole skater and legs)
+    turn_check.py           count the turns from the 3D joints at 25 and at 50 fps
     dataset.py              load_dataset("train" / "test", joints=...) -&gt; list of {kpts, label, ...}
   models/
     common.py               shared by every model: input format, train/val split, threshold, metrics, baselines
@@ -47,6 +51,9 @@ scripts/
     score_vs_goe.py         compare the final model's scores with the judges' execution score
     bigru_hardneg.py        bigger loss weight on fully rotated jumps that went wrong (did not help)
     bigru_feet.py           17 joints against 17 joints + feet (and all 70 joints)
+    bigru_fps.py            25 fps against 50 fps (RIFE) against 25 fps stretched, on the landing window
+    bigru_img.py            joints against joints + the landing picture
+    vst_probe.py            the FineFS video features (Video Swin), alone and added to the joints model
 slurm/                      job files for Oscar
   env.sh                    load Python + venv (edit for your account)
   cut_all.sh                cut all solo jumps
@@ -55,6 +62,9 @@ slurm/                      job files for Oscar
   sam3d_all.sh              SAM 3D Body 3D joints for all clips
   combos_all.sh             cut the jump combinations and get their 3D joints (starts combos_sam3d.sh)
   tcn_compare.sh            same TCN on every joints file (the comparison table below)
+  land100_all.sh, land100_sam3d.sh   RIFE landing windows and their 3D joints (flight100_*.sh: first half of the flight)
+  after_50fps.sh            pack the landing joints, turn_check.py and bigru_fps.py
+  img_land.sh               landing image features and bigru_img.py
 results/                    numbers and predictions of every experiment; <a href="results/README.md">results/README.md</a> has the full tables and notes
 requirements.txt
 </pre>
@@ -188,7 +198,9 @@ Why does every model stop around 0.46?
                      ├→ 1. change the training (loss weights)    ✗ worse, 0.47 → 0.35
                      ├→ 2. change the input: all 70 joints       ✗ no gain, 0.48 → 0.47
                      │                       <b>only the feet</b>       ✓ small gain, 0.48 → 0.52
-                     └→ 3. change the input: more frames (RIFE)  … in progress
+                     ├→ 3. change the input: more frames (50 fps) ✗ +0.03, same as just a longer sequence
+                     ├→ 4. add a picture of the landing          ✗ worse, 0.46 → 0.42 (whole skater), 0.40 (legs)
+                     └→ 5. add the FineFS video features (VST)   ✗ worse, 0.52 → 0.44
 </pre>
 
 - **Guess A.** Only about 290 of the 2,063 training jumps are under-rotated, so maybe the model has not seen enough of them. We checked by training on 25% to 100% of the data, and the score is still rising at 100%. Changing the jumps we already have (augmentation) or using more detailed labels did not help. New real examples did: the jump combinations.
@@ -196,10 +208,12 @@ Why does every model stop around 0.46?
 - **What the model looks at instead.** Two experiments on the final model, without training again:
     1. *Hide one part of the jump.* The score only drops when the landing is hidden, so the model decides from the landing.
     2. *Compare with the judges' execution score (GOE).* The judges mark two things separately: under-rotation, and how well the jump was done (GOE). So for them a fall is not the same as an under-rotation. A jump can be fully rotated and still get a low GOE. Our model cannot make this difference. When a jump went wrong (low GOE), it calls the jump under-rotated even if it was fully rotated: 29 of its 31 false alarms are such jumps. And among the jumps that went wrong, it can hardly tell which ones are really under-rotated (ROC-AUC 0.64, against 0.84 over all jumps).
-- **Can we fix that?** The model should tell "under-rotated" from "a jump that went wrong". Three ways:
+- **Can we fix that?** The model should tell "under-rotated" from "a jump that went wrong". Five ways:
     1. *Change the training.* We gave a bigger loss weight to the fully rotated jumps that went wrong, so the model would learn not to flag them. It got worse (0.47 → 0.39 → 0.35): the model just stopped flagging all failed jumps, also the really under-rotated ones. So the problem is not the training. The joints don't show the difference.
     2. *Change the input: more joints.* SAM 3D Body gives 70 joints and we only used 17. All 70 gave no gain (most of them are fingers). Only the feet (toes and heels) gave a small gain, 0.48 → 0.52. That fits: the model looks at the landing, and the judges look at where the blade points there. But the "bad jump" confusion is still there.
-    3. *Change the input: more frames.* In our pilot, more frames helped the rule-based counter. So we are making the landing 100 fps with RIFE (25 fps before). In progress.
+    3. *Change the input: more frames.* In our pilot, more frames helped the rule-based counter. So we cut 1 second (end of the flight + landing) out of every solo jump, made it 100 fps with RIFE and got 3D joints on the new frames. 50 fps gave +0.025 (ensemble 0.444 → 0.470, CI −0.002 to +0.057). But the same 25 fps joints just stretched to the longer length, with no new information, also gave +0.015. With the feet the stretched version even gained more than 50 fps (+0.046 against +0.031). So the small gain comes from the longer sequence, not from the RIFE frames. Counting the turns from the joints does not get better at 50 fps either: the count follows the planned rotations with a correlation of only 0.25–0.30 at 25 fps and 0.22–0.28 at 50 fps.
+    4. *Add a picture of the landing.* The joints stop at the ankle and do not show the blade on the ice, so we gave the model ResNet-50 features (ImageNet, not trained by us) of the same 1-second window, either of the whole skater or of a crop of the legs (feet about 2x bigger). Both were worse than the joints alone: ensemble 0.456 → 0.418 (whole skater) and 0.400 (legs). Solo jumps only, so compare inside this table.
+    5. *Add the FineFS video features.* FineFS gives Video Swin Transformer features, one vector for about every second of the program. Alone they give 0.29; added to the joints model they make it worse, 0.517 → 0.438 (CI −0.156 to +0.008).
 
 **Do the two things that worked also work for the other models?** 3D joints, test PR-AUC, mean ± std over 5 seeds (ensemble in brackets). Empty cells are still running.
 

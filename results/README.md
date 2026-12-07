@@ -82,7 +82,37 @@ BiGRU on 3D joints, 5 seeds, same test jumps. Ensemble = mean of the seeds' scor
 | 17 joints + feet (23) | **0.490 ± 0.026** | **0.517** | 0.626 |
 | all 70 joints | 0.444 ± 0.033 | 0.467 | 0.593 |
 
-The last two experiments use one script for any number of joints. Its 17-joint model is the final model again, but its ensemble (0.47–0.48) is lower than in the three `bigru_combos.py` runs (0.49–0.53). That is run-to-run difference, so compare rows inside one table only.
+- **Changing the input: more frames does not help** (`scripts/data/rife_landing.py` → `extract_3d_landing.py` → `pack_landing.py` → `scripts/models/bigru_fps.py`, `slurm/land100_all.sh`, `slurm/land100_sam3d.sh`, `slurm/after_50fps.sh`). For every solo jump we cut 1 second around the landing (6 frames before the flight peak to 19 after), made it 100 fps with RIFE and ran SAM 3D Body on the new frames (the 100 fps pass was not finished, so we compare 25 and 50 fps). Same clips, same window, one BiGRU per frame rate. "Stretched" is the 25 fps joints linearly interpolated to 97 frames: a longer sequence with no new information. `results/fps/` (17 joints), `results/fps_feet/` (23 joints).
+
+| Window input (1 s, solo jumps) | Frames | Test PR-AUC | Ensemble | Ensemble vs 25 fps (CI) | ROC-AUC among jumps that went wrong |
+|---|---:|---:|---:|---:|---:|
+| 25 fps | 25 | 0.432 ± 0.016 | 0.444 | | 0.602 |
+| 25 fps, stretched | 97 | 0.450 ± 0.017 | 0.459 | +0.015 (−0.016 to +0.055) | 0.617 |
+| 50 fps (RIFE) | 49 | 0.447 ± 0.033 | 0.470 | +0.025 (−0.002 to +0.057) | 0.624 |
+| 25 fps, 23 joints | 25 | 0.391 ± 0.027 | 0.401 | | 0.581 |
+| 25 fps, stretched, 23 joints | 97 | 0.420 ± 0.013 | 0.447 | +0.046 (+0.016 to +0.078) | 0.616 |
+| 50 fps (RIFE), 23 joints | 49 | 0.416 ± 0.029 | 0.432 | +0.031 (−0.014 to +0.069) | 0.618 |
+
+  50 fps is never better than the stretched 25 fps, so the RIFE frames add nothing the model can use. Turn count (`scripts/data/turn_check.py`, `results/turn_check/results.txt`): on the 2,440 fully rotated jumps, the turns counted in the second half of the flight follow the planned rotations with a correlation of 0.25 (25 fps) and 0.22 (50 fps), 0.30 and 0.28 after fixing left/right swaps. At 50 fps more clips have a step against the spin (33% against 19%). Quads and triples get almost the same count (median 2.3 against 2.0 turns at 25 fps). So the rotation is not clearly in the joints, at either frame rate.
+- **Changing the input: a picture of the landing makes it worse** (`scripts/data/extract_img_landing.py`, `scripts/models/bigru_img.py`, `slurm/img_land.sh`). ResNet-50 (ImageNet, frozen) on the 25 real frames of the same window, two crops: the whole skater, and the lower 45% of the skater box (legs, feet about 2x bigger). 32 PCA dimensions per crop, fitted on train, added to the joints of every frame. Solo jumps only. The job hit its time limit before the image-only row and before writing a json, so the table is copied from the log: `results/img/results.txt`, example crops in `results/img/examples/`.
+
+| Input | Test PR-AUC | Ensemble | ROC-AUC among jumps that went wrong | Caught / false alarms |
+|---|---:|---:|---:|---:|
+| joints (17 + feet) | **0.453 ± 0.030** | **0.456** | 0.576 | 34 of 92 / 27 |
+| joints + image, whole skater | 0.408 ± 0.019 | 0.418 | 0.558 | 20 of 92 / 19 |
+| joints + image, legs | 0.402 ± 0.013 | 0.400 | 0.556 | 18 of 92 / 17 |
+
+- **Changing the input: the FineFS video features make it worse** (`scripts/models/vst_probe.py`). FineFS ships Video Swin Transformer features, 185 vectors per program (about one per second). We took the vectors that cover each jump, trained a logistic regression on them, and mixed its score with the joints model. `results/vst_probe/`
+
+| Input | Test PR-AUC | ROC-AUC | ROC-AUC among jumps that went wrong |
+|---|---:|---:|---:|
+| video features only | 0.294 | 0.622 | 0.592 |
+| joints (BiGRU, 17 + feet) | **0.517** | 0.837 | 0.626 |
+| joints + video features | 0.438 | 0.784 | 0.636 |
+
+  Joints + video against joints: −0.079 (CI −0.156 to +0.008).
+
+The feet and all-70 experiments use one script for any number of joints. Its 17-joint model is the final model again, but its ensemble (0.47–0.48) is lower than in the three `bigru_combos.py` runs (0.49–0.53). That is run-to-run difference, so compare rows inside one table only.
 
 ## ST-GCN++ ablations (2D, 5 seeds each, settings picked on val)
 
