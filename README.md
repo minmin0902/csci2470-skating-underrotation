@@ -228,7 +228,7 @@ Why does every model stop around 0.46?
 
 \* From `bigru_feet.py` with 10 seeds. Its own run without the feet gives 0.467 ± 0.052 (0.478), so the feet add +0.04 there.
 
-† Second run of the same two scripts (`bigru_combos.py`, `bigru_feet.py`) on another Oscar account and other GPUs (Quadro RTX 6000, L40S), seeds 0–4. The combinations hold up: ensemble +0.068 (95% CI +0.029 to +0.107, bootstrap over test jumps). The feet don't repeat: `bigru_feet.py`'s own 17-joint run here gives 0.479 ± 0.033 (0.509), so the feet change the ensemble by −0.009 (CI −0.063 to +0.045). For BiGRU the feet effect is within run-to-run noise. Files: `results/combos_check/`, `results/feet_check/`.
+† Second run of the same two scripts (`bigru_combos.py`, `bigru_feet.py`) on another Oscar account and other GPUs (Quadro RTX 6000, L40S), seeds 0–4. The combinations hold up: ensemble +0.068 (95% CI +0.029 to +0.107, bootstrap over test jumps). The feet don't repeat: `bigru_feet.py`'s own 17-joint run here gives 0.479 ± 0.033 (0.509), so the feet change the ensemble by −0.009 (CI −0.063 to +0.045). A third run with 20 seeds also shows no clear gain from the feet: +0.002 (CI −0.035 to +0.036). For BiGRU the feet effect is within run-to-run noise. Files: `results/combos_check/`, `results/feet_check/`, `results/feet20/`.
 
 Files: `joints3d_sam3db_combos.npz` (combinations), `joints3d_sam3db_feet.npz` and `joints3d_sam3db_combos_feet.npz` (with the feet). Joints 0–16 are the usual 17; 17–19 are left big toe, small toe, heel; 20–22 are the same for the right foot.
 

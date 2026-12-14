@@ -1,0 +1,12 @@
+joints: joints3d_finefs.npz (h36m3d)
+train 2055 / val 242 / test 555 jumps, under-rotated: 14.2% / 13.2% / 16.6%
+seed 0: pr_auc 0.356  roc_auc 0.720  precision 0.419  recall 0.283  f1 0.338  epochs 20  val_pr_auc 0.410  (9s)
+seed 1: pr_auc 0.356  roc_auc 0.724  precision 0.356  recall 0.457  f1 0.400  epochs 18  val_pr_auc 0.337  (6s)
+seed 2: pr_auc 0.368  roc_auc 0.722  precision 0.442  recall 0.370  f1 0.402  epochs 25  val_pr_auc 0.362  (7s)
+
+test set (binary: ok vs under-rotated)
+                    PR-AUC  ROC-AUC   prec  recall    F1
+always ok            0.166    0.500   0.00    0.00  0.00
+jump-type prior      0.233    0.610   0.19    0.74  0.30
+TCN (mean of 3)      0.360    0.722   0.41    0.37  0.38
+  ± std              0.006    0.001   0.04    0.07  0.03

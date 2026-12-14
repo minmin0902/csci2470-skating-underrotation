@@ -1,0 +1,17 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10175304
+##  Job Name : feet20
+##  Nodelist : gpu2708
+##      CPUs : 
+##  Mem/Node : 24576 MB
+## Directory : /oscar/home/mkim341/csci2470-skating-underrotation
+##   Job Started : Sun Dec  6 05:40:57 PM EST 2026
+###############################################################################
+train 3179 clips (solo + combinations) / val 238 / test 555; 23 joints in the file
+
+input                      test PR-AUC  ensemble  ROC-AUC  val PR   went-wrong jumps only: ROC-AUC   caught / false alarms
+17 joints                  0.474 ± 0.032     0.497    0.809   0.596   0.620 (seeds 0.611 ± 0.028)   45 of 92 / 32
+17 joints + feet           0.468 ± 0.034     0.498    0.801   0.609   0.604 (seeds 0.598 ± 0.027)   51 of 92 / 42
+
+ensemble, same test jumps: 17 joints + feet vs 17 joints: PR-AUC +0.002  (95% CI -0.035 to +0.036)
+saved -> results/feet20/

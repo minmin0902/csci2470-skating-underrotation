@@ -74,7 +74,7 @@ BiGRU on 3D joints, 5 seeds, same test jumps. Ensemble = mean of the seeds' scor
 ### Trying to fix B
 
 - **Changing the training did not fix it** (`scripts/models/bigru_hardneg.py`). A bigger loss weight (1 → 3 → 6) on the fully rotated jumps that went wrong made the ensemble worse, 0.466 → 0.394 → 0.348. The model just stops flagging failed jumps, also the under-rotated ones.
-- **Changing the input: the feet help a little** (`scripts/data/pack_sam3d_feet.py`, `scripts/models/bigru_feet.py`, 10 seeds). The judges look at where the blade points, but the 17 joints stop at the ankle. SAM 3D Body gives 70 joints, so we added big toe, small toe and heel of each foot. +0.040 for the ensemble (CI +0.002 to +0.072; +0.042 in a first run with 5 seeds). All 70 joints are worse than the feet alone, and the feet do not fix the "bad jump" confusion (last column).
+- **Changing the input: the feet help a little** (`scripts/data/pack_sam3d_feet.py`, `scripts/models/bigru_feet.py`, 10 seeds). The judges look at where the blade points, but the 17 joints stop at the ankle. SAM 3D Body gives 70 joints, so we added big toe, small toe and heel of each foot. +0.040 for the ensemble (CI +0.002 to +0.072; +0.042 in a first run with 5 seeds). All 70 joints are worse than the feet alone, and the feet do not fix the "bad jump" confusion (last column). A third check with 20 seeds (`results/feet20/`) gives no clear gain: ensemble 0.497 (17 joints) against 0.498 (with the feet), +0.002 (CI −0.035 to +0.036). So for BiGRU the feet effect is within run-to-run noise.
 
 | Input | Test PR-AUC | Ensemble | ROC-AUC among jumps that went wrong |
 |---|---:|---:|---:|
@@ -235,7 +235,7 @@ Details: [CTR report](ctrgcn_studies/index.html) and
 
 ## How we got to the final joints
 
-Same TCN each time, files in `dataset/ours/ablation/`.
+Same TCN each time, files in `dataset/ours/ablation/`. Results: `results/cmp/` (`tcn_<joints file>.json` and `log_<joints file>.txt` per joints file, 3 seeds; the summary is in `tcn_compare_log.txt`; `tcn5_*.json` = the 5-seed manual-fix comparison).
 
 - **2D: the pose model mattered most.** YOLO11x-pose 0.353 → filling YOLO's missing frames with other models 0.354 (no change)
   → RTMPose-x on every frame 0.381. Better joints on every frame helped more than filling gaps.
