@@ -4,6 +4,8 @@ CSCI 2470 Deep Learning final project (Brown, Fall 2026)
 
 ## File structure
 
+For the [80-clip RTMPose-x experiment](#after-the-presentation), start with the [run instructions](scripts/pose_ft/README.md), [reviewed labels and splits](dataset/ours/pose_ft80/) or [results](results/README.md#fine-tuning-rtmpose-x).
+
 <pre>
 dataset/
   original/                 straight from FineFS (not changed by us)
@@ -13,15 +15,19 @@ dataset/
     video/                  the 1,167 program videos, too big -&gt; <a href="https://pan.baidu.com/s/1ihV47FIgNhATm5g1XTcaNg">百度网盘</a> (extract code hri6, ~41 GB)
   ours/                     made by us (cut only the jump parts out of the full videos, then extracted joints from them)
     clips.csv               one row per solo jump: name, split, jump, rotations, judges' mark, label, invalid
-    <b>joints_25fps_final.npz</b>  <b>final 2D joints: use this for training</b> (RTMPose-x on every frame + our manual fixes)
+    <b>joints_25fps_final.npz</b>  <b>main 2D experiments</b> (pretrained RTMPose-x with manual edits on 42 clips)
     <b>joints3d_sam3db.npz</b>     <b>final 3D joints</b> (SAM 3D Body)
     clips_combos.csv        one row per jump combination in the train programs (extra training data)
     joints3d_sam3db_combos.npz  3D joints for those combinations (SAM 3D Body)
     joints3d_sam3db_feet.npz, joints3d_sam3db_combos_feet.npz   the same two files with 6 foot joints added (23 joints)
-    ablation/               older joints files, only kept for the comparison table in <a href="#results">Results</a>
+    <a href="dataset/ours/pose_ft80/">pose_ft80/</a>              reviewed 2D labels and splits for the follow-up experiment
+      <a href="dataset/ours/pose_ft80/labels.jsonl">labels.jsonl</a>          17 joint entries per frame, with null for ignored joints
+      <a href="dataset/ours/pose_ft80/pose_split.csv">pose_split.csv</a>        80 training clips (2,646 frames), 6 validation clips and 8 test clips
+      <a href="dataset/ours/pose_ft80/jump_split.json">jump_split.json</a>       classifier splits (2,064 train, 213 validation, 555 test) and seeds
+    ablation/               earlier joint predictions used as baselines in <a href="#results">Results</a>
       joints_25fps.npz        2D, YOLO11x-pose (first version)
       joints_25fps_fixed.npz  2D, YOLO + Judy's pose recovery on the frames YOLO missed
-      joints_25fps_rtm.npz    2D, RTMPose-x on every frame, before our manual fixes
+      joints_25fps_rtm.npz  pretrained RTMPose-x predictions for the TCN baseline before fine-tuning
       joints3d_finefs.npz     3D, the FineFS skeletons cut to our jump clips
 pilots/                     the 4 pilots from section (b): code, Oscar jobs, results (see pilots/README.md)
 scripts/
@@ -31,7 +37,8 @@ scripts/
     split_combos.py         cut a combination into its single jumps (tried, not used in the end)
     pack_sam3d_feet.py      pack the 3D joints again with the feet (17 + 6 joints), or with all 70 (--all)
     extract_joints.py       YOLO11x-pose on every frame, follow the skater -&gt; one .npz per clip (also gives the skater box)
-    extract_rtmpose_all.py  RTMPose-x on every frame inside that skater box
+    extract_rtmpose_all.py  run pretrained or fine-tuned RTMPose-x inside the same tracking boxes
+    pack_joints.py          combine the 2D predictions for all 2,934 solo jumps into one NPZ file
     extract_3d_sam3db.py    SAM 3D Body on every frame inside that skater box
     pack_*.py               pack the per-clip .npz files into one file in dataset/ours/
     rife_landing.py         cut 1 s around the landing of every solo jump and make it 100 fps with RIFE
@@ -39,9 +46,14 @@ scripts/
     extract_img_landing.py  ResNet-50 image features of the landing (whole skater and legs)
     turn_check.py           count the turns from the 3D joints at 25 and at 50 fps
     dataset.py              load_dataset("train" / "test", joints=...) -&gt; list of {kpts, label, ...}
+  <a href="scripts/pose_ft/">pose_ft/</a>                  2D pose fine-tuning after the presentation
+    <a href="scripts/pose_ft/README.md">README.md</a>               setup, training, extraction and evaluation commands
+    <a href="scripts/pose_ft/train.py">train.py</a>                fine-tune RTMPose-x on 80 clips, evaluate joint accuracy and export ONNX
+    <a href="scripts/pose_ft/compare.py">compare.py</a>              compare TCN before and after fine-tuning, then run BiGRU and ST-GCN++
+    <a href="scripts/pose_ft/networks.py">networks.py</a>             BiGRU and ST-GCN++ variants used in this experiment
   models/
     common.py               shared by every model: input format, train/val split, threshold, metrics, baselines
-    tcn.py                  TCN (temporal convolution) baseline
+    <a href="scripts/models/tcn.py">tcn.py</a>                  TCN baseline shared by the main experiments and the fine-tuning study
     tcn_plus.py             TCN + optional extra inputs, 2D+3D input, seed ensemble, per-clip predictions
     bigru.py                BiGRU (bigru_sweep.py: settings, bigru_labels.py: finer labels, bigru_augment.py: augmentation)
     stgcn.py                ST-GCN++
@@ -66,7 +78,13 @@ slurm/                      job files for Oscar
   after_50fps.sh            pack the landing joints, turn_check.py and bigru_fps.py
   img_land.sh               landing image features and bigru_img.py
 results/                    numbers and predictions of every experiment; <a href="results/README.md">results/README.md</a> has the full tables and notes
-requirements.txt
+  <a href="results/pose_ft80/">pose_ft80/</a>                results of the 80-clip RTMPose-x experiment
+    <a href="results/pose_ft80/epochs.csv">epochs.csv</a>              training loss and validation metrics for each of 30 epochs
+    <a href="results/pose_ft80/pose.txt">pose.txt</a>                PCK and pixel errors before and after fine-tuning
+    <a href="results/pose_ft80/scores.csv">scores.csv</a>              20 classifier runs across four conditions and five seeds
+    <a href="results/pose_ft80/pretrained.png">pretrained.png</a>          predicted joints in the stands (s1032, element 1, frame 83)
+    <a href="results/pose_ft80/manual.png">manual.png</a>              16 visible joints labeled by hand on the same frame
+requirements.txt            main dependencies, with extra pose packages in <a href="scripts/pose_ft/README.md">the run instructions</a>
 </pre>
 
 Want the original FineFS files? Links are in [dataset/original/README.md](dataset/original/README.md).
@@ -107,7 +125,7 @@ This is the data we made for training, in `dataset/ours/`.
 We took every solo jump in FineFS (2,934), cut it out of the full video (1 s before and after),
 and got the joints on every frame. So each jump = a sequence of joints (input) + the judges' mark (answer).
 
-**Use these two files** (the files in `ablation/` are only for the comparison table):
+**Use these two files** for the main experiments:
 
 | File | What | Per frame |
 |---|---|---|
@@ -146,7 +164,7 @@ The manual fixes were made with our review tool and can't be re-run automaticall
 
 ## Results
 
-All numbers are PR-AUC on the same 555 test jumps (under-rotated = positive), mean ± std over 5 seeds, except step 1, which is accuracy. Full tables and notes for every experiment: **[results/README.md](results/README.md)**.
+We report average precision (AP, called PR-AUC in our code) on the same 555 test jumps, with under-rotated jumps as positives. Unless noted, we report the mean ± standard deviation over five seeds. Step 1 measures turn-count accuracy. The [follow-up after the presentation](#after-the-presentation) also measures 2D joint accuracy. See **[results/README.md](results/README.md)** for the full tables and notes.
 
 ### 1. Can we just count the turns?
 Pilot on 200 jumps, simple rules, no training ([pilots](pilots/README.md)).
@@ -233,3 +251,24 @@ Why does every model stop around 0.46?
 Files: `joints3d_sam3db_combos.npz` (combinations), `joints3d_sam3db_feet.npz` and `joints3d_sam3db_combos_feet.npz` (with the feet). Joints 0–16 are the usual 17; 17–19 are left big toe, small toe, heel; 20–22 are the same for the right foot.
 
 Details: [guess A](results/README.md#guess-a-too-few-examples) · [finer labels](results/README.md#finer-labels) · [what the model looks at](results/README.md#guess-b-what-the-model-looks-at) · [trying to fix B](results/README.md#trying-to-fix-b)
+
+### After the presentation
+
+**Would better 2D joint positions help us detect under-rotation?**
+
+We completed the fine-tuning experiment we proposed as future work in our presentation.
+
+While reviewing the videos, we often found that the pose predicted by RTMPose-x differed substantially from the skater’s actual pose, even when all 17 joints were marked as detected. In one frame, RTMPose-x placed all 17 joints in the stands. Our existing check for missing values could not catch these errors because every joint had coordinates.
+
+We fine-tuned RTMPose-x using our manual corrections from **80 clips (2,646 frames)** and used the updated model to re-estimate 2D poses for all 2,934 solo jumps.
+
+| 2D pose model | PCK@0.05 ↑ | Median joint error ↓ | TCN test AP ↑ |
+|---|---:|---:|---:|
+| Pretrained RTMPose-x | 54.4% | 12.52 px | 0.3821 ± 0.0254 |
+| Fine-tuned RTMPose-x | **59.8%** | **10.54 px** | **0.3980 ± 0.0138** |
+
+The TCN ranked under-rotated jumps higher on average, with AP gains in four of five seeds. At the thresholds we chose on validation data, however, recall fell from 40.2% to 34.6%.
+
+With the same fine-tuned joints, BiGRU had the highest test AP (0.4281) and ST-GCN++ had the highest validation AP (0.5740). Only TCN had a matched pretrained baseline. We kept the 3D BiGRU trained with jump combinations as our final model.
+
+[Example and full results](results/README.md#fine-tuning-rtmpose-x) · [Code and reproduction steps](scripts/pose_ft/README.md)

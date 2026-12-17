@@ -3,12 +3,12 @@
 The short version is in the [main README](../README.md#results). This page has the full tables and notes for every experiment.
 Paths like `scripts/...` and `dataset/...` are from the top of the repository.
 
-Contents: [baselines and models](#baselines-and-models) · [what limits the score, and the final model](#what-limits-the-score-and-the-final-model) · [ST-GCN++ ablations](#st-gcn-ablations-2d-5-seeds-each-settings-picked-on-val) · [additional development experiments](#additional-development-experiments-after-the-initial-3d-tcn-submission) · [how we got to the final joints](#how-we-got-to-the-final-joints)
+Contents: [baselines and models](#baselines-and-models) · [what limits the score, and the final model](#what-limits-the-score-and-the-final-model) · [ST-GCN++ ablations](#st-gcn-ablations-2d-5-seeds-each-settings-picked-on-val) · [additional development experiments](#additional-development-experiments-after-the-initial-3d-tcn-submission) · [how we got to the final joints](#how-we-got-to-the-final-joints) · [fine-tuning RTMPose-x](#fine-tuning-rtmpose-x)
 
 ## Baselines and models
 
 Test set, 555 jumps (~17% under-rotated). **PR-AUC** is the main number (under-rotated = positive).
-Every model uses the same split, input format and metrics (`scripts/models/common.py`).
+The models in this table use the same split and metrics (`scripts/models/common.py`). The [2D fine-tuning comparison](#fine-tuning-rtmpose-x) uses a smaller validation set.
 
 **Baselines**
 
@@ -243,3 +243,51 @@ Same TCN each time, files in `dataset/ours/ablation/`. Results: `results/cmp/` (
   Only ~2% of training clips were edited and test clips were not, so a big change wasn't expected.
 - **3D: it has to come from the image.** FineFS 3D (lifted from 2D) 0.360, about the same as 2D YOLO, with the lowest ROC-AUC (0.722),
   like the front/back problem in pilot 1. SAM 3D Body, which looks at the image, 0.393.
+
+## Fine-tuning RTMPose-x
+
+**Can a complete skeleton still be wrong?** In frame 83 of the triple flip `s1032_element1`, RTMPose-x placed every joint in the stands. We labeled the 16 visible joints on the skater. The images show a training example and its manual correction.
+
+| Pretrained prediction | Manual training labels |
+|:---:|:---:|
+| ![All 17 predicted joints are in the stands.](pose_ft80/pretrained.png) | ![The 16 visible joints marked on the skater.](pose_ft80/manual.png) |
+
+### How much did the pose estimates improve?
+
+We reserved six of the original 42 reviewed clips for validation and added 44 clips to the other 36 for training. Two programs (`s232` and `s1151`) contributed different jumps to training and validation. The eight test clips came from seven separate programs held out of both.
+
+| Pose split | Clips | Frames | Labeled joints |
+|---|---:|---:|---:|
+| Training | 80 | 2,646 | 34,813 |
+| Validation | 6 | 247 | 3,244 |
+| Test | 8 | 371 | 4,938 |
+
+For three partially reviewed frames, we used only the 19 points that reviewers checked or edited. We swapped the left and right shoulder, elbow and wrist labels in frames 96 and 97 of `s528_element5`. We kept the coordinates fixed.
+
+We trained RTMPose-x for 30 epochs with AdamW, a peak learning rate of `3e-5`, batch size 16 and seed 0. Epoch 17 had the lowest mean validation error. We evaluated both pose models on the same frames and tracking boxes. PCK@0.05 counts a joint as correct when its error is below 5% of the longer side of the skater's box.
+
+| RTMPose-x | PCK@0.05 ↑ | PCK@0.10 ↑ | Mean error ↓ | Median error ↓ |
+|---|---:|---:|---:|---:|
+| Pretrained | 54.4% | 64.7% | 91.40 px | 12.52 px |
+| Fine-tuned | 59.8% | 69.8% | 87.04 px | 10.54 px |
+
+[Pose split](../dataset/ours/pose_ft80/pose_split.csv) · [Training log](pose_ft80/epochs.csv) · [Pose evaluation](pose_ft80/pose.txt)
+
+### Did better joint positions help the classifiers?
+
+We generated automatic 2D predictions on all 2,934 solo jumps. After filtering invalid jumps and excluding 25 validation jumps, we used 2,064 training jumps, 213 validation jumps and 555 test jumps. Of the test jumps, 92 were under-rotated. We excluded 21 validation jumps from five programs used to train or select the pose model and four more from `s1020` to keep the validation set fixed across runs.
+
+We ran seeds 0–4. For each run we chose the checkpoint with the highest validation AP and the threshold with the highest validation F1. The table reports means across seeds and the population standard deviation for test AP.
+
+| Pose input | Classifier | Validation AP | Test AP | ROC-AUC | Precision | Recall | F1 |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Pretrained | TCN | 0.5648 | 0.3821 ± 0.0254 | 0.7493 | 0.4704 | 0.4022 | 0.4326 |
+| Fine-tuned | TCN | 0.5702 | 0.3980 ± 0.0138 | 0.7595 | 0.4925 | 0.3457 | 0.4009 |
+| Fine-tuned | BiGRU | 0.5249 | **0.4281 ± 0.0152** | 0.7582 | 0.4925 | 0.4565 | **0.4732** |
+| Fine-tuned | ST-GCN++ | **0.5740** | 0.4231 ± 0.0089 | **0.7641** | 0.4804 | 0.4130 | 0.4381 |
+
+**Effect of pose fine-tuning.** With the classifier held fixed, TCN test AP increased by 0.0159 on average. It increased for seeds 1–4 and decreased for seed 0. Recall and F1 fell at the selected thresholds.
+
+**Choice of classifier.** BiGRU led on test AP and F1, while ST-GCN++ led on validation AP. We ran both only on the fine-tuned inputs in this comparison, so we cannot estimate how much either gained from fine-tuning. We had already examined the test set in earlier experiments and treated these results as exploratory.
+
+[Scores for each seed](pose_ft80/scores.csv) · [Jump split](../dataset/ours/pose_ft80/jump_split.json) · [Reproduce the experiment](../scripts/pose_ft/README.md) · [Back to the summary](../README.md#after-the-presentation)

@@ -1,0 +1,10 @@
+RTMPose-x, before fine-tuning, test : px  91.40  median 12.52  PCK@0.05 0.544  PCK@0.1 0.647  (4938 points)
+  (stored joints_rtm points, frames that had a box: px  91.41  median 12.50  PCK@0.05 0.544  PCK@0.1 0.647  (4938 points) -- should be close)
+before fine-tuning, val : px  20.39  median  6.33  PCK@0.05 0.674  PCK@0.1 0.813  (3244 points)
+
+lr 3e-05, 30 epochs, chosen epoch 17 (best val pixel error)
+fine-tuned, val  : px  17.60  median  5.36  PCK@0.05 0.761  PCK@0.1 0.887  (3244 points)
+fine-tuned, test : px  87.04  median 10.54  PCK@0.05 0.598  PCK@0.1 0.698  (4938 points)
+test change vs RTMPose-x (same frames and boxes): px -4.36, PCK@0.05 +0.054, PCK@0.1 +0.051
+test clips: s1139_element9 s1148_element2 s234_element4 s365_element4 s768_element7 s799_element3 s802_element10 s802_element4
+val clips: s1031_element8 s1151_element4 s232_element1 s272_element1 s370_element1 s775_element3
