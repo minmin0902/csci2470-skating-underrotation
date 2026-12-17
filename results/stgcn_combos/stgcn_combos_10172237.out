@@ -1,0 +1,36 @@
+## SLURM PROLOG ###############################################################
+##    Job ID : 10172237
+##  Job Name : stgcn_combos
+##  Nodelist : gpu2251
+##      CPUs : 
+##  Mem/Node : 24576 MB
+## Directory : /oscar/home/kluo28/csci2470-skating-underrotation-main
+##   Job Started : Sun Dec  6 03:24:02 PM EST 2026
+###############################################################################
+name, memory.total [MiB], driver_version
+NVIDIA RTX A5500, 23028 MiB, 575.57.08
+torch 2.11.0+cu128 | CUDA available: True
+device cuda; to run: solo, combos
+solo train 2063 / val 238 / test 555 jumps; 1116 combinations
+
+solo: 2063 training clips (293 under-rotated), 17 joints
+solo seed 0: test PR-AUC 0.433  ROC-AUC 0.782  val PR-AUC 0.545  (best epoch 22/34, 295s)
+solo seed 1: test PR-AUC 0.422  ROC-AUC 0.779  val PR-AUC 0.569  (best epoch 16/28, 236s)
+solo seed 2: test PR-AUC 0.440  ROC-AUC 0.786  val PR-AUC 0.564  (best epoch 21/33, 276s)
+solo seed 3: test PR-AUC 0.456  ROC-AUC 0.792  val PR-AUC 0.567  (best epoch 21/33, 277s)
+solo seed 4: test PR-AUC 0.422  ROC-AUC 0.758  val PR-AUC 0.565  (best epoch 4/16, 135s)
+
+combos: 3179 training clips (492 under-rotated), 17 joints
+combos seed 0: test PR-AUC 0.518  ROC-AUC 0.811  val PR-AUC 0.588  (best epoch 27/39, 552s)
+combos seed 1: test PR-AUC 0.421  ROC-AUC 0.767  val PR-AUC 0.535  (best epoch 4/16, 228s)
+combos seed 2: test PR-AUC 0.431  ROC-AUC 0.797  val PR-AUC 0.544  (best epoch 10/22, 312s)
+combos seed 3: test PR-AUC 0.437  ROC-AUC 0.777  val PR-AUC 0.546  (best epoch 8/20, 283s)
+combos seed 4: test PR-AUC 0.516  ROC-AUC 0.808  val PR-AUC 0.547  (best epoch 13/25, 354s)
+
+run            clips (under)     test PR-AUC  ensemble  ROC-AUC  val PR   went wrong: ROC-AUC  caught / false alarms   README cell
+solo             2063 (293)  0.435 ± 0.013     0.480    0.779   0.562   0.596         45 of 92 / 41          0.435 ± 0.013 (0.480)
+combos           3179 (492)  0.465 ± 0.043     0.538    0.792   0.552   0.606         37 of 92 / 32          0.465 ± 0.043 (0.538)
+combos_feet      3179 (492)  0.459 ± 0.034     0.518    0.807   0.596   0.597         42 of 92 / 33          0.459 ± 0.034 (0.518)
+ensemble, same test jumps: combos vs solo: PR-AUC +0.058  (95% CI -0.008 to +0.109)
+ensemble, same test jumps: combos_feet vs combos: PR-AUC -0.021  (95% CI -0.076 to +0.042)
+ensemble, same test jumps: combos_feet vs solo: PR-AUC +0.038  (95% CI -0.027 to +0.097)

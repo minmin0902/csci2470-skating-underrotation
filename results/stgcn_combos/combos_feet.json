@@ -1,0 +1,96 @@
+{
+ "model": "ST-GCN++",
+ "variant": "combos_feet",
+ "joints": 23,
+ "clips": 3179,
+ "under": 492,
+ "args": {
+  "variants": [
+   "combos_feet"
+  ],
+  "joints": "joints3d_sam3db_feet.npz",
+  "combos": "joints3d_sam3db_combos_feet.npz",
+  "combos_csv": "clips_combos.csv",
+  "same_clips_as": [
+   "joints_25fps_final.npz",
+   "joints3d_sam3db.npz"
+  ],
+  "seeds": 5,
+  "epochs": 60,
+  "patience": 12,
+  "bs": 64,
+  "lr": 0.001,
+  "wd": 0.001,
+  "base": 64,
+  "device": "auto",
+  "log_epochs": false,
+  "out": "results/stgcn_combos"
+ },
+ "runs": [
+  {
+   "pr_auc": 0.43816518083180783,
+   "roc_auc": 0.8046999718283406,
+   "precision": 0.5441176470588235,
+   "recall": 0.40217391304347827,
+   "f1": 0.4625,
+   "epochs": 40,
+   "best_epoch": 28,
+   "val_pr_auc": 0.6189018660966795
+  },
+  {
+   "pr_auc": 0.48964400808889585,
+   "roc_auc": 0.8428256174288666,
+   "precision": 0.4625,
+   "recall": 0.40217391304347827,
+   "f1": 0.43023255813953487,
+   "epochs": 28,
+   "best_epoch": 16,
+   "val_pr_auc": 0.5890674915527417
+  },
+  {
+   "pr_auc": 0.47801088571017214,
+   "roc_auc": 0.823598459949291,
+   "precision": 0.4835164835164835,
+   "recall": 0.4782608695652174,
+   "f1": 0.4808743169398907,
+   "epochs": 26,
+   "best_epoch": 14,
+   "val_pr_auc": 0.6230451073679498
+  },
+  {
+   "pr_auc": 0.40160250428842376,
+   "roc_auc": 0.752159827213823,
+   "precision": 0.4883720930232558,
+   "recall": 0.22826086956521738,
+   "f1": 0.3111111111111111,
+   "epochs": 17,
+   "best_epoch": 5,
+   "val_pr_auc": 0.5422917778740258
+  },
+  {
+   "pr_auc": 0.48602637823462275,
+   "roc_auc": 0.8127758474974176,
+   "precision": 0.45871559633027525,
+   "recall": 0.5434782608695652,
+   "f1": 0.4975124378109453,
+   "epochs": 30,
+   "best_epoch": 18,
+   "val_pr_auc": 0.6090234875663043
+  }
+ ],
+ "ensemble": {
+  "pr_auc": 0.5176827409050824,
+  "roc_auc": 0.843506432528876,
+  "precision": 0.56,
+  "recall": 0.45652173913043476,
+  "f1": 0.5029940119760479,
+  "val_pr_auc": 0.7285712943916218
+ },
+ "went_wrong": {
+  "jumps": 141,
+  "roc_auc": 0.59709911361805,
+  "under": 92,
+  "caught": 42,
+  "false": 33
+ }
+}
